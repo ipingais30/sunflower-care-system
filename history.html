@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>History | Smart Sunflower Care</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        🌻
+        <div>
+            <span>GARDEN INTELLIGENCE</span>
+            <h2>Smart Sunflower Care</h2>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="growth.html">Growth</a>
+        <a href="monitoring.html">Monitoring</a>
+        <a href="watering.html">Watering</a>
+        <a href="recommendations.html">Care</a>
+        <a href="history.html" class="active">History</a>
+    </nav>
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <p class="page-label">PAGE 6 · SYSTEM RECORDS</p>
+
+        <h1>
+            Growth &
+            <span>monitoring history.</span>
+        </h1>
+
+        <p class="hero-text">
+            Review saved environmental readings, watering activities
+            and sunflower maintenance records.
+        </p>
+
+    </section>
+
+
+    <section class="history-summary-grid">
+
+        <div class="history-summary-card">
+            <span>📊</span>
+            <div>
+                <p>Total Records</p>
+                <h2 id="totalRecords">0</h2>
+            </div>
+        </div>
+
+        <div class="history-summary-card">
+            <span>🌡️</span>
+            <div>
+                <p>Monitoring Records</p>
+                <h2 id="monitoringRecords">0</h2>
+            </div>
+        </div>
+
+        <div class="history-summary-card">
+            <span>💧</span>
+            <div>
+                <p>Watering Records</p>
+                <h2 id="wateringRecords">0</h2>
+            </div>
+        </div>
+
+        <div class="history-summary-card">
+            <span>🌱</span>
+            <div>
+                <p>Maintenance Records</p>
+                <h2 id="maintenanceRecords">0</h2>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="history-section">
+
+        <div class="section-title">
+
+            <div>
+                <p class="page-label">ACTIVITY LOG</p>
+                <h2>Recent Sunflower Activities</h2>
+            </div>
+
+            <button
+                class="secondary-btn button-style"
+                id="clearHistoryBtn">
+                Clear History
+            </button>
+
+        </div>
+
+
+        <div id="historyList" class="history-list">
+
+            <div class="empty-history" id="emptyHistory">
+                <div>📭</div>
+                <h3>No history recorded yet</h3>
+                <p>
+                    Save monitoring readings or watering activities
+                    to create your sunflower history.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="alert-box">
+
+        <div>
+            <p class="page-label">KEEP MONITORING</p>
+
+            <h2>🌻 Continue caring for your sunflower.</h2>
+
+            <p>
+                Update environmental readings regularly to receive
+                more accurate care recommendations.
+            </p>
+        </div>
+
+        <a href="monitoring.html" class="primary-btn">
+            Add New Reading
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>🌻 Smart Sunflower Care and Seed Monitoring System</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>

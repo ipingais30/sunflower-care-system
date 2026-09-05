@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Watering & Maintenance | Smart Sunflower Care</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        🌻
+        <div>
+            <span>GARDEN INTELLIGENCE</span>
+            <h2>Smart Sunflower Care</h2>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="growth.html">Growth</a>
+        <a href="monitoring.html">Monitoring</a>
+        <a href="watering.html" class="active">Watering</a>
+        <a href="recommendations.html">Care</a>
+        <a href="history.html">History</a>
+    </nav>
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+        <p class="page-label">PAGE 4 · WATERING & MAINTENANCE</p>
+
+        <h1>
+            Keep your sunflower
+            <span>hydrated & healthy.</span>
+        </h1>
+
+        <p class="hero-text">
+            Check watering alerts, update soil moisture and complete
+            regular maintenance tasks to keep your sunflower healthy.
+        </p>
+    </section>
+
+
+    <section class="watering-layout">
+
+        <div class="watering-card">
+
+            <p class="page-label">WATERING STATUS</p>
+
+            <div class="watering-status-top">
+
+                <div>
+                    <h2 id="wateringTitle">
+                        Watering Required
+                    </h2>
+
+                    <p id="wateringMessage">
+                        Soil moisture is currently low.
+                        Your sunflower may need water.
+                    </p>
+                </div>
+
+                <div class="watering-icon">
+                    💧
+                </div>
+
+            </div>
+
+
+            <div class="moisture-display">
+
+                <div class="moisture-number"
+                     id="wateringMoisture">
+                    42%
+                </div>
+
+                <div class="progress big-progress">
+                    <div
+                        class="progress-fill"
+                        id="wateringMoistureBar"
+                        style="width: 42%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-btn button-style"
+                id="waterPlantBtn">
+                💦 Water Plant
+            </button>
+
+
+            <button
+                class="secondary-btn button-style"
+                id="resetWaterBtn">
+                Reset Moisture
+            </button>
+
+        </div>
+
+
+        <div class="last-watered-card">
+
+            <p class="page-label">LAST WATERED</p>
+
+            <div class="last-watered-icon">
+                🕒
+            </div>
+
+            <h2 id="lastWateredText">
+                No watering recorded yet
+            </h2>
+
+            <p>
+                Every watering activity will be saved
+                automatically.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="maintenance-section">
+
+        <div class="section-title">
+
+            <div>
+                <p class="page-label">PLANT MAINTENANCE</p>
+                <h2>Maintenance Checklist</h2>
+            </div>
+
+            <div class="health-status" id="maintenanceStatus">
+                0 / 4 Completed
+            </div>
+
+        </div>
+
+
+        <div class="maintenance-grid">
+
+            <label class="maintenance-item">
+
+                <input
+                    type="checkbox"
+                    class="maintenance-check"
+                    data-task="Remove dry leaves">
+
+                <div>
+                    <span>🍂</span>
+
+                    <div>
+                        <h3>Remove Dry Leaves</h3>
+                        <p>
+                            Remove damaged or dry leaves
+                            around the sunflower.
+                        </p>
+                    </div>
+                </div>
+
+            </label>
+
+
+            <label class="maintenance-item">
+
+                <input
+                    type="checkbox"
+                    class="maintenance-check"
+                    data-task="Check soil condition">
+
+                <div>
+                    <span>🌱</span>
+
+                    <div>
+                        <h3>Check Soil Condition</h3>
+                        <p>
+                            Make sure the soil is loose
+                            and drains properly.
+                        </p>
+                    </div>
+                </div>
+
+            </label>
+
+
+            <label class="maintenance-item">
+
+                <input
+                    type="checkbox"
+                    class="maintenance-check"
+                    data-task="Inspect plant support">
+
+                <div>
+                    <span>🪵</span>
+
+                    <div>
+                        <h3>Inspect Plant Support</h3>
+                        <p>
+                            Ensure the stem support is
+                            stable and secure.
+                        </p>
+                    </div>
+                </div>
+
+            </label>
+
+
+            <label class="maintenance-item">
+
+                <input
+                    type="checkbox"
+                    class="maintenance-check"
+                    data-task="Check pests">
+
+                <div>
+                    <span>🐛</span>
+
+                    <div>
+                        <h3>Check for Pests</h3>
+                        <p>
+                            Inspect the leaves and stem
+                            for insects or damage.
+                        </p>
+                    </div>
+                </div>
+
+            </label>
+
+        </div>
+
+
+        <button
+            class="primary-btn button-style maintenance-save-btn"
+            id="saveMaintenanceBtn">
+            Save Maintenance
+        </button>
+
+    </section>
+
+
+
+    <section class="watering-alert-box">
+
+        <div>
+
+            <p class="page-label">SMART ALERT</p>
+
+            <h2 id="wateringAlertTitle">
+                ⚠️ Watering attention needed
+            </h2>
+
+            <p id="wateringAlertMessage">
+                Current soil moisture is below the
+                recommended level.
+            </p>
+
+        </div>
+
+        <a href="monitoring.html"
+           class="secondary-btn">
+            Check Monitoring
+        </a>
+
+    </section>
+
+
+
+    <section class="alert-box">
+
+        <div>
+
+            <p class="page-label">
+                NEXT STEP
+            </p>
+
+            <h2>
+                ✨ Need sunflower care advice?
+            </h2>
+
+            <p>
+                View personalised recommendations based
+                on the latest plant conditions.
+            </p>
+
+        </div>
+
+        <a href="recommendations.html"
+           class="primary-btn">
+            View Recommendations
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>
+        🌻 Smart Sunflower Care and Seed Monitoring System
+    </p>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>

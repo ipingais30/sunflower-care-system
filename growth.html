@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seed Growth Tracking | Smart Sunflower Care</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        🌻
+        <div>
+            <span>GARDEN INTELLIGENCE</span>
+            <h2>Smart Sunflower Care</h2>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="growth.html" class="active">Growth</a>
+        <a href="monitoring.html">Monitoring</a>
+        <a href="watering.html">Watering</a>
+        <a href="recommendations.html">Care</a>
+        <a href="history.html">History</a>
+    </nav>
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+        <p class="page-label">PAGE 2 · SEED DEVELOPMENT</p>
+
+        <h1>
+            Seed growth &
+            <span>plant condition.</span>
+        </h1>
+
+        <p class="hero-text">
+            Track your sunflower from seedling to bloom and update
+            its growth progress and plant condition.
+        </p>
+    </section>
+
+
+    <section class="status-section">
+
+        <div class="growth-layout">
+
+            <div class="growth-main-card">
+
+                <p class="page-label">CURRENT GROWTH PROGRESS</p>
+
+                <div class="growth-number" id="growthPercent">68%</div>
+
+                <div class="progress big-progress">
+                    <div
+                        class="progress-fill growth-progress"
+                        id="growthBar">
+                    </div>
+                </div>
+
+                <label for="growthSlider">Update growth progress</label>
+
+                <input
+                    type="range"
+                    id="growthSlider"
+                    min="0"
+                    max="100"
+                    value="68"
+                >
+
+                <div class="growth-buttons">
+                    <button class="primary-btn button-style" id="saveGrowthBtn">
+                        Save Growth
+                    </button>
+
+                    <button class="secondary-btn button-style" id="nextStageBtn">
+                        Next Stage
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="plant-condition-card">
+
+                <p class="page-label">PLANT CONDITION</p>
+
+                <div class="condition-item">
+                    <div>
+                        <span class="condition-icon">🍃</span>
+                        <strong>Leaf Health</strong>
+                    </div>
+
+                    <span class="condition-status healthy" id="leafStatus">
+                        Healthy
+                    </span>
+                </div>
+
+
+                <div class="condition-item">
+                    <div>
+                        <span class="condition-icon">🌱</span>
+                        <strong>Root Zone</strong>
+                    </div>
+
+                    <span class="condition-status warning" id="rootStatus">
+                        Needs Water
+                    </span>
+                </div>
+
+
+                <div class="condition-controls">
+
+                    <label for="leafSelect">Leaf Condition</label>
+
+                    <select id="leafSelect">
+                        <option value="Healthy">Healthy</option>
+                        <option value="Dry">Dry</option>
+                        <option value="Yellowing">Yellowing</option>
+                    </select>
+
+
+                    <label for="rootSelect">Root Condition</label>
+
+                    <select id="rootSelect">
+                        <option value="Needs Water">Needs Water</option>
+                        <option value="Healthy">Healthy</option>
+                        <option value="Too Wet">Too Wet</option>
+                    </select>
+
+
+                    <button class="primary-btn button-style" id="updateConditionBtn">
+                        Update Condition
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="journey-card">
+
+        <p class="page-label">SUNFLOWER JOURNEY</p>
+
+        <h2 id="stageTitle">Current Stage: Bud Formation</h2>
+
+        <div class="journey-list">
+
+            <div class="journey-step completed">
+                <span>1</span>
+                <div>
+                    <h3>Seedling Established</h3>
+                    <p>Strong stem and first true leaves are present.</p>
+                </div>
+            </div>
+
+
+            <div class="journey-step active-stage" id="stage2">
+                <span>2</span>
+                <div>
+                    <h3>Bud Formation</h3>
+                    <p>The plant is building energy for its flower head.</p>
+                </div>
+            </div>
+
+
+            <div class="journey-step" id="stage3">
+                <span>3</span>
+                <div>
+                    <h3>Seed Filling</h3>
+                    <p>Maintain moisture and sunlight as seeds mature.</p>
+                </div>
+            </div>
+
+
+            <div class="journey-step" id="stage4">
+                <span>4</span>
+                <div>
+                    <h3>Full Bloom</h3>
+                    <p>The sunflower has reached the flowering stage.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="alert-box">
+
+        <div>
+            <p class="page-label">GROWTH NOTE</p>
+
+            <h2 id="growthMessage">
+                🌻 Your sunflower is progressing well.
+            </h2>
+
+            <p>
+                Update the growth percentage and plant conditions
+                whenever you observe changes.
+            </p>
+        </div>
+
+        <a href="monitoring.html" class="primary-btn">
+            Check Environment
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>🌻 Smart Sunflower Care and Seed Monitoring System</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>

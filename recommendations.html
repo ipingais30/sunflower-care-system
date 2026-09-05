@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Care Recommendations | Smart Sunflower Care</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        🌻
+        <div>
+            <span>GARDEN INTELLIGENCE</span>
+            <h2>Smart Sunflower Care</h2>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="growth.html">Growth</a>
+        <a href="monitoring.html">Monitoring</a>
+        <a href="watering.html">Watering</a>
+        <a href="recommendations.html" class="active">Care</a>
+        <a href="history.html">History</a>
+    </nav>
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <p class="page-label">PAGE 5 · PERSONALISED CARE</p>
+
+        <h1>
+            Smart care
+            <span>recommendations.</span>
+        </h1>
+
+        <p class="hero-text">
+            Get sunflower care recommendations based on the latest
+            temperature, humidity and soil moisture readings.
+        </p>
+
+    </section>
+
+
+    <section class="care-overview">
+
+        <div class="care-score-card">
+
+            <p class="page-label">OVERALL CARE SCORE</p>
+
+            <div class="care-score-circle">
+                <span id="careScore">72</span>
+                <small>/100</small>
+            </div>
+
+            <h2 id="careScoreTitle">
+                Good Condition
+            </h2>
+
+            <p id="careScoreMessage">
+                Your sunflower is doing well, but some conditions
+                may need attention.
+            </p>
+
+        </div>
+
+
+        <div class="latest-reading-card">
+
+            <p class="page-label">LATEST CONDITIONS</p>
+
+            <div class="latest-reading-row">
+                <span>🌡️ Temperature</span>
+                <strong id="careTemperature">24°C</strong>
+            </div>
+
+            <div class="latest-reading-row">
+                <span>💧 Humidity</span>
+                <strong id="careHumidity">55%</strong>
+            </div>
+
+            <div class="latest-reading-row">
+                <span>🪴 Soil Moisture</span>
+                <strong id="careSoil">42%</strong>
+            </div>
+
+            <button
+                class="primary-btn button-style"
+                id="generateCareBtn">
+                ✨ Generate Recommendations
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section class="recommendation-section">
+
+        <div class="section-title">
+            <div>
+                <p class="page-label">SMART RECOMMENDATIONS</p>
+                <h2>What your sunflower needs</h2>
+            </div>
+        </div>
+
+
+        <div class="recommendation-grid">
+
+            <div class="recommendation-card"
+                 id="waterRecommendation">
+
+                <div class="recommendation-icon">💧</div>
+
+                <div>
+                    <p class="page-label">WATER</p>
+                    <h3 id="waterRecommendationTitle">
+                        Water Now
+                    </h3>
+
+                    <p id="waterRecommendationText">
+                        Soil moisture is below the recommended range.
+                        Give your sunflower a moderate amount of water.
+                    </p>
+
+                    <a href="watering.html"
+                       class="recommendation-action">
+                        Go to Watering →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="recommendation-card"
+                 id="temperatureRecommendation">
+
+                <div class="recommendation-icon">🌡️</div>
+
+                <div>
+                    <p class="page-label">TEMPERATURE</p>
+
+                    <h3 id="temperatureRecommendationTitle">
+                        Temperature Looks Good
+                    </h3>
+
+                    <p id="temperatureRecommendationText">
+                        Current temperature is suitable for
+                        sunflower growth.
+                    </p>
+
+                    <a href="monitoring.html"
+                       class="recommendation-action">
+                        Check Monitoring →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="recommendation-card"
+                 id="humidityRecommendation">
+
+                <div class="recommendation-icon">💦</div>
+
+                <div>
+                    <p class="page-label">HUMIDITY</p>
+
+                    <h3 id="humidityRecommendationTitle">
+                        Humidity is Balanced
+                    </h3>
+
+                    <p id="humidityRecommendationText">
+                        Current air moisture is within the
+                        recommended range.
+                    </p>
+
+                    <a href="monitoring.html"
+                       class="recommendation-action">
+                        View Humidity →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="recommendation-card">
+
+                <div class="recommendation-icon">☀️</div>
+
+                <div>
+                    <p class="page-label">DAILY CARE</p>
+
+                    <h3>Maintain Good Sunlight</h3>
+
+                    <p>
+                        Keep your sunflower in an area with good
+                        sunlight and continue checking its leaves,
+                        stem and soil regularly.
+                    </p>
+
+                    <a href="growth.html"
+                       class="recommendation-action">
+                        Check Plant Growth →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="care-tip-card">
+
+        <div>
+            <p class="page-label">TODAY'S CARE TIP</p>
+
+            <h2 id="dailyCareTip">
+                🌻 Check the soil before adding more water.
+            </h2>
+
+            <p>
+                Smart recommendations will change according to
+                your latest environmental readings.
+            </p>
+        </div>
+
+        <button
+            class="secondary-btn button-style"
+            id="newTipBtn">
+            New Care Tip
+        </button>
+
+    </section>
+
+
+    <section class="alert-box">
+
+        <div>
+            <p class="page-label">ACTIVITY RECORD</p>
+
+            <h2>📊 Review your sunflower history.</h2>
+
+            <p>
+                View saved monitoring readings, watering activities
+                and maintenance records.
+            </p>
+        </div>
+
+        <a href="history.html" class="primary-btn">
+            View History
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>🌻 Smart Sunflower Care and Seed Monitoring System</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>
