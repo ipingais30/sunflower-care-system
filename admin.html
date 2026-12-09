@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+    const adminSession = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    if (!adminSession || adminSession.role !== "admin") {
+
+        document.documentElement.style.visibility = "hidden";
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            document.body.innerHTML = "";
+            document.documentElement.style.visibility = "visible";
+
+            showWarning("Access denied! Admin only.")
+                .then(() => {
+                    window.location.replace("index.html");
+                });
+
+        });
+    }
+</script>    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Sunflower Care</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #f5c542;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 25px;
+            background: #1c293b;
+            border-radius: 14px;
+        }
+
+        .card h3 {
+            color: #cbd5e1;
+        }
+
+        .card p {
+            color: #f5c542;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .admin-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: #1c293b;
+            border-radius: 14px;
+        }
+
+        a, button {
+            display: inline-block;
+            padding: 12px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #f5c542;
+            color: #101827;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .secondary {
+            background: #334155;
+            color: white;
+        }
+
+        #adminMessage {
+            color: #f5c542;
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="popup.js"></script>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <div class="admin-header">
+        <div>
+            <h1>🌻 Admin Dashboard</h1>
+            <p>Smart Sunflower Care and Seed Monitoring System</p>
+        </div>
+
+        <a href="index.html">Back to Home</a>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Registered Users</h3>
+            <p id="userCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>System Status</h3>
+            <p>Active</p>
+        </div>
+
+        <div class="card">
+            <h3>System Type</h3>
+            <p style="font-size:20px;">Web Prototype</p>
+        </div>
+
+    </div>
+
+    <div class="admin-section">
+        <h2>User Management</h2>
+        <p>View and manage registered system users.</p>
+
+        <a href="users.html">Manage Users</a>
+        <button class="secondary" onclick="refreshData()">Refresh Data</button>
+    </div>
+
+    <div class="admin-section">
+        <h2>System Management</h2>
+        <p>Access the main system management pages.</p>
+
+        <a href="settings.html">Settings</a>
+        <a href="history.html">Monitoring History</a>
+        <a href="about.html">About System</a>
+    </div>
+
+    <p id="adminMessage"></p>
+
+</div>
+
+<script>
+    function refreshData() {
+        const users = JSON.parse(
+            localStorage.getItem("sunflowerUsers")
+        ) || [];
+
+        document.getElementById("userCount").textContent = users.length;
+
+        document.getElementById("adminMessage").textContent =
+            "Dashboard data refreshed successfully!";
+    }
+
+    window.onload = refreshData;
+</script>
+
+</body>
+</html>

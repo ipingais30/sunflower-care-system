@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Smart Sunflower Care</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .settings-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #1c293b;
+            border-radius: 16px;
+        }
+
+        h1, h2 {
+            color: #f5c542;
+        }
+
+        .setting-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #475569;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input, select {
+            padding: 11px;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #101827;
+            color: white;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #f5c542;
+            color: #101827;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            color: #f5c542;
+            text-decoration: none;
+        }
+
+        #message {
+            color: #f5c542;
+            margin-top: 15px;
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="popup.js"></script>
+</head>
+
+<body>
+
+<div class="settings-container">
+
+    <h1>⚙️ System Settings</h1>
+    <p>Manage your sunflower care system preferences.</p>
+
+    <h2>General Settings</h2>
+
+    <div class="setting-item">
+        <label for="username">Display Name</label>
+        <input type="text" id="username"
+               placeholder="Enter your name">
+    </div>
+
+    <div class="setting-item">
+        <label for="temperature">Temperature Unit</label>
+        <select id="temperature">
+            <option value="Celsius">Celsius (°C)</option>
+            <option value="Fahrenheit">Fahrenheit (°F)</option>
+        </select>
+    </div>
+
+    <div class="setting-item">
+        <label for="notifications">
+            <input type="checkbox" id="notifications">
+            Enable Care Notifications
+        </label>
+    </div>
+
+    <div class="setting-item">
+        <label for="reminders">
+            <input type="checkbox" id="reminders">
+            Enable Watering Reminders
+        </label>
+    </div>
+
+    <button onclick="saveSettings()">Save Settings</button>
+
+    <p id="message"></p>
+
+    <a href="index.html" class="back-link">← Back to Dashboard</a>
+
+</div>
+
+<script>
+    function saveSettings() {
+        const settings = {
+            username: document.getElementById("username").value,
+            temperature: document.getElementById("temperature").value,
+            notifications: document.getElementById("notifications").checked,
+            reminders: document.getElementById("reminders").checked
+        };
+
+        localStorage.setItem("sunflowerSettings", JSON.stringify(settings));
+
+        showSuccess("Settings saved successfully!");   
+}
+
+    window.onload = function() {
+        const settings = JSON.parse(
+            localStorage.getItem("sunflowerSettings")
+        );
+
+        if (settings) {
+            document.getElementById("username").value = settings.username || "";
+            document.getElementById("temperature").value = settings.temperature || "Celsius";
+            document.getElementById("notifications").checked = settings.notifications;
+            document.getElementById("reminders").checked = settings.reminders;
+        }
+    };
+</script>
+
+</body>
+</html>

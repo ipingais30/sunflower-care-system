@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Smart Sunflower Care</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #101827;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .signup-container {
+            width: 90%;
+            max-width: 420px;
+            padding: 35px;
+            background: #1c293b;
+            border-radius: 18px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #f5c542;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #101827;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: #f5c542;
+            color: #101827;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffd95c;
+        }
+
+        a {
+            color: #f5c542;
+            text-decoration: none;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="popup.js"></script>
+</head>
+
+<body>
+
+    <div class="signup-container">
+        <h1>🌻 Create Account</h1>
+        <p class="subtitle">Join Smart Sunflower Care System</p>
+
+        <form id="signupForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="Create a password"
+                   minlength="6" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirm your password" required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="message" id="message"></p>
+
+        <p class="message">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const message = document.getElementById("message");
+
+            if (password !== confirmPassword) {
+                showError("Passwords do not match!");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem("sunflowerUsers")) || [];
+
+            if (users.some(user => user.email === email)) {
+                showWarning("This email is already registered!");
+                return;
+            }
+
+            users.push({
+    name: name,
+    email: email,
+    password: password,
+    role: "user"
+});
+            localStorage.setItem("sunflowerUsers", JSON.stringify(users));
+
+           document.getElementById("signupForm").reset();
+
+showSuccess("Account created successfully!")
+    .then(() => {
+        window.location.href = "login.html";
+    });        });
+    </script>
+
+</body>
+</html>

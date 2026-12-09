@@ -8,7 +8,8 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="popup.js"></script>
 <body>
 
 <header class="navbar">
@@ -19,7 +20,11 @@
             <h2>Smart Sunflower Care</h2>
         </div>
     </div>
-
+<button type="button" class="mobile-menu-btn"
+    onclick="toggleMobileMenu()"
+    aria-label="Navigation menu">
+    ☰
+</button>
     <nav>
         <a href="index.html">Home</a>
         <a href="growth.html">Growth</a>
@@ -27,6 +32,22 @@
         <a href="watering.html">Watering</a>
         <a href="recommendations.html" class="active">Care</a>
         <a href="history.html">History</a>
+<a href="about.html">About</a>
+<div class="profile-menu">
+    <button type="button" class="profile-btn" onclick="toggleProfile()" aria-label="Account menu">
+        👤
+    </button>
+
+    <div class="profile-dropdown" id="profileDropdown" style="display: none;">
+        <div class="profile-info">
+            <strong id="navUsername">Guest</strong>
+            <p id="profileEmail"></p>
+        </div>
+<a href="profile.html">👤 Edit Profile</a>
+        <a href="settings.html">⚙️ Settings</a>
+        <a href="login.html" id="navAuth">Login</a>
+    </div>
+</div>
     </nav>
 </header>
 
@@ -272,6 +293,92 @@
 
 <div id="toast" class="toast"></div>
 <script src="script.js"></script>
+<script>
+    const navAuth = document.getElementById("navAuth");
 
+    if (localStorage.getItem("sunflowerCurrentUser")) {
+        navAuth.textContent = "Logout";
+        navAuth.style.color = "#ef4444";
+        navAuth.href = "#";
+navAuth.onclick = async function(event) {
+    event.preventDefault();
+
+    const confirmed = await showConfirm(
+        "Are you sure you want to logout?",
+        "Yes, Logout"
+    );
+
+    if (!confirmed) return;
+
+    localStorage.removeItem("sunflowerCurrentUser");
+
+    showSuccess("Logged out successfully!")
+        .then(() => {
+            window.location.href = "login.html";
+        });
+};
+            }
+</script>
+<script>
+    function toggleProfile() {
+        const dropdown = document.getElementById("profileDropdown");
+
+        dropdown.style.display =
+            dropdown.style.display === "none" ? "block" : "none";
+    }
+
+    const profileUser = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    if (profileUser) {
+        document.getElementById("navUsername").textContent =
+            profileUser.name;
+
+        document.getElementById("profileEmail").textContent =
+            profileUser.email;
+    }
+
+    document.addEventListener("click", function(event) {
+        if (!event.target.closest(".profile-menu")) {
+            document.getElementById("profileDropdown").style.display = "none";
+        }
+    });
+</script>
+<script>
+    const avatarAccount = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    const navProfileButton = document.querySelector(".profile-btn");
+
+    if (avatarAccount && navProfileButton) {
+
+        const savedPicture = localStorage.getItem(
+            "sunflowerPicture_" +
+            avatarAccount.email.toLowerCase()
+        );
+
+        if (savedPicture) {
+
+            navProfileButton.textContent = "";
+
+            navProfileButton.style.padding = "0";
+            navProfileButton.style.overflow = "hidden";
+            navProfileButton.style.borderRadius = "50%";
+
+            const profileImage = document.createElement("img");
+
+            profileImage.src = savedPicture;
+            profileImage.alt = "Profile Picture";
+            profileImage.style.width = "100%";
+            profileImage.style.height = "100%";
+            profileImage.style.objectFit = "cover";
+            profileImage.style.borderRadius = "50%";
+
+            navProfileButton.appendChild(profileImage);
+        }
+    }
+</script>
 </body>
 </html>

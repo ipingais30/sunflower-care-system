@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Smart Sunflower Care</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #101827;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            padding: 35px;
+            background: #1c293b;
+            border-radius: 18px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .login-container h1 {
+            color: #f5c542;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .login-container p {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .login-container label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #101827;
+            color: white;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: #f5c542;
+            color: #101827;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-container button:hover {
+            background: #ffd95c;
+        }
+
+        .login-container a {
+            color: #f5c542;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="popup.js"></script>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h1>🌻 Welcome Back</h1>
+        <p>Smart Sunflower Care and Seed Monitoring System</p>
+
+        <form id="loginForm">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+        </form>
+<a href="forgot-password.html"
+   style="display: block; text-align: center;
+   margin-top: 15px; color: #f5c542;
+   text-decoration: none;">
+    Forgot Password?
+</a>
+        <p>Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </p>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const password = document.getElementById("password").value;
+
+        const users = JSON.parse(localStorage.getItem("sunflowerUsers")) || [];
+
+        if (!users.some(account => account.email === "admin@sunflower.com")) {
+            users.push({
+                name: "System Admin",
+                email: "admin@sunflower.com",
+                password: "Admin123456",
+                role: "admin"
+            });
+
+            localStorage.setItem("sunflowerUsers", JSON.stringify(users));
+        }
+
+        const user = users.find(function(account) {
+            return account.email.toLowerCase() === email &&
+                   account.password === password;
+        });
+
+        if (user) {
+            localStorage.setItem("sunflowerCurrentUser", JSON.stringify({
+                name: user.name,
+                email: user.email,
+                role: user.role || "user"
+            }));
+showSuccess("Login successful! Welcome, " + user.name)
+    .then(() => {
+        window.location.href = "index.html";
+    });
+} else {
+    showError("Invalid email or password. Please try again.");
+}
+                });
+</script>
+</body>
+</html>

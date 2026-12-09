@@ -1188,3 +1188,163 @@ footer {
     opacity: 1;
     transform: translateY(0);
 }
+
+.logout-btn {
+    background: #b91c1c;
+    color: white;
+    padding: 15px 25px;
+    border: 1px solid #ef4444;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+}
+
+.profile-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.profile-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f5c542;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profile-btn:hover {
+    background: #ffda66;
+    box-shadow: 0 0 15px rgba(245, 197, 66, 0.4);
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 58px;
+    right: 0;
+    width: 250px;
+    background: #1c293b;
+    border: 1px solid #475569;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+}
+
+.profile-info {
+    padding: 10px;
+    border-bottom: 1px solid #475569;
+    margin-bottom: 10px;
+}
+
+.profile-info strong {
+    color: #f5c542;
+    font-size: 16px;
+}
+
+.profile-info p {
+    color: #cbd5e1;
+    font-size: 12px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.profile-dropdown a:hover {
+    background: #334155;
+}
+
+/* MOBILE HAMBURGER MENU */
+
+.mobile-menu-btn {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+        background: #f5c542;
+        color: #101827;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .navbar nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .navbar nav.mobile-open {
+        display: flex;
+    }
+
+    .navbar nav a {
+        padding: 12px;
+    }
+
+    .profile-dropdown {
+        position: static;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 10px;
+    }
+}
+
+/* MOBILE PROFILE FIX */
+
+@media (max-width: 600px) {
+
+    .profile-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .profile-dropdown {
+        position: static;
+        width: 100%;
+        margin-top: 12px;
+        box-sizing: border-box;
+    }
+}
+
+/* SWEETALERT POPUP FIX */
+
+.swal2-container {
+    z-index: 999999 !important;
+}

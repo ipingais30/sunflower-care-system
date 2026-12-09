@@ -7,7 +7,8 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="popup.js"></script>
 <body>
 
 <header class="navbar">
@@ -18,7 +19,11 @@
             <h2>Smart Sunflower Care</h2>
         </div>
     </div>
-
+<button type="button" class="mobile-menu-btn"
+    onclick="toggleMobileMenu()"
+    aria-label="Navigation menu">
+    ☰
+</button>
     <nav>
         <a href="index.html" class="active">Home</a>
         <a href="growth.html">Growth</a>
@@ -26,6 +31,24 @@
         <a href="watering.html">Watering</a>
         <a href="recommendations.html">Care</a>
         <a href="history.html">History</a>
+             <a href="about.html">About</a>
+       <div class="profile-menu">
+    <button type="button" class="profile-btn" onclick="toggleProfile()" aria-label="Account menu">
+        👤
+    </button>
+
+    <div class="profile-dropdown" id="profileDropdown" style="display: none;">
+        <div class="profile-info">
+            <strong id="navUsername">Guest</strong>
+            <p id="profileEmail"></p>
+        </div>
+<a href="profile.html">👤 Edit Profile</a>
+        <a href="settings.html">⚙️ Settings</a>
+<a href="admin.html" id="adminLink" style="display: none;">
+    🛡️ Admin Dashboard
+</a>        <a href="login.html" id="navAuth">Login</a>
+    </div>
+</div>
     </nav>
 </header>
 
@@ -47,6 +70,19 @@
             one simple dashboard.
         </p>
 
+<p id="userWelcome" class="hero-text"></p>
+
+<script>
+    const currentUser = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    if (currentUser) {
+        document.getElementById("userWelcome").textContent =
+            "Welcome back, " + currentUser.name + "! 🌻";
+    }
+</script>
+
         <div class="hero-buttons">
             <a href="monitoring.html" class="primary-btn">
                 Check Plant Status
@@ -55,6 +91,7 @@
             <a href="growth.html" class="secondary-btn">
                 View Growth
             </a>
+
         </div>
 
     </section>
@@ -179,7 +216,40 @@
                 <p>Receive recommendations based on plant conditions.</p>
                 <span>View recommendations →</span>
             </a>
+<a href="settings.html" class="action-card">
+    <div>⚙️</div>
+    <h3>System Settings</h3>
+    <p>Manage your account and website preferences.</p>
+    <span>Open settings →</span>
+</a>
 
+<a href="about.html" class="action-card">
+    <div>🌻</div>
+    <h3>About System</h3>
+    <p>Learn more about the Smart Sunflower Care system.</p>
+    <span>Learn more →</span>
+</a>
+
+<a href="login.html" class="action-card" id="loginCard">
+    <div>👤</div>
+    <h3>User Login</h3>
+    <p>Access your user account.</p>
+    <span>Login →</span>
+</a>
+
+<a href="signup.html" class="action-card" id="signupCard">
+    <div>📝</div>
+    <h3>Create Account</h3>
+    <p>Register a new account to use the system.</p>
+    <span>Sign Up →</span>
+</a>
+
+<a href="admin.html" class="action-card" id="adminCard" style="display: none;">
+    <div>🛠️</div>
+    <h3>Admin Dashboard</h3>
+    <p>View registered users and manage the system prototype.</p>
+    <span>Open Admin →</span>
+</a>
         </div>
 
     </section>
@@ -213,6 +283,133 @@
 
 <div id="toast" class="toast"></div>
 <script src="script.js"></script>
+<script>
+async function logoutUser() {
 
+    const confirmed = await showConfirm(
+        "Are you sure you want to logout?",
+        "Yes, Logout"
+    );
+
+    if (!confirmed) return;
+
+    localStorage.removeItem("sunflowerCurrentUser");
+
+    showSuccess("Logged out successfully!")
+        .then(() => {
+            window.location.href = "login.html";
+        });
+}
+</script>
+
+<script>
+    const navAuth = document.getElementById("navAuth");
+
+    if (localStorage.getItem("sunflowerCurrentUser")) {
+        navAuth.textContent = "Logout";
+        navAuth.style.color = "#ef4444";
+        navAuth.href = "#";
+
+        navAuth.onclick = function(event) {
+            event.preventDefault();
+            logoutUser();
+        };
+    }
+</script>
+
+<script>
+    if (localStorage.getItem("sunflowerCurrentUser")) {
+        document.getElementById("loginCard").style.display = "none";
+        document.getElementById("signupCard").style.display = "none";
+    }
+</script>
+
+<script>
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    if (loggedInUser) {
+        document.getElementById("navUsername").textContent =
+            "👤 " + loggedInUser.name;
+    }
+</script>
+
+<script>
+    function toggleProfile() {
+        const dropdown = document.getElementById("profileDropdown");
+
+        dropdown.style.display =
+            dropdown.style.display === "none" ? "block" : "none";
+    }
+
+    const profileUser = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    if (profileUser) {
+        document.getElementById("navUsername").textContent =
+            profileUser.name;
+
+        document.getElementById("profileEmail").textContent =
+            profileUser.email;
+    }
+
+    document.addEventListener("click", function(event) {
+        if (!event.target.closest(".profile-menu")) {
+            document.getElementById("profileDropdown").style.display = "none";
+        }
+    });
+</script>
+<script>
+    const adminAccount = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    if (adminAccount && adminAccount.role === "admin") {
+        document.getElementById("adminLink").style.display = "block";
+    }
+</script>
+
+<script>
+    if (adminAccount && adminAccount.role === "admin") {
+        document.getElementById("adminCard").style.display = "";
+    }
+</script>
+<script>
+    const avatarAccount = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    const navProfileButton = document.querySelector(".profile-btn");
+
+    if (avatarAccount && navProfileButton) {
+
+        const savedPicture = localStorage.getItem(
+            "sunflowerPicture_" +
+            avatarAccount.email.toLowerCase()
+        );
+
+        if (savedPicture) {
+
+            navProfileButton.textContent = "";
+
+            navProfileButton.style.padding = "0";
+            navProfileButton.style.overflow = "hidden";
+            navProfileButton.style.borderRadius = "50%";
+
+            const profileImage = document.createElement("img");
+
+            profileImage.src = savedPicture;
+            profileImage.alt = "Profile Picture";
+            profileImage.style.width = "100%";
+            profileImage.style.height = "100%";
+            profileImage.style.objectFit = "cover";
+            profileImage.style.borderRadius = "50%";
+
+            navProfileButton.appendChild(profileImage);
+        }
+    }
+</script>
 </body>
 </html>

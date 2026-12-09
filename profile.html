@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | Smart Sunflower Care</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-container {
+            width: 90%;
+            max-width: 450px;
+            padding: 35px;
+            background: #1c293b;
+            border-radius: 20px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .profile-avatar {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            background: #f5c542;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+        }
+
+        h1 {
+            color: #f5c542;
+            text-align: center;
+        }
+
+        .description {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #101827;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        input[readonly] {
+            color: #94a3b8;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #f5c542;
+            color: #101827;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #ffd95c;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #f5c542;
+            text-decoration: none;
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="popup.js"></script>
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <div class="profile-avatar" id="profileAvatar"
+     style="overflow: hidden;">
+    👤
+</div>
+
+<div style="text-align: center; margin-bottom: 20px;">
+
+    <label for="profilePicture"
+           style="color: #f5c542; cursor: pointer;">
+        📷 Upload Profile Picture
+    </label>
+
+    <input type="file"
+           id="profilePicture"
+           accept="image/jpeg,image/png,image/webp"
+           style="display: none;">
+
+    <button type="button"
+            id="removePicture"
+            style="background: transparent;
+                   color: #ff6b6b;
+                   border: none;
+                   cursor: pointer;
+                   margin-top: 10px;">
+        Remove Picture
+    </button>
+
+</div>
+
+        <h1>Edit Profile</h1>
+
+        <p class="description">
+            Manage your personal account information.
+        </p>
+
+        <form id="profileForm">
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" readonly>
+
+            <label for="role">Account Type</label>
+            <input type="text" id="role" readonly>
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+        </form>
+<a href="change-password.html" class="back-link">
+    🔒 Change Password
+</a>
+        <a href="index.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <script>
+        const profileUser = JSON.parse(
+            localStorage.getItem("sunflowerCurrentUser")
+        );
+
+        if (!profileUser) {
+           showWarning("Please login first.")
+    .then(() => {
+        window.location.replace("login.html");
+    }); 
+        } else {
+
+            document.getElementById("fullName").value =
+                profileUser.name;
+
+            document.getElementById("email").value =
+                profileUser.email;
+
+            document.getElementById("role").value =
+                profileUser.role === "admin" ? "Administrator" : "User";
+
+            document.getElementById("profileForm")
+                .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const newName = document
+                    .getElementById("fullName").value.trim();
+
+                if (!newName) {
+                    showWarning("Please enter your name.");
+                    return;
+                }
+
+                const users = JSON.parse(
+                    localStorage.getItem("sunflowerUsers")
+                ) || [];
+
+                const userIndex = users.findIndex(
+                    user => user.email.toLowerCase() ===
+                    profileUser.email.toLowerCase()
+                );
+
+                if (userIndex === -1) {
+                    showError("Account not found.");
+                    return;
+                }
+
+                users[userIndex].name = newName;
+
+                localStorage.setItem(
+                    "sunflowerUsers",
+                    JSON.stringify(users)
+                );
+
+                profileUser.name = newName;
+
+                localStorage.setItem(
+                    "sunflowerCurrentUser",
+                    JSON.stringify(profileUser)
+                );
+
+                showSuccess("Profile updated successfully!")
+    .then(() => {
+        window.location.href = "index.html";
+    });
+});
+}    </script>
+<script>
+    const pictureAccount = JSON.parse(
+        localStorage.getItem("sunflowerCurrentUser")
+    );
+
+    if (pictureAccount) {
+
+        const pictureKey = "sunflowerPicture_" +
+            pictureAccount.email.toLowerCase();
+
+        const avatar = document.getElementById("profileAvatar");
+        const pictureInput = document.getElementById("profilePicture");
+        const removeButton = document.getElementById("removePicture");
+
+        function displayPicture(source) {
+
+            avatar.textContent = "";
+
+            if (source) {
+                const image = document.createElement("img");
+
+                image.src = source;
+                image.style.width = "100%";
+                image.style.height = "100%";
+                image.style.objectFit = "cover";
+
+                avatar.appendChild(image);
+            } else {
+                avatar.textContent = "👤";
+            }
+        }
+
+        displayPicture(localStorage.getItem(pictureKey));
+
+        pictureInput.addEventListener("change", function() {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                showWarning("Please select a JPG, PNG or WEBP image.");
+                return;
+            }
+
+            if (file.size > 1024 * 1024) {
+                showWarning("Image size must be below 1MB.");
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+
+                try {
+                    localStorage.setItem(
+                        pictureKey,
+                        event.target.result
+                    );
+
+                    displayPicture(event.target.result);
+
+                    showSuccess("Profile picture updated successfully!");
+                } catch (error) {
+                    ShowError("Unable to save picture. Storage may be full.");
+                }
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+       removeButton.addEventListener("click", async function() {
+
+    if (await showConfirm("Remove your profile picture?", "Yes, Remove")) {
+
+        localStorage.removeItem(pictureKey);
+
+        pictureInput.value = "";
+
+        displayPicture(null);
+
+        showSuccess("Profile picture removed successfully!");
+    }
+});
+    }
+</script>
+</body>
+</html>

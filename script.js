@@ -537,7 +537,7 @@ if (saveMaintenanceBtn) {
 
         if (completedTasks.length === 0) {
 
-            alert("Please complete at least one maintenance task.");
+            showWarning("Please complete at least one maintenance task.");
 
             return;
         }
@@ -955,10 +955,12 @@ function loadHistory() {
 // CLEAR HISTORY
 if (clearHistoryBtn) {
 
-    clearHistoryBtn.addEventListener("click", function () {
+    clearHistoryBtn.addEventListener("click", async function () {
 
-        const confirmClear =
-            confirm("Are you sure you want to clear all history?");
+        const confirmClear = await showConfirm(
+            "Are you sure you want to clear all history?",
+            "Yes, Clear History"
+        );
 
         if (confirmClear) {
 
@@ -966,11 +968,10 @@ if (clearHistoryBtn) {
 
             loadHistory();
 
-            showToast("🗑️ History cleared successfully!");
+            showSuccess("History cleared successfully!");
         }
     });
 }
-
 
 // LOAD HISTORY AUTOMATICALLY
 if (historyList) {
@@ -995,4 +996,12 @@ function showToast(message) {
     setTimeout(function () {
         toast.classList.remove("show");
     }, 2500);
+}
+
+// MOBILE HAMBURGER MENU
+
+function toggleMobileMenu() {
+    const nav = document.querySelector(".navbar nav");
+
+    nav.classList.toggle("mobile-open");
 }
