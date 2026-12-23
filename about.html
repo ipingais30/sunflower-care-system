@@ -1,137 +1,3532 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Smart Sunflower Care</title>
-    <link rel="stylesheet" href="style.css">
+<script src="account-storage.js"></script>
+<script>
 
-    <style>
-        body {
-            margin: 0;
-            padding: 30px 15px;
-            min-height: 100vh;
-            background: #101827;
-            color: white;
-            font-family: Arial, sans-serif;
+(function () {
+
+    try {
+
+        const accountStorage =
+            window.SunflowerAccountStorage;
+
+        if (
+
+            !accountStorage ||
+
+            typeof accountStorage.hasValidSession !== "function" ||
+
+            !accountStorage.hasValidSession()
+
+        ) {
+
+            document.documentElement.style.visibility = "hidden";
+
+            window.location.replace("login.html");
+
         }
 
-        .about-container {
-            max-width: 800px;
-            margin: 30px auto;
-            padding: 35px;
-            background: #1c293b;
-            border-radius: 18px;
-            line-height: 1.7;
-        }
+    } catch {
 
-        h1, h2 {
-            color: #f5c542;
-        }
+        document.documentElement.style.visibility = "hidden";
 
-        .feature {
-            padding: 15px;
-            margin: 12px 0;
-            background: #26364b;
-            border-radius: 10px;
-        }
+        window.location.replace("login.html");
 
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #f5c542;
-            text-decoration: none;
-        }
-@media (max-width: 600px) {
-    body {
-        padding: 15px 12px;
     }
 
-    .about-container {
-        width: 100%;
-        box-sizing: border-box;
-        margin: 10px auto;
-        padding: 20px;
+})();
+
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About System | Smart Sunflower Care</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #1e293b;
+    padding: 20px;
+    border-bottom: 2px solid #facc15;
+}
+
+header a {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+.hero-banner {
+    background: linear-gradient(120deg,#1e293b,#164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.hero-icon {
+    font-size: 50px;
+}
+
+.page-label {
+    color: #facc15;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.hero-banner h1 {
+    color: #facc15;
+    font-size: 36px;
+    margin: 15px 0;
+    line-height: 1.4;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    line-height: 1.9;
+}
+
+.small {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+h2, h3, h4 {
+    color: #facc15;
+}
+
+.about-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.about-btn {
+    display: inline-block;
+    padding: 13px 18px;
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.about-btn:hover {
+    background: #eab308;
+}
+
+.about-btn.secondary {
+    background: #334155;
+    color: white;
+}
+
+.about-btn.secondary:hover {
+    background: #475569;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.about-stat {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.stat-icon {
+    font-size: 32px;
+}
+
+.stat-value {
+    color: #facc15;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.stat-label {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+    scroll-margin-top: 100px;
+    min-width: 0;
+}
+
+.about-panel h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.about-panel p {
+    line-height: 1.9;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.three-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.info-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.info-card h3 {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.info-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.info-icon {
+    font-size: 36px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.feature-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: border-color .2s, transform .2s;
+}
+
+.feature-card:hover {
+    border-color: #facc15;
+    transform: translateY(-3px);
+}
+
+.feature-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.feature-icon {
+    font-size: 35px;
+}
+
+.feature-number {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 18px 0 10px;
+}
+
+.feature-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+    flex: 1;
+}
+
+.feature-category {
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 10px 0 15px;
+}
+
+.feature-link {
+    display: block;
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: #facc15;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.feature-link:hover {
+    background: #facc15;
+    color: #0f172a;
+}
+
+.feature-search {
+    width: 100%;
+    padding: 14px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+}
+
+.feature-search:focus {
+    outline: 1px solid #facc15;
+}
+
+.quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.quick-nav a {
+    color: #cbd5e1;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 11px 15px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.quick-nav a:hover {
+    color: #facc15;
+    border-color: #facc15;
+}
+
+.objective-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.objective-row:last-child {
+    border-bottom: none;
+}
+
+.objective-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #facc15;
+    color: #0f172a;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.objective-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.objective-content h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.objective-content p {
+    color: #cbd5e1;
+    margin: 0;
+    font-size: 14px;
+}
+
+.architecture {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 25px;
+}
+
+.arch-box {
+    padding: 22px;
+    border: 1px solid #475569;
+    background: #1e293b;
+    border-radius: 13px;
+    text-align: center;
+    min-width: 0;
+}
+
+.arch-box h3 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.arch-box p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.arch-box.highlight {
+    border-color: #ca8a04;
+    background: #29271c;
+}
+
+.arch-icon {
+    font-size: 32px;
+}
+
+.arch-arrow {
+    text-align: center;
+    color: #facc15;
+    font-size: 28px;
+    padding: 12px;
+}
+
+.arch-caption {
+    color: #94a3b8;
+    text-align: center;
+    font-size: 12px;
+}
+
+.arch-split {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.workflow {
+    margin-top: 25px;
+}
+
+.workflow-step {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    padding-bottom: 28px;
+}
+
+.workflow-step:last-child {
+    padding-bottom: 0;
+}
+
+.workflow-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 45px;
+    bottom: 0;
+    left: 22px;
+    width: 2px;
+    background: #475569;
+}
+
+.workflow-number {
+    width: 46px;
+    height: 46px;
+    background: #facc15;
+    color: #0f172a;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.workflow-content {
+    flex: 1;
+    min-width: 0;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.workflow-content h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.workflow-content p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 0;
+}
+
+.tech-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.tech-logo {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 13px;
+}
+
+.tech-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.tech-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.tech-card a {
+    color: #facc15;
+    font-size: 13px;
+}
+
+.notice-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    line-height: 1.9;
+}
+
+.warning-box {
+    background: #422006;
+    border: 1px solid #a16207;
+    border-radius: 12px;
+    padding: 20px;
+    color: #fde68a;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+.roadmap-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.roadmap-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.roadmap-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.roadmap-content h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.roadmap-content p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.planned-label {
+    display: inline-block;
+    color: #c4b5fd;
+    background: #2e1065;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.developer-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.developer-avatar {
+    width: 90px;
+    height: 90px;
+    background: #facc15;
+    color: #0f172a;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    flex-shrink: 0;
+}
+
+.developer-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.developer-info h3 {
+    margin-top: 0;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #334155;
+    font-size: 14px;
+}
+
+.detail-row span:first-child {
+    color: #94a3b8;
+}
+
+.detail-row span:last-child {
+    text-align: right;
+    font-weight: bold;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.faq-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    margin: 14px 0;
+    overflow: hidden;
+}
+
+.faq-item summary {
+    cursor: pointer;
+    padding: 20px;
+    color: #facc15;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+.faq-item p {
+    padding: 0 20px 20px;
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 0;
+}
+
+.faq-item[open] {
+    border-color: #ca8a04;
+}
+
+.empty-message {
+    text-align: center;
+    color: #94a3b8;
+    padding: 30px;
+    grid-column: 1 / -1;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    padding: 30px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:1100px) {
+
+    .about-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
-    .about-container h1 {
-        font-size: 26px;
+    .feature-grid,
+    .three-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
-    .about-container h2 {
+}
+
+@media(max-width:768px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .hero-banner {
+        padding: 24px;
+    }
+
+    .hero-banner h1 {
+        font-size: 27px;
+    }
+
+    .about-panel {
+        padding: 18px;
+    }
+
+    .about-panel h2 {
         font-size: 21px;
     }
 
-    .about-container p {
-        font-size: 14px;
+    .about-grid,
+    .three-grid,
+    .feature-grid,
+    .arch-split {
+        grid-template-columns: 1fr;
     }
 
-    .feature {
-        padding: 12px;
+    .about-grid {
+        gap: 0;
     }
+
+    .about-stat {
+        padding: 18px;
+    }
+
+    .stat-value {
+        font-size: 27px;
+    }
+
+    .architecture {
+        padding: 15px;
+    }
+
+    .developer-card {
+        flex-direction: column;
+    }
+
+    .workflow-step {
+        gap: 12px;
+    }
+
+    .workflow-content {
+        padding: 15px;
+    }
+
+    .about-toolbar .about-btn {
+        flex: 1;
+        text-align: center;
+    }
+
 }
-    </style>
+
+@media(max-width:380px) {
+
+    .about-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .feature-card {
+        transition: none;
+    }
+
+    .feature-card:hover {
+        transform: none;
+    }
+
+}
+
+@media print {
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    header,
+    nav,
+    aside,
+    .about-toolbar,
+    .quick-nav,
+    .feature-link,
+    .feature-search,
+    #featureCount {
+        display: none !important;
+    }
+
+    .container {
+        max-width: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .about-panel,
+    .hero-banner,
+    .about-stat,
+    .feature-card,
+    .info-card,
+    .tech-card,
+    .arch-box,
+    .architecture,
+    .workflow-content,
+    .notice-box,
+    .warning-box,
+    .roadmap-item,
+    .developer-card,
+    .faq-item {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
+        break-inside: avoid;
+    }
+
+    h1,h2,h3,h4,p,span,strong,summary {
+        color: black !important;
+    }
+
+    .feature-grid,
+    .three-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
 </head>
 
 <body>
 
-<div class="about-container">
+<header>
+    <a href="index.html">← Back to Dashboard</a>
+</header>
 
-    <h1>🌻 About Our System</h1>
+<main class="container" id="aboutMain">
+
+    <!-- HERO BANNER -->
+
+    <section class="hero-banner">
+
+        <div class="hero-icon">ℹ️🌻</div>
+
+        <p class="page-label">
+            SYSTEM INFORMATION & PROJECT DOCUMENTATION
+        </p>
+
+        <h1>About Smart Sunflower Care</h1>
+
+        <p class="subtitle">
+            A comprehensive web-based cultivation
+            management system designed to support
+            sunflower planting, maintenance, risk
+            assessment, harvesting and seed management
+            through integrated digital tools.
+        </p>
+
+        <p class="small">
+            Academic Project | Web-Based Prototype
+        </p>
+
+        <div class="about-toolbar">
+
+            <a href="#systemFeatures" class="about-btn">
+                🌻 Explore System Features
+            </a>
+
+            <a href="#systemArchitecture"
+                class="about-btn secondary">
+                📐 System Architecture
+            </a>
+
+            <button class="about-btn secondary"
+                id="printButton">
+                📄 Print / Save PDF
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SYSTEM STATISTICS -->
+
+    <section class="about-stats">
+
+        <div class="about-stat">
+
+            <div class="stat-icon">🌻</div>
+
+            <div class="stat-value"
+                id="moduleCount">14</div>
+
+            <div class="stat-label">
+                Integrated System Modules
+            </div>
+
+        </div>
+
+        <div class="about-stat">
+
+            <div class="stat-icon">👥</div>
+
+            <div class="stat-value"
+                style="color:#38bdf8;">2</div>
+
+            <div class="stat-label">
+                Supported Account Roles
+            </div>
+
+        </div>
+
+        <div class="about-stat">
+
+            <div class="stat-icon">🌦️</div>
+
+            <div class="stat-value"
+                style="color:#22c55e;">1</div>
+
+            <div class="stat-label">
+                External Weather Data Provider
+            </div>
+
+        </div>
+
+        <div class="about-stat">
+
+            <div class="stat-icon">🌐</div>
+
+            <div class="stat-value"
+                style="color:#c084fc;">Web</div>
+
+            <div class="stat-label">
+                Browser-Based Application
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- QUICK NAVIGATION -->
+
+    <section class="about-panel">
+
+        <h2>📑 Explore This Page</h2>
+
+        <div class="quick-nav">
+
+            <a href="#overview">Overview</a>
+
+            <a href="#objectives">Objectives</a>
+
+            <a href="#targetUsers">Target Users</a>
+
+            <a href="#systemFeatures">System Features</a>
+
+            <a href="#systemArchitecture">Architecture</a>
+
+            <a href="#systemWorkflow">Workflow</a>
+
+            <a href="#technologies">Technologies</a>
+
+            <a href="#benefits">Benefits</a>
+
+            <a href="#security">Security</a>
+
+            <a href="#limitations">Limitations</a>
+
+            <a href="#future">Future Enhancements</a>
+
+            <a href="#developer">Developer</a>
+
+            <a href="#faq">FAQ</a>
+
+        </div>
+
+    </section>
+
+    <!-- SYSTEM OVERVIEW -->
+
+    <section class="about-panel" id="overview">
+
+        <p class="page-label">INTRODUCTION</p>
+
+        <h2>🌻 System Overview</h2>
+
+        <p class="subtitle">
+
+            Smart Sunflower Care and Seed Monitoring
+            System is a web-based academic prototype
+            developed to support organized sunflower
+            cultivation management.
+
+            The system combines planting preparation,
+            seed selection, sunlight assessment,
+            pest and disease guidance, watering,
+            soil management, weather information,
+            harvesting and seed inventory management
+            within a single digital platform.
+
+        </p>
+
+        <p class="subtitle">
+
+            Instead of requiring users to record the
+            individual growth of every sunflower plant,
+            the system allows users to manage cultivation
+            areas, planting plans and plant batches.
+
+            This approach is intended to make cultivation
+            management more practical for users who
+            maintain multiple sunflower plants.
+
+        </p>
+
+        <div class="notice-box">
+
+            <strong>System Development Approach</strong>
+
+            <p class="small">
+
+                The application uses user-entered
+                observations, mathematical calculations,
+                rule-based assessments and external
+                weather forecast data to provide
+                cultivation decision support.
+
+                It does not require physical sensors
+                or dedicated monitoring hardware.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECT BACKGROUND -->
+
+    <section class="about-panel">
+
+        <p class="page-label">PROJECT BACKGROUND</p>
+
+        <h2>📖 Why This System Was Developed</h2>
+
+        <p class="subtitle">
+
+            Successful sunflower cultivation requires
+            appropriate sunlight exposure, suitable soil,
+            effective watering, pest management and
+            proper harvesting practices.
+
+            Managing these activities manually can become
+            challenging when users cultivate multiple
+            plants or manage different planting areas.
+
+        </p>
+
+        <p class="subtitle">
+
+            Information about cultivation activities
+            may be recorded separately in notebooks,
+            spreadsheets or other applications,
+            making it difficult to review previous
+            assessments and organize maintenance tasks.
+
+            This project addresses these challenges
+            by bringing related cultivation tools
+            together into one accessible web application.
+
+        </p>
+
+        <div class="three-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">📋</div>
+
+                <h3>Organized Management</h3>
+
+                <p>
+                    Keep cultivation assessments,
+                    planting plans and maintenance
+                    records within one system.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">⚠️</div>
+
+                <h3>Risk Awareness</h3>
+
+                <p>
+                    Identify potential cultivation
+                    concerns using recorded observations
+                    and available weather information.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">💡</div>
+
+                <h3>Decision Support</h3>
+
+                <p>
+                    Provide practical calculations,
+                    recommendations and guidance
+                    for cultivation planning.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- VISION AND MISSION -->
+
+    <div class="about-grid">
+
+        <section class="about-panel">
+
+            <div class="info-icon">🎯</div>
+
+            <h2>Our Vision</h2>
+
+            <p class="subtitle">
+
+                To provide an accessible and organized
+                digital cultivation platform that helps
+                users make more informed sunflower care
+                and planting management decisions.
+
+            </p>
+
+        </section>
+
+        <section class="about-panel">
+
+            <div class="info-icon">🚀</div>
+
+            <h2>Our Mission</h2>
+
+            <p class="subtitle">
+
+                To simplify sunflower cultivation
+                management through integrated planning
+                tools, practical recommendations,
+                structured records and user-friendly
+                digital assistance.
+
+            </p>
+
+        </section>
+
+    </div>
+
+    <!-- SYSTEM OBJECTIVES -->
+
+    <section class="about-panel" id="objectives">
+
+        <p class="page-label">PROJECT OBJECTIVES</p>
+
+        <h2>🎯 System Objectives</h2>
+
+        <div class="objective-row">
+
+            <div class="objective-number">01</div>
+
+            <div class="objective-content">
+
+                <h3>Centralized Cultivation Management</h3>
+
+                <p>
+                    Develop an integrated platform for
+                    managing sunflower cultivation
+                    activities and related records.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="objective-row">
+
+            <div class="objective-number">02</div>
+
+            <div class="objective-content">
+
+                <h3>Intelligent Decision Support</h3>
+
+                <p>
+                    Provide rule-based assessments and
+                    recommendations based on user inputs
+                    and available cultivation information.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="objective-row">
+
+            <div class="objective-number">03</div>
+
+            <div class="objective-content">
+
+                <h3>Efficient Planting Preparation</h3>
+
+                <p>
+                    Assist users in selecting suitable
+                    sunflower varieties, estimating
+                    planting capacity and calculating
+                    cultivation requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="objective-row">
+
+            <div class="objective-number">04</div>
+
+            <div class="objective-content">
+
+                <h3>Improved Cultivation Risk Awareness</h3>
+
+                <p>
+                    Help users recognize potential
+                    sunlight, pest, soil, fertilizer
+                    and weather-related concerns.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="objective-row">
+
+            <div class="objective-number">05</div>
+
+            <div class="objective-content">
+
+                <h3>Organized Maintenance and Harvesting</h3>
+
+                <p>
+                    Support watering schedules,
+                    maintenance checklists, harvest
+                    readiness assessments and seed
+                    inventory management.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="objective-row">
+
+            <div class="objective-number">06</div>
+
+            <div class="objective-content">
+
+                <h3>Accessible User Experience</h3>
+
+                <p>
+                    Create a responsive web interface
+                    that supports desktop and mobile
+                    users without requiring a dedicated
+                    mobile application.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TARGET USERS -->
+
+    <section class="about-panel" id="targetUsers">
+
+        <p class="page-label">USER IDENTIFICATION</p>
+
+        <h2>👥 Target Users</h2>
+
+        <p class="subtitle">
+
+            The system is intended for individuals
+            and small cultivation projects that
+            require practical sunflower care tools.
+
+        </p>
+
+        <div class="three-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">👨‍🌾</div>
+
+                <h3>Small-Scale Growers</h3>
+
+                <p>
+                    Individuals managing small sunflower
+                    cultivation areas, planting plans
+                    and seed collection activities.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🏡</div>
+
+                <h3>Home Gardeners</h3>
+
+                <p>
+                    Users growing sunflowers in home
+                    gardens, containers or other
+                    suitable planting environments.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🌻</div>
+
+                <h3>Sunflower Enthusiasts</h3>
+
+                <p>
+                    Individuals interested in learning
+                    about sunflower varieties and
+                    improving plant care practices.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🎓</div>
+
+                <h3>Students</h3>
+
+                <p>
+                    Learners exploring agriculture,
+                    cultivation planning and digital
+                    information management systems.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🏫</div>
+
+                <h3>Educational Projects</h3>
+
+                <p>
+                    Academic demonstrations involving
+                    plant care, web technologies
+                    and decision-support applications.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🛡️</div>
+
+                <h3>System Administrators</h3>
+
+                <p>
+                    Authorized prototype administrators
+                    managing local accounts and reviewing
+                    system activity information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SYSTEM FEATURES -->
+
+    <section class="about-panel" id="systemFeatures">
+
+        <p class="page-label">INTEGRATED FUNCTIONALITIES</p>
+
+        <h2>🌻 System Features</h2>
+
+        <p class="subtitle">
+
+            The system consists of 14 main modules
+            that support different stages of sunflower
+            cultivation and system administration.
+
+        </p>
+
+        <input type="search"
+            id="featureSearch"
+            class="feature-search"
+            aria-label="Search system features"
+            placeholder="Search system features...">
+
+        <p class="small" id="featureCount">
+            Showing 14 system features
+        </p>
+
+        <div class="feature-grid"
+            id="featureGrid"></div>
+
+    </section>
+
+    <!-- SYSTEM ARCHITECTURE -->
+
+    <section class="about-panel"
+        id="systemArchitecture">
+
+        <p class="page-label">TECHNICAL STRUCTURE</p>
+
+        <h2>📐 System Architecture</h2>
+
+        <p class="subtitle">
+
+            The system uses a client-side web architecture.
+            Most calculations, assessments, interface
+            operations and data storage are handled
+            directly within the user's web browser.
+
+            Internet access is required to retrieve
+            external weather forecast information.
+
+        </p>
+
+        <div class="architecture">
+
+            <div class="arch-box">
+
+                <div class="arch-icon">👥</div>
+
+                <h3>System Users</h3>
+
+                <p>
+                    Regular Users & Administrators
+                </p>
+
+            </div>
+
+            <div class="arch-arrow">↕</div>
+
+            <div class="arch-box">
+
+                <div class="arch-icon">🖥️📱</div>
+
+                <h3>Presentation Layer</h3>
+
+                <p>
+                    Web Browser • HTML • CSS
+                </p>
+
+                <p>
+                    Dashboard, Forms, Navigation
+                    and Responsive Interfaces
+                </p>
+
+            </div>
+
+            <div class="arch-arrow">↕</div>
+
+            <div class="arch-box highlight">
+
+                <div class="arch-icon">⚙️</div>
+
+                <h3>Application Logic Layer</h3>
+
+                <p>
+                    JavaScript Processing
+                </p>
+
+                <p>
+                    Input Validation • Calculations
+                    • Rule-Based Assessments
+                    • Notification Processing
+                </p>
+
+            </div>
+
+            <div class="arch-arrow">↕</div>
+
+            <div class="arch-split">
+
+                <div class="arch-box">
+
+                    <div class="arch-icon">💾</div>
+
+                     <h3>Account-Based Data Storage</h3>
+
+<p>
+    Browser LocalStorage
+</p>
+
+<p>
+    Account Storage Integration
+    • Individual User Data Isolation
+    • Session Validation
+</p>
+
+<p>
+    Cultivation Records
+    • Planting Plans
+    • Maintenance Schedules
+    • Notifications
+    • Activity History
+    • User Preferences
+</p>               </div>
+
+                <div class="arch-box">
+
+                    <div class="arch-icon">🌦️</div>
+
+                    <h3>External Weather Service</h3>
+
+                    <p>
+                        Open-Meteo API
+                    </p>
+
+                    <p>
+                        Location Search,
+                        Current Weather
+                        and Forecast Data
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="arch-caption">
+
+                Conceptual client-side system architecture.
+                No dedicated application backend or
+                centralized database is implemented.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SYSTEM WORKFLOW -->
+
+    <section class="about-panel" id="systemWorkflow">
+
+        <p class="page-label">OPERATIONAL PROCESS</p>
+
+        <h2>🔄 How the System Works</h2>
+
+        <p class="subtitle">
+
+            Users can access individual modules
+            according to their cultivation needs.
+            The following workflow illustrates a
+            typical system usage process.
+
+        </p>
+
+        <div class="workflow">
+
+            <div class="workflow-step">
+
+                <div class="workflow-number">1</div>
+
+                <div class="workflow-content">
+
+                    <h3>Account Registration & Login</h3>
+
+                    <p>
+                        Users register a demonstration
+                        account and sign in to access
+                        the system dashboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="workflow-step">
+
+                <div class="workflow-number">2</div>
+
+                <div class="workflow-content">
+
+                    <h3>Cultivation Planning</h3>
+
+                    <p>
+                        Users select suitable sunflower
+                        varieties and estimate planting
+                        capacity, seed requirements
+                        and cultivation costs.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="workflow-step">
+
+                <div class="workflow-number">3</div>
+
+                <div class="workflow-content">
+
+                    <h3>Condition Assessment</h3>
+
+                    <p>
+                        Users enter sunlight observations,
+                        plant symptoms, soil information
+                        and other relevant cultivation
+                        conditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="workflow-step">
+
+                <div class="workflow-number">4</div>
+
+                <div class="workflow-content">
+
+                    <h3>System Processing</h3>
+
+                    <p>
+                        JavaScript processes the entered
+                        information using calculations
+                        and predefined decision rules
+                        to generate assessment results.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="workflow-step">
+
+                <div class="workflow-number">5</div>
+
+                <div class="workflow-content">
+
+                    <h3>Recommendations & Risk Awareness</h3>
+
+                    <p>
+                        Users receive cultivation guidance
+                        and can review saved assessments,
+                        weather information and relevant
+                        in-app risk notifications.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="workflow-step">
+
+                <div class="workflow-number">6</div>
+
+                <div class="workflow-content">
+
+                    <h3>Maintenance Management</h3>
+
+                    <p>
+                        Users organize watering schedules,
+                        maintenance tasks and care
+                        checklists according to their
+                        cultivation requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="workflow-step">
+
+                <div class="workflow-number">7</div>
+
+                <div class="workflow-content">
+
+                    <h3>Harvest & Seed Collection</h3>
+
+                    <p>
+                        Users assess harvest readiness,
+                        estimate potential seed yield
+                        and record collected seed stock.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="workflow-step">
+
+                <div class="workflow-number">8</div>
+
+                <div class="workflow-content">
+
+                    <h3>Record Review & Administration</h3>
+
+                    <p>
+                        Users review saved activity
+                        records, while administrators
+                        can manage locally registered
+                        accounts and system statistics.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TECHNOLOGIES USED -->
+
+    <section class="about-panel" id="technologies">
+
+        <p class="page-label">DEVELOPMENT TECHNOLOGIES</p>
+
+        <h2>💻 Technologies Used</h2>
+
+        <div class="three-grid">
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#c2410c;">
+                    HTML
+                </div>
+
+                <h3>HTML5</h3>
+
+                <p>
+                    Provides the structure of web pages,
+                    forms, tables, navigation elements
+                    and system content.
+                </p>
+
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Documentation ↗
+                </a>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#1d4ed8;">
+                    CSS
+                </div>
+
+                <h3>CSS3</h3>
+
+                <p>
+                    Controls interface appearance,
+                    responsive layouts, visual styling,
+                    animations and mobile compatibility.
+                </p>
+
+                <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Documentation ↗
+                </a>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#facc15;color:#0f172a;">
+                    JS
+                </div>
+
+                <h3>JavaScript</h3>
+
+                <p>
+                    Handles application logic,
+                    mathematical calculations,
+                    user interactions, validation
+                    and rule-based recommendations.
+                </p>
+
+                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Documentation ↗
+                </a>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#047857;">
+                    💾
+                </div>
+
+                <h3>Browser LocalStorage</h3>
+
+                <p>
+                    Stores system preferences,
+                    demonstration accounts,
+                    cultivation records and
+                    activity information locally.
+                </p>
+
+                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Documentation ↗
+                </a>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#0369a1;">
+                    🌦️
+                </div>
+
+                <h3>Open-Meteo API</h3>
+
+                <p>
+                    Supplies location search and
+                    weather forecast information
+                    for cultivation risk assessments.
+                </p>
+
+                <a href="https://open-meteo.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Official Website ↗
+                </a>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#7e22ce;">
+                    !
+                </div>
+
+                <h3>SweetAlert2</h3>
+
+                <p>
+                    Provides interactive notification
+                    popups, confirmation dialogs,
+                    success messages and warnings.
+                </p>
+
+                <a href="https://sweetalert2.github.io/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Official Website ↗
+                </a>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#334155;">
+                    GPS
+                </div>
+
+                <h3>Geolocation API</h3>
+
+                <p>
+                    Allows users to request their
+                    current location for weather
+                    retrieval when supported and
+                    permitted by the browser.
+                </p>
+
+                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Documentation ↗
+                </a>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#334155;">
+                    GH
+                </div>
+
+                <h3>GitHub Pages</h3>
+
+                <p>
+                    Provides static website hosting
+                    for publishing the web application
+                    online without a dedicated backend.
+                </p>
+
+                <a href="https://pages.github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Official Website ↗
+                </a>
+
+            </div>
+
+            <div class="tech-card">
+
+                <div class="tech-logo"
+                    style="background:#a16207;">
+                    IF
+                </div>
+
+                <h3>Rule-Based Decision Logic</h3>
+
+                <p>
+                    Uses predefined conditions,
+                    scoring methods and calculations
+                    to generate assessments and
+                    cultivation recommendations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SYSTEM BENEFITS -->
+
+    <section class="about-panel" id="benefits">
+
+        <p class="page-label">EXPECTED PROJECT BENEFITS</p>
+
+        <h2>✨ System Benefits</h2>
+
+        <div class="three-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">⏱️</div>
+
+                <h3>Time Efficiency</h3>
+
+                <p>
+                    Reduces the need to perform
+                    repetitive planting and watering
+                    calculations manually.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">💰</div>
+
+                <h3>Cost Planning</h3>
+
+                <p>
+                    Helps users estimate seed quantities,
+                    planting capacity and cultivation
+                    expenses before planting.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">💧</div>
+
+                <h3>Resource Management</h3>
+
+                <p>
+                    Supports organized watering,
+                    fertilizer calculations and
+                    maintenance planning.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🛡️</div>
+
+                <h3>Risk Awareness</h3>
+
+                <p>
+                    Highlights potential cultivation
+                    concerns using available inputs
+                    and predefined assessment rules.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">📊</div>
+
+                <h3>Structured Records</h3>
+
+                <p>
+                    Allows users to review saved
+                    assessments, cultivation activities
+                    and inventory information.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">📱</div>
+
+                <h3>Accessibility</h3>
+
+                <p>
+                    Provides a responsive web interface
+                    that can be accessed through
+                    supported desktop and mobile browsers.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="small">
+
+            These are intended system benefits.
+            Actual improvements in cultivation outcomes
+            depend on user practices, input accuracy
+            and real growing conditions.
+
+        </p>
+
+    </section>
+
+    <!-- SECURITY AND PRIVACY -->
+
+    <section class="about-panel" id="security">
+
+        <p class="page-label">DATA PROTECTION</p>
+
+        <h2>🔐 Security & Privacy</h2>
+
+        <div class="three-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">👤</div>
+
+                <h3>Account Authentication</h3>
+
+                <p>
+                    Demonstration account registration
+                    and login allow users to access
+                    the application using stored
+                    browser account information.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🛡️</div>
+
+                <h3>Role-Based Interface Access</h3>
+
+                <p>
+                    Administrator pages check the
+                    current account role before
+                    displaying administration tools.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">📋</div>
+
+                <h3>Input Validation</h3>
+
+                <p>
+                    System forms use validation rules
+                    to reduce invalid values and
+                    incorrect calculations.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">⚠️</div>
+
+                <h3>Confirmation Dialogs</h3>
+
+                <p>
+                    Selected destructive operations
+                    require user confirmation before
+                    deleting or modifying records.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">📍</div>
+
+                <h3>Location Permission</h3>
+
+                <p>
+                    The weather module requests browser
+                    permission before retrieving
+                    the user's current GPS location.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">📥</div>
+
+                <h3>Data Export</h3>
+
+                <p>
+                    Selected records and aggregate
+                    statistics can be exported.
+                    Dedicated account password fields
+                    are excluded from the supported
+                    summary exports.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="warning-box">
+
+            <strong>Important Prototype Security Notice</strong>
+
+            <p>
+
+                This system does not implement secure
+                server-side authentication, password
+                hashing or centralized authorization.
+
+                Account credentials are stored locally
+                and client-side role checks can be
+                bypassed by modifying browser storage.
+
+            </p>
+
+            <p>
+
+    Cultivation records, planting plans,
+    maintenance schedules, notifications,
+    activity history and system preferences
+    are separated by individual user accounts
+    through the Account Storage Integration.
+
+    This account-level data isolation operates
+    within the current browser environment
+    and does not provide production-grade
+    security or privacy protection.
+
+    Users should not enter real personal
+    passwords, confidential information
+    or sensitive cultivation data.
+
+</p>
+            <p>
+
+                Weather requests send the selected
+                location or coordinates to the external
+                weather service to retrieve forecasts.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SYSTEM LIMITATIONS -->
+
+    <section class="about-panel" id="limitations">
+
+        <p class="page-label">PROJECT SCOPE & CONSTRAINTS</p>
+
+        <h2>⚠️ System Limitations</h2>
+
+        <div class="about-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">📡</div>
+
+                <h3>No Physical Sensors</h3>
+
+                <p>
+                    The application does not automatically
+                    measure soil moisture, soil pH,
+                    sunlight exposure or actual
+                    conditions at the planting site.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">💾</div>
+
+                <h3>Local Browser Storage</h3>
+
+                <p>
+                    Saved information is limited to
+                    the current browser and website
+                    storage environment. Clearing
+                    browser data may remove records.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🤖</div>
+
+                <h3>Rule-Based Assistance</h3>
+
+                <p>
+                    The Smart Chat Assistant uses
+                    predefined rules and responses.
+                    It does not use a trained large
+                    language model or generative AI API.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">📷</div>
+
+                <h3>No AI Image Diagnosis</h3>
+
+                <p>
+                    Plant images can be used for
+                    visual reference where supported,
+                    but the system does not perform
+                    automated image-based disease detection.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🌦️</div>
+
+                <h3>Weather Forecast Dependency</h3>
+
+                <p>
+                    Weather information depends on
+                    external API availability,
+                    internet connectivity and forecast
+                    accuracy. It is not a direct
+                    measurement from the user's farm.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🔔</div>
+
+                <h3>In-App Notifications</h3>
+
+                <p>
+                    Notifications and reminder processing
+                    depend on the relevant website
+                    functionality being active.
+                    Background mobile push notifications
+                    are not implemented.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">🧮</div>
+
+                <h3>Estimated Results</h3>
+
+                <p>
+                    Planting capacity, cultivation costs,
+                    water requirements and seed yield
+                    calculations are estimates based
+                    on entered information and assumptions.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">⚙️</div>
+
+                 <h3>Client-Side System Limitations</h3>
+
+<p>
+    Account management, data isolation,
+    notification processing and session
+    validation operate within the browser.
+
+    The system does not implement a dedicated
+    backend, centralized database or
+    server-side security enforcement.
+
+    Cross-device synchronization is not
+    supported by the current prototype.
+</p>           </div>
+
+        </div>
+
+        <div class="notice-box">
+
+            <strong>Cultivation Guidance Disclaimer</strong>
+
+            <p class="small">
+
+                System recommendations are intended
+                to support general cultivation decisions.
+                They do not replace professional
+                agricultural advice, laboratory soil
+                testing, verified product instructions
+                or official weather warnings.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FUTURE ENHANCEMENTS -->
+
+    <section class="about-panel" id="future">
+
+        <p class="page-label">FUTURE DEVELOPMENT ROADMAP</p>
+
+        <h2>🚀 Future Enhancements</h2>
+
+        <p class="subtitle">
+
+            The following enhancements represent
+            potential future development opportunities.
+            They are not implemented features
+            of the current prototype.
+
+        </p>
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-icon">☁️</div>
+
+            <div class="roadmap-content">
+
+                <h3>Cloud Database & Backend Integration</h3>
+
+<p>
+    Upgrade the existing browser-based
+    account storage architecture to a
+    centralized cloud database with
+    dedicated backend services.
+
+    Enable cross-device synchronization,
+    server-side data authorization,
+    secure account-specific records
+    and automated cloud backups.
+</p>
+                <span class="planned-label">
+                    Proposed Enhancement
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-icon">🔐</div>
+
+            <div class="roadmap-content">
+
+                <h3>Secure Authentication</h3>
+
+                <p>
+                    Implement server-side authorization,
+                    secure password hashing,
+                    account recovery and improved
+                    session management.
+                </p>
+
+                <span class="planned-label">
+                    Proposed Enhancement
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-icon">🤖</div>
+
+            <div class="roadmap-content">
+
+                <h3>Advanced AI Assistant</h3>
+
+                <p>
+                    Explore secure integration with
+                    artificial intelligence services
+                    to provide more flexible and
+                    context-aware cultivation assistance.
+                </p>
+
+                <span class="planned-label">
+                    Proposed Enhancement
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-icon">📷</div>
+
+            <div class="roadmap-content">
+
+                <h3>Image-Based Disease Assessment</h3>
+
+                <p>
+                    Explore validated computer vision
+                    models for identifying possible
+                    plant disease symptoms from images.
+                </p>
+
+                <span class="planned-label">
+                    Proposed Enhancement
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-icon">📱</div>
+
+            <div class="roadmap-content">
+
+                <h3>Progressive Web Application</h3>
+
+                <p>
+                    Improve installability, offline
+                    functionality and supported
+                    mobile notification capabilities.
+                </p>
+
+                <span class="planned-label">
+                    Proposed Enhancement
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-icon">📈</div>
+
+            <div class="roadmap-content">
+
+                <h3>Advanced Cultivation Analytics</h3>
+
+                <p>
+                    Introduce detailed reports,
+                    cultivation area comparisons,
+                    resource usage trends and
+                    historical performance analysis.
+                </p>
+
+                <span class="planned-label">
+                    Proposed Enhancement
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-icon">💾</div>
+
+            <div class="roadmap-content">
+
+                <h3>Data Restoration & Recovery</h3>
+
+                <p>
+                    Add validated backup import,
+                    restoration controls and
+                    improved data recovery procedures.
+                </p>
+
+                <span class="planned-label">
+                    Proposed Enhancement
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DEVELOPER INFORMATION -->
+
+    <section class="about-panel" id="developer">
+
+        <p class="page-label">PROJECT INFORMATION</p>
+
+        <h2>👨‍💻 Developer Information</h2>
+
+        <div class="developer-card">
+
+            <div class="developer-avatar">
+                👨‍💻
+            </div>
+
+            <div class="developer-info">
+
+                <h3>Smart Sunflower Care Project</h3>
+
+                <p class="subtitle">
+
+                    An academic web development project
+                    combining information technology
+                    and digital cultivation management.
+
+                </p>
+
+                <div class="detail-row">
+
+                    <span>Project Developer</span>
+
+                    <span id="developerName">
+                        Project Student
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Programme</span>
+
+                    <span>
+                        Diploma in Information Technology
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Institution</span>
+
+                    <span>
+                        Goon International College
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Project Category</span>
+
+                    <span>
+                        Web-Based Cultivation Management
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Development Status</span>
+
+                    <span style="color:#22c55e;">
+                        Academic Prototype
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Main Modules</span>
+
+                    <span>14 Integrated Modules</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="notice-box">
+
+            <strong>Project Purpose</strong>
+
+            <p class="small">
+
+                This application demonstrates the
+                practical use of web technologies,
+                information management, user interface
+                design and rule-based decision support
+                in sunflower cultivation management.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+
+    <section class="about-panel" id="faq">
+
+        <p class="page-label">HELP & SYSTEM INFORMATION</p>
+
+        <h2>❓ Frequently Asked Questions</h2>
+
+        <details class="faq-item">
+
+            <summary>
+                What is the main purpose of this system?
+            </summary>
+
+            <p>
+
+                The system helps users organize
+                sunflower cultivation activities,
+                plan planting requirements, assess
+                potential risks and manage maintenance,
+                harvesting and seed collection records.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Does the system require physical sensors?
+            </summary>
+
+            <p>
+
+                No. The current prototype uses
+                user-entered observations, calculations
+                and external weather information.
+                Physical sensors are not required.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Do users need to record every sunflower individually?
+            </summary>
+
+            <p>
+
+                No. Users can organize information
+                according to planting areas, cultivation
+                plans and plant batches instead of
+                recording every sunflower individually.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Is the Smart Chat Assistant a real AI chatbot?
+            </summary>
+
+            <p>
+
+                The current Smart Chat Assistant
+                is rule-based. It uses predefined
+                responses and relevant saved records
+                to provide cultivation assistance.
+
+                It does not use a generative AI model.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Where does the weather information come from?
+            </summary>
+
+            <p>
+
+                Weather information is retrieved
+                from Open-Meteo using a selected
+                location or supported browser
+                geolocation.
+
+                The information represents weather
+                model data and forecasts rather than
+                direct measurements from the user's farm.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Can the system work without internet access?
+            </summary>
+
+            <p>
+
+                Some local calculations and stored
+                records may remain accessible when
+                the application files are available.
+
+                External weather services and online
+                dependencies require internet access.
+
+                Full offline support is not implemented.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Where is the system data stored?
+            </summary>
+
+            <p>
+
+                The system stores information using
+                browser LocalStorage. Records are
+                associated with the current browser
+                and website storage environment,
+                rather than a centralized database.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Can users access the same records on different devices?
+            </summary>
+
+            <p>
+
+                Automatic cross-device synchronization
+                is not available in the current
+                prototype. Each browser maintains
+                its own locally stored records.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Will reminders appear when the website is closed?
+            </summary>
+
+            <p>
+
+                No background push notification service
+                is implemented. Reminder processing
+                requires the relevant website
+                functionality to be running.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Is the system suitable for large commercial farms?
+            </summary>
+
+            <p>
+
+                The current version is primarily an
+                academic prototype intended for
+                educational use, home gardening
+                and small cultivation projects.
+
+                Commercial deployment would require
+                further validation, security improvements
+                and more advanced data management.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Can the system be used on mobile phones?
+            </summary>
+
+            <p>
+
+                Yes. The application uses responsive
+                web layouts designed to support
+                desktop and mobile browsers.
+
+                Some functionality may depend on
+                browser capabilities and permissions.
+
+            </p>
+
+        </details>
+
+        <details class="faq-item">
+
+            <summary>
+                Can users download their cultivation records?
+            </summary>
+
+            <p>
+
+                Supported records can be exported
+                through Activity History and System
+                Settings.
+
+                The backup feature exports a data
+                snapshot, but automatic backup
+                restoration is not implemented.
+
+            </p>
+
+        </details>
+
+        <div class="about-toolbar">
+
+            <a href="chatbox.html" class="about-btn">
+                🤖 Ask Smart Assistant
+            </a>
+
+            <a href="settings.html"
+                class="about-btn secondary">
+                ⚙️ System Settings
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL SECTION -->
+
+    <section class="hero-banner">
+
+        <div class="hero-icon">🌻</div>
+
+        <p class="page-label">
+            SMART CULTIVATION MANAGEMENT
+        </p>
+
+        <h2 style="font-size:28px;">
+            Plan Better. Grow Smarter.
+        </h2>
+
+        <p class="subtitle">
+
+            Bringing sunflower cultivation planning,
+            care management and digital decision
+            support together in one integrated
+            web-based platform.
+
+        </p>
+
+        <div class="about-toolbar">
+
+            <a href="index.html" class="about-btn">
+                🏠 Return to Dashboard
+            </a>
+
+            <button id="backToTop"
+                class="about-btn secondary">
+                ↑ Back to Top
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <strong>
+        Smart Sunflower Care and Seed Monitoring System
+    </strong>
 
     <p>
-        Smart Sunflower Care and Seed Monitoring System is a
-        web-based prototype designed to help users manage and
-        monitor sunflower growth and plant care activities.
+        Academic Web-Based Prototype
+        | Diploma in Information Technology
     </p>
-
-    <h2>Our Purpose</h2>
 
     <p>
-        The main purpose of this system is to make sunflower
-        care easier and more organized by providing useful
-        information about plant growth, environmental
-        conditions and maintenance activities.
+        Weather Data Provider:
+
+        <a href="https://open-meteo.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color:#facc15;">
+            Open-Meteo
+        </a>
+
     </p>
-
-    <h2>System Features</h2>
-
-    <div class="feature">
-        <strong>Growth Tracking</strong>
-        <p>Record and monitor sunflower growth progress.</p>
-    </div>
-
-    <div class="feature">
-        <strong>Environmental Monitoring</strong>
-        <p>View temperature, humidity and soil moisture values.</p>
-    </div>
-
-    <div class="feature">
-        <strong>Watering Management</strong>
-        <p>Manage watering and plant maintenance activities.</p>
-    </div>
-
-    <div class="feature">
-        <strong>Care Recommendations</strong>
-        <p>Receive recommendations based on recorded plant conditions.</p>
-    </div>
-
-    <div class="feature">
-        <strong>Monitoring History</strong>
-        <p>Review previous monitoring and maintenance records.</p>
-    </div>
-
-    <h2>Technology Used</h2>
 
     <p>
-        This prototype is developed using HTML, CSS and JavaScript.
-        Environmental values are entered by users and are not
-        collected through physical sensors.
+        Cultivation Planning • Care Management
+        • Intelligent Decision Support
     </p>
 
-    <a href="index.html" class="back-link">← Back to Dashboard</a>
+</footer>
 
-</div>
+<script>
+
+(function () {
+
+"use strict";
+
+const get = id => document.getElementById(id);
+
+// PROJECT DEVELOPER INFORMATION
+
+const projectDeveloper = "Project Student";
+
+get("developerName").textContent =
+    projectDeveloper;
+
+// CURRENT ACCOUNT
+
+function getSession() {
+
+    try {
+
+        const accountStorage =
+            window.SunflowerAccountStorage;
+
+        if (
+
+            !accountStorage ||
+
+            typeof accountStorage.hasValidSession !== "function" ||
+
+            !accountStorage.hasValidSession()
+
+        ) {
+
+            return null;
+
+        }
+
+        return accountStorage.getCurrentAccount();
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+// MAIN SYSTEM FEATURES
+
+const features = [
+
+    {
+        icon: "🏠",
+        name: "Smart Dashboard",
+        category: "SYSTEM OVERVIEW",
+        file: "index.html",
+        description:
+            "Provides a centralized overview of saved cultivation information, planting capacity, seed inventory, notifications and available system modules."
+    },
+
+    {
+        icon: "☀️",
+        name: "Smart Sunlight Advisor",
+        category: "CULTIVATION MANAGEMENT",
+        file: "sunlight.html",
+        description:
+            "Assesses user-entered sunlight exposure, planting environment and shade conditions to provide sunlight suitability guidance and risk awareness."
+    },
+
+    {
+        icon: "🐛",
+        name: "Smart Pest & Disease Control",
+        category: "CULTIVATION MANAGEMENT",
+        file: "pest-disease.html",
+        description:
+            "Uses recorded plant symptoms and severity information to suggest possible pest or disease conditions, management actions and prevention guidance."
+    },
+
+    {
+        icon: "💧",
+        name: "Watering & Maintenance",
+        category: "CULTIVATION MANAGEMENT",
+        file: "watering.html",
+        description:
+            "Provides watering assessments, irrigation volume calculations, watering schedules, maintenance tasks and actual water usage records."
+    },
+
+    {
+        icon: "📋",
+        name: "Care Recommendations",
+        category: "CULTIVATION MANAGEMENT",
+        file: "recommendations.html",
+        description:
+            "Reviews available saved assessments to generate prioritized cultivation recommendations and organized care checklists."
+    },
+
+    {
+        icon: "🌱",
+        name: "Smart Seed Selection",
+        category: "PLANTING MANAGEMENT",
+        file: "seed-selection.html",
+        description:
+            "Helps users compare sunflower varieties and identify potentially suitable seeds based on planting purpose, available space and preferred characteristics."
+    },
+
+    {
+        icon: "📐",
+        name: "Smart Planting Planner",
+        category: "PLANTING MANAGEMENT",
+        file: "planting-planner.html",
+        description:
+            "Calculates estimated planting capacity, row arrangements, seed requirements and cultivation costs based on user-entered land dimensions and spacing."
+    },
+
+    {
+        icon: "🧪",
+        name: "Smart Fertilizer & Soil Assistant",
+        category: "PLANTING MANAGEMENT",
+        file: "fertilizer-soil.html",
+        description:
+            "Assesses entered soil conditions, provides nutrient information and calculates fertilizer quantities based on user-entered application rates."
+    },
+
+    {
+        icon: "🌦️",
+        name: "Live Weather & Risk Advisory",
+        category: "PLANTING MANAGEMENT",
+        file: "weather.html",
+        description:
+            "Retrieves external weather information and forecasts to provide rule-based cultivation risk guidance for watering, plant protection and maintenance."
+    },
+
+    {
+        icon: "🌻",
+        name: "Smart Harvest & Seed Collection",
+        category: "PLANTING MANAGEMENT",
+        file: "harvest.html",
+        description:
+            "Supports harvest readiness assessments, estimated harvest dates, seed yield calculations, seed quality observations and collected seed inventory."
+    },
+
+    {
+        icon: "🔔",
+        name: "Smart Notification Centre",
+        category: "SMART ASSISTANCE",
+        file: "notifications.html",
+        description:
+            "Organizes in-app risk notifications, saved cultivation alerts and scheduled reminders according to available notification preferences."
+    },
+
+    {
+        icon: "🤖",
+        name: "Smart Chat Assistant",
+        category: "SMART ASSISTANCE",
+        file: "chatbox.html",
+        description:
+            "Provides rule-based cultivation assistance using predefined responses and relevant saved system records when context access is enabled."
+    },
+
+    {
+        icon: "📊",
+        name: "Activity History",
+        category: "SMART ASSISTANCE",
+        file: "history.html",
+        description:
+            "Consolidates saved activity records from connected modules and provides search, filtering, record review and supported export functions."
+    },
+
+    {
+        icon: "🛡️",
+        name: "Admin Dashboard",
+        category: "SYSTEM ADMINISTRATION",
+        file: "admin.html",
+        adminOnly: true,
+        description:
+            "Provides prototype administrators with local account management, cultivation statistics, system activity summaries and module management tools."
+    }
+
+];
+
+// ELEMENT HELPER
+
+function element(tag,className,text) {
+
+    const node = document.createElement(tag);
+
+    if (className) {
+
+        node.className = className;
+
+    }
+
+    if (text !== undefined) {
+
+        node.textContent = text;
+
+    }
+
+    return node;
+
+}
+
+// RENDER SYSTEM FEATURES
+
+function renderFeatures() {
+
+    const grid = get("featureGrid");
+
+    const search = get("featureSearch")
+        .value.trim().toLowerCase();
+
+    const session = getSession();
+
+    grid.replaceChildren();
+
+    const filtered = features
+
+        .map((feature,index) => ({
+
+            ...feature,
+
+            number: index + 1
+
+        }))
+
+        .filter(feature => {
+
+            const searchable = (
+
+                feature.name + " " +
+
+                feature.category + " " +
+
+                feature.description
+
+            ).toLowerCase();
+
+            return searchable.includes(search);
+
+        });
+
+    get("moduleCount").textContent =
+        features.length;
+
+    get("featureCount").textContent =
+
+        "Showing " +
+
+        filtered.length +
+
+        " of " +
+
+        features.length +
+
+        " system features";
+
+    if (!filtered.length) {
+
+        grid.appendChild(element(
+
+            "div",
+
+            "empty-message",
+
+            "No matching system features found."
+
+        ));
+
+        return;
+
+    }
+
+    filtered.forEach(feature => {
+
+        const card = element(
+
+            "article",
+
+            "feature-card"
+
+        );
+
+        const top = element(
+
+            "div",
+
+            "feature-top"
+
+        );
+
+        const icon = element(
+
+            "div",
+
+            "feature-icon",
+
+            feature.icon
+
+        );
+
+        const number = element(
+
+            "span",
+
+            "feature-number",
+
+            "MODULE " +
+
+            String(feature.number).padStart(2,"0")
+
+        );
+
+        top.append(icon,number);
+
+        const title = element(
+
+            "h3",
+
+            "",
+
+            feature.name
+
+        );
+
+        const description = element(
+
+            "p",
+
+            "",
+
+            feature.description
+
+        );
+
+        const category = element(
+
+            "div",
+
+            "feature-category",
+
+            feature.category
+
+        );
+
+        card.append(
+
+            top,
+
+            title,
+
+            description,
+
+            category
+
+        );
+
+        if (feature.adminOnly &&
+            (!session || session.role !== "admin")) {
+
+            const restricted = element(
+
+                "div",
+
+                "feature-link",
+
+                "🔒 Administrator Access Only"
+
+            );
+
+            restricted.style.color = "#94a3b8";
+
+            card.appendChild(restricted);
+
+        } else {
+
+            const link = element(
+
+                "a",
+
+                "feature-link",
+
+                "Open Module →"
+
+            );
+
+            link.href = feature.file;
+
+            card.appendChild(link);
+
+        }
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+// PRINT SYSTEM INFORMATION
+
+function printSystemInformation() {
+
+    const search = get("featureSearch");
+
+    const previousSearch = search.value;
+
+    const faqItems = Array.from(
+
+        document.querySelectorAll(".faq-item")
+
+    );
+
+    const previousStates = faqItems.map(
+
+        item => item.open
+
+    );
+
+    search.value = "";
+
+    renderFeatures();
+
+    faqItems.forEach(item => {
+
+        item.open = true;
+
+    });
+
+    function restorePrintState() {
+
+        search.value = previousSearch;
+
+        faqItems.forEach((item,index) => {
+
+            item.open = previousStates[index];
+
+        });
+
+        renderFeatures();
+
+        window.removeEventListener(
+
+            "afterprint",
+
+            restorePrintState
+
+        );
+
+    }
+
+    window.addEventListener(
+
+        "afterprint",
+
+        restorePrintState
+
+    );
+
+    window.print();
+
+}
+
+// EVENT LISTENERS
+
+get("featureSearch").addEventListener(
+
+    "input",
+
+    renderFeatures
+
+);
+
+get("printButton").addEventListener(
+
+    "click",
+
+    printSystemInformation
+
+);
+
+get("backToTop").addEventListener(
+
+    "click",
+
+    function() {
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches ? "auto" : "smooth"
+
+        });
+
+    }
+
+);
+
+window.addEventListener("storage",event => {
+
+    if (event.key === null ||
+
+        event.key === "sunflowerCurrentUser") {
+
+        renderFeatures();
+
+    }
+
+});
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    function() {
+
+        if (!document.hidden) {
+
+            renderFeatures();
+
+        }
+
+    }
+
+);
+
+// INITIALIZE ABOUT PAGE
+
+renderFeatures();
+
+})();
+
+</script>
+
+<script src="navigation.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,2801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="account-storage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Planting Planner | Smart Sunflower Care</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: #1e293b;
+    padding: 20px;
+    border-bottom: 2px solid #facc15;
+}
+
+header a {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+h1, h2, h3 {
+    color: #facc15;
+}
+
+.subtitle, .small {
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+.small {
+    font-size: 13px;
+}
+
+.hero-banner {
+    background: linear-gradient(120deg, #1e293b, #164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.hero-icon {
+    font-size: 45px;
+}
+
+.page-label {
+    color: #facc15;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+.hero-banner h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.hero-banner .subtitle {
+    color: #cbd5e1;
+    max-width: 850px;
+}
+
+.planner-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.overview-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 22px;
+    overflow-wrap: anywhere;
+    transition: 0.3s;
+}
+
+.overview-card:hover {
+    border-color: #facc15;
+    transform: translateY(-3px);
+}
+
+.overview-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.overview-label {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.overview-value {
+    color: #facc15;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.container label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.container input,
+.container select {
+    width: 100%;
+    padding: 13px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+.container input:focus,
+.container select:focus {
+    outline: none;
+    border-color: #facc15;
+}
+
+.container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.container button:hover {
+    background: #eab308;
+}
+
+.container button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.container button.secondary {
+    background: #334155;
+    color: white;
+}
+
+.container button.secondary:hover {
+    background: #475569;
+}
+
+.container button.danger {
+    background: #7f1d1d;
+    color: white;
+}
+
+.container button.danger:hover {
+    background: #991b1b;
+}
+
+.import-box {
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.import-box strong {
+    color: #facc15;
+}
+
+.integration-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.integration-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.integration-card h3 {
+    font-size: 16px;
+}
+
+.integration-icon {
+    font-size: 32px;
+}
+
+.connection-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #334155;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.connection-status.connected {
+    background: #14532d;
+    color: #86efac;
+}
+
+.connection-status.warning {
+    background: #713f12;
+    color: #fde047;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.stat-label {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.stat-value {
+    color: #facc15;
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.info {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.info strong {
+    color: #facc15;
+}
+
+.info p {
+    margin-bottom: 0;
+}
+
+.layout {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.cost-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.total-cost-card {
+    border-color: #ca8a04;
+    background: #29271c;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.guide-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    line-height: 1.7;
+}
+
+.guide-icon {
+    font-size: 35px;
+}
+
+.guide-item p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.history-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #facc15;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.history-item strong {
+    color: #facc15;
+    font-size: 18px;
+}
+
+.history-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.history-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.empty-state {
+    padding: 25px;
+    background: #0f172a;
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+@media (max-width: 1100px) {
+    .planner-overview,
+    .cost-grid,
+    .guide-grid,
+    .integration-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .grid,
+    .guide-grid,
+    .integration-grid,
+    .history-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .hero-banner {
+        padding: 22px;
+    }
+
+    .hero-banner h1 {
+        font-size: 26px;
+    }
+
+    .overview-card {
+        padding: 16px;
+    }
+
+    .overview-value,
+    .stat-value {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 380px) {
+    .planner-overview,
+    .cost-grid,
+    .history-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    main.container,
+    main.container * {
+        visibility: visible;
+    }
+
+    main.container {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 10px !important;
+    }
+
+    header, footer, button,
+    .planner-overview,
+    #integrationCard,
+    #inputCard,
+    #historyCard,
+    #guideCard,
+    #nextStepsCard {
+        display: none !important;
+    }
+
+    .grid {
+        display: block;
+    }
+
+    .hero-banner,
+    .card,
+    .stat,
+    .info,
+    .layout {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    h1, h2, h3,
+    .hero-banner h1,
+    .info strong,
+    .stat-value,
+    .page-label {
+        color: #333 !important;
+    }
+
+    .small,
+    .subtitle,
+    .hero-banner .subtitle,
+    .stat-label {
+        color: #555 !important;
+    }
+
+    canvas {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="hero-banner">
+        <div class="hero-icon">📐🌻</div>
+
+        <p class="page-label">
+            SMART PLANTING MANAGEMENT
+        </p>
+
+        <h1>Smart Planting Planner</h1>
+
+        <p class="subtitle">
+            Design your sunflower cultivation area,
+            calculate planting capacity, estimate seed
+            requirements, manage planting expenses and
+            generate visual garden layouts using connected
+            cultivation information.
+        </p>
+
+        <p class="small">
+            Planning estimates are based on user-entered
+            dimensions, saved assessments and cultivation details.
+        </p>
+    </section>
+
+    <section class="planner-overview">
+
+        <div class="overview-card">
+            <div class="overview-icon">📋</div>
+            <div class="overview-label">Saved Planting Plans</div>
+            <div class="overview-value" id="totalPlans">0</div>
+            <div class="small">All saved configurations</div>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-icon">🌻</div>
+            <div class="overview-label">Latest Plant Capacity</div>
+            <div class="overview-value" id="latestCapacity">--</div>
+            <div class="small">Estimated planting positions</div>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-icon">🌱</div>
+            <div class="overview-label">Latest Seeds Required</div>
+            <div class="overview-value" id="latestSeeds">--</div>
+            <div class="small">Including germination allowance</div>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-icon">💰</div>
+            <div class="overview-label">Latest Estimated Budget</div>
+            <div class="overview-value" id="latestBudget">--</div>
+            <div class="small">Estimated cultivation expenses</div>
+        </div>
+
+    </section>
+
+    <!-- CONNECTED CULTIVATION DATA -->
+
+    <section class="card" id="integrationCard">
+
+        <h2>🔗 Connected Cultivation Data</h2>
+
+        <p class="subtitle">
+            Review information available from other modules.
+            Import relevant records before creating a planting plan.
+        </p>
+
+        <div class="integration-grid">
+
+            <article class="integration-card">
+
+                <div class="integration-icon">🌱</div>
+
+                <h3>Smart Seed Selection</h3>
+
+                <span class="connection-status" id="seedStatus">
+                    No Data
+                </span>
+
+                <p class="small" id="seedConnectionInfo">
+                    No saved recommendation available.
+                </p>
+
+                <button type="button" id="importSeedButton">
+                    Import Latest Seed Selection
+                </button>
+
+                <button type="button" class="secondary"
+                onclick="location.href='seed-selection.html'">
+                    Open Seed Selection
+                </button>
+
+            </article>
+
+            <article class="integration-card">
+
+                <div class="integration-icon">☀️</div>
+
+                <h3>Smart Sunlight Advisor</h3>
+
+                <span class="connection-status" id="sunlightStatus">
+                    No Data
+                </span>
+
+                <p class="small" id="sunlightConnectionInfo">
+                    No saved sunlight assessment available.
+                </p>
+
+                <button type="button" id="importSunlightButton">
+                    Import Sunlight Assessment
+                </button>
+
+                <button type="button" class="secondary"
+                onclick="location.href='sunlight.html'">
+                    Open Sunlight Advisor
+                </button>
+
+            </article>
+
+            <article class="integration-card">
+
+                <div class="integration-icon">🌱</div>
+
+                <h3>Fertilizer & Soil Assistant</h3>
+
+                <span class="connection-status" id="soilStatus">
+                    No Data
+                </span>
+
+                <p class="small" id="soilConnectionInfo">
+                    No saved soil assessment available.
+                </p>
+
+                <button type="button" id="importSoilButton">
+                    Import Soil Assessment
+                </button>
+
+                <button type="button" class="secondary"
+                onclick="location.href='fertilizer-soil.html'">
+                    Open Soil Assistant
+                </button>
+
+            </article>
+
+        </div>
+
+        <button type="button" class="secondary"
+        id="refreshConnections">
+            🔄 Refresh Connected Data
+        </button>
+
+        <p class="small">
+            Records are retrieved from local browser storage.
+            Verify that imported assessments belong to the
+            same planting area before using them.
+        </p>
+
+    </section>
+
+    <div class="grid">
+
+        <section class="card" id="inputCard">
+
+            <h2>🌱 Planting Configuration</h2>
+
+            <div class="import-box">
+
+                <strong>Imported Cultivation Information</strong>
+
+                <p class="small" id="seedImportInfo">
+                    No seed recommendation imported.
+                </p>
+
+                <p class="small" id="sunlightImportInfo">
+                    No sunlight assessment imported.
+                </p>
+
+                <p class="small" id="soilImportInfo">
+                    No soil assessment imported.
+                </p>
+
+                <button type="button" class="secondary"
+                id="clearImportedButton">
+                    Clear Imported Information
+                </button>
+
+            </div>
+
+            <form id="plannerForm">
+
+                <label for="planName">Planting Plan Name</label>
+
+                <input type="text" id="planName"
+                maxlength="100"
+                placeholder="Example: Sunflower Farm A"
+                required>
+
+                <label for="areaName">Planting Area Name</label>
+
+                <input type="text" id="areaName"
+                maxlength="100"
+                placeholder="Example: Garden A"
+                required>
+
+                <label for="variety">Sunflower Variety</label>
+
+                <select id="variety">
+                    <option value="mammoth">Mammoth Sunflower</option>
+                    <option value="teddy">Teddy Bear Sunflower</option>
+                    <option value="sunspot">Sunspot Sunflower</option>
+                    <option value="velvet">Velvet Queen Sunflower</option>
+                    <option value="autumn">Autumn Beauty Sunflower</option>
+                    <option value="procut">ProCut Orange Sunflower</option>
+                    <option value="custom">Custom Variety</option>
+                </select>
+
+                <div class="grid">
+
+                    <div>
+                        <label for="length">Land Length (m)</label>
+                        <input type="number" id="length"
+                        min="0.5" max="1000" step="0.1"
+                        value="10" required>
+                    </div>
+
+                    <div>
+                        <label for="width">Land Width (m)</label>
+                        <input type="number" id="width"
+                        min="0.5" max="1000" step="0.1"
+                        value="5" required>
+                    </div>
+
+                </div>
+
+                <div class="grid">
+
+                    <div>
+                        <label for="plantSpacing">
+                            Plant Spacing (cm)
+                        </label>
+                        <input type="number" id="plantSpacing"
+                        min="10" max="300" value="60" required>
+                    </div>
+
+                    <div>
+                        <label for="rowSpacing">
+                            Row Spacing (cm)
+                        </label>
+                        <input type="number" id="rowSpacing"
+                        min="10" max="500" value="75" required>
+                    </div>
+
+                </div>
+
+                <p class="small">
+                    Default spacing values are examples.
+                    Follow your seed supplier's instructions.
+                </p>
+
+                <label for="reserved">
+                    Area Reserved for Paths (%)
+                </label>
+
+                <input type="number" id="reserved"
+                min="0" max="80" value="10" required>
+
+                <label for="germination">
+                    Expected Germination Rate (%)
+                </label>
+
+                <input type="number" id="germination"
+                min="1" max="100" value="85" required>
+
+                <label for="seedPrice">Price per Seed (RM)</label>
+
+                <input type="number" id="seedPrice"
+                min="0" max="1000" step="0.01"
+                value="0.50" required>
+
+                <label for="fertilizerCost">
+                    Estimated Fertilizer Cost (RM)
+                </label>
+
+                <input type="number" id="fertilizerCost"
+                min="0" max="10000000" step="0.01"
+                value="30" required>
+
+                <label for="otherCost">Other Expenses (RM)</label>
+
+                <input type="number" id="otherCost"
+                min="0" max="10000000" step="0.01"
+                value="20" required>
+
+                <label for="plantingDate">Planned Planting Date</label>
+
+                <input type="date" id="plantingDate" required>
+
+                <button type="submit">
+                    📐 Generate Planting Plan
+                </button>
+
+                <button type="reset" class="secondary">
+                    Reset Planner
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- PLANTING RESULTS -->
+
+        <section class="card">
+
+            <h2>📊 Planting Plan Results</h2>
+
+            <div class="info" id="planTitle">
+                Generate a planting plan to begin.
+            </div>
+
+            <div class="stats" style="margin-top:20px">
+
+                <div class="stat">
+                    <div class="stat-label">Total Land Area</div>
+                    <div class="stat-value" id="landArea">--</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">Usable Planting Area</div>
+                    <div class="stat-value" id="usableArea">--</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">Plant Capacity</div>
+                    <div class="stat-value" id="capacity">--</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">Estimated Seeds Needed</div>
+                    <div class="stat-value" id="seedsNeeded">--</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">Number of Rows</div>
+                    <div class="stat-value" id="rows">--</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">Plants per Row</div>
+                    <div class="stat-value" id="plantsPerRow">--</div>
+                </div>
+
+            </div>
+
+            <div class="info">
+                <strong>📅 Planned Planting Date</strong>
+                <p id="plannedDateResult">Not calculated yet.</p>
+            </div>
+
+            <div class="info">
+                <strong>🌻 Estimated Flowering Period</strong>
+                <p id="floweringDate">Not calculated yet.</p>
+            </div>
+
+            <div class="info">
+                <strong>🌱 Seed Compatibility</strong>
+                <p id="compatibilityResult">
+                    No imported recommendation.
+                </p>
+            </div>
+
+            <div class="info">
+                <strong>☀️ Sunlight Conditions</strong>
+                <p id="sunlightResult">
+                    No imported assessment.
+                </p>
+            </div>
+
+            <div class="info">
+                <strong>🪴 Soil Conditions</strong>
+                <p id="soilResult">
+                    No imported assessment.
+                </p>
+            </div>
+
+            <div class="info">
+                <strong>💡 Smart Planting Advice</strong>
+                <p id="advice">
+                    Complete the planting configuration
+                    to receive recommendations.
+                </p>
+            </div>
+
+            <button type="button" id="saveButton" disabled>
+                💾 Save Planting Plan
+            </button>
+
+            <button type="button" id="printButton"
+            class="secondary" disabled>
+                Print / Save as PDF
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- VISUAL GARDEN LAYOUT -->
+
+    <section class="card">
+
+        <h2>🗺️ Visual Garden Layout</h2>
+
+        <p class="subtitle">
+            Automatically generate a visual representation
+            of your proposed sunflower planting arrangement.
+        </p>
+
+        <div class="layout">
+
+            <canvas id="gardenCanvas" width="900" height="450">
+                Your browser does not support canvas.
+            </canvas>
+
+            <div class="legend">
+                <span>🌻 Sunflower Position</span>
+                <span>🟫 Planting Soil</span>
+                <span>⬜ Reserved Path</span>
+            </div>
+
+        </div>
+
+        <p class="small" id="layoutDescription">
+            Generate a planting plan to view the layout.
+        </p>
+
+    </section>
+
+    <!-- COST ESTIMATOR -->
+
+    <section class="card">
+
+        <h2>💰 Planting Cost Estimator</h2>
+
+        <p class="subtitle">
+            Estimate cultivation expenses before starting
+            your sunflower planting project.
+        </p>
+
+        <div class="cost-grid">
+
+            <div class="stat">
+                <div class="stat-label">Estimated Seed Cost</div>
+                <div class="stat-value" id="seedCost">RM 0.00</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Fertilizer Cost</div>
+                <div class="stat-value" id="fertilizerResult">RM 0.00</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Other Expenses</div>
+                <div class="stat-value" id="otherResult">RM 0.00</div>
+            </div>
+
+            <div class="stat total-cost-card">
+                <div class="stat-label">Total Estimated Cost</div>
+                <div class="stat-value" id="totalCost">RM 0.00</div>
+            </div>
+
+        </div>
+
+        <div class="info">
+            <strong>Estimated Cost per Planting Position</strong>
+            <p id="costPerPlant">RM 0.00</p>
+        </div>
+
+    </section>
+
+    <!-- CROSS MODULE WORKFLOW -->
+
+    <section class="card" id="nextStepsCard">
+
+        <h2>🔄 Continue Cultivation Workflow</h2>
+
+        <p class="subtitle">
+            Save your planting plan before continuing
+            to the next cultivation module.
+        </p>
+
+        <div class="info" id="workflowInfo">
+            No planting plan selected.
+        </div>
+
+        <div class="integration-grid" style="margin-top:20px">
+
+            <article class="integration-card">
+                <div class="integration-icon">🪴</div>
+                <h3>Fertilizer & Soil Assistant</h3>
+                <p class="small">
+                    Continue soil preparation and fertilizer
+                    calculations using your saved planting area.
+                </p>
+                <button type="button" class="workflow-button"
+                data-module="fertilizer-soil.html" disabled>
+                    Continue to Soil Assistant
+                </button>
+            </article>
+
+            <article class="integration-card">
+                <div class="integration-icon">💧</div>
+                <h3>Watering & Maintenance</h3>
+                <p class="small">
+                    Continue to watering calculations
+                    and maintenance scheduling.
+                </p>
+                <button type="button" class="workflow-button"
+                data-module="watering.html" disabled>
+                    Continue to Watering
+                </button>
+            </article>
+
+            <article class="integration-card">
+                <div class="integration-icon">🌻</div>
+                <h3>Harvest & Seed Collection</h3>
+                <p class="small">
+                    Review planting information when
+                    preparing future harvest activities.
+                </p>
+                <button type="button" class="workflow-button"
+                data-module="harvest.html" disabled>
+                    Continue to Harvest
+                </button>
+            </article>
+
+        </div>
+
+        <p class="small">
+            The selected plan is stored for module integration.
+            Automatic import depends on the receiving module.
+            Planting capacity is not an actual harvest count.
+        </p>
+
+    </section>
+
+    <!-- SMART PLANTING GUIDE -->
+
+    <section class="card" id="guideCard">
+
+        <h2>📚 Smart Planting Guide</h2>
+
+        <div class="guide-grid">
+
+            <div class="guide-item">
+                <div class="guide-icon">☀️</div>
+                <h3>Sunlight Requirements</h3>
+                <p>
+                    Choose a location receiving approximately
+                    six to eight hours of direct sunlight daily.
+                </p>
+                <button class="secondary"
+                onclick="location.href='sunlight.html'">
+                    Open Sunlight Advisor
+                </button>
+            </div>
+
+            <div class="guide-item">
+                <div class="guide-icon">📏</div>
+                <h3>Plant Spacing</h3>
+                <p>
+                    Maintain suitable spacing according to
+                    variety and seed supplier instructions.
+                </p>
+                <button class="secondary"
+                onclick="location.href='seed-selection.html'">
+                    Explore Seed Varieties
+                </button>
+            </div>
+
+            <div class="guide-item">
+                <div class="guide-icon">🌱</div>
+                <h3>Soil Preparation</h3>
+                <p>
+                    Prepare well-drained soil and review
+                    soil conditions before planting.
+                </p>
+                <button class="secondary"
+                onclick="location.href='fertilizer-soil.html'">
+                    Open Soil Assistant
+                </button>
+            </div>
+
+            <div class="guide-item">
+                <div class="guide-icon">💧</div>
+                <h3>Water Management</h3>
+                <p>
+                    Prepare suitable watering arrangements
+                    based on soil conditions and weather.
+                </p>
+                <button class="secondary"
+                onclick="location.href='watering.html'">
+                    Open Watering Manager
+                </button>
+            </div>
+
+            <div class="guide-item">
+                <div class="guide-icon">🌦️</div>
+                <h3>Weather Conditions</h3>
+                <p>
+                    Review the latest weather forecast
+                    before scheduling planting activities.
+                </p>
+                <button class="secondary"
+                onclick="location.href='weather.html'">
+                    Check Weather Advisory
+                </button>
+            </div>
+
+            <div class="guide-item">
+                <div class="guide-icon">🚶</div>
+                <h3>Access and Maintenance</h3>
+                <p>
+                    Reserve sufficient space for watering,
+                    inspections, maintenance and harvesting.
+                </p>
+                <button class="secondary"
+                onclick="location.href='recommendations.html'">
+                    View Care Recommendations
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SAVED PLANTING PLANS -->
+
+    <section class="card" id="historyCard">
+
+        <h2>📋 Saved Planting Plans</h2>
+
+        <p class="subtitle">
+            Review, reload and manage previously saved
+            sunflower cultivation plans.
+        </p>
+
+        <div class="history-toolbar">
+
+            <div>
+                <label for="historySearch">Search Planting Plans</label>
+                <input type="search" id="historySearch"
+                placeholder="Search plan, area or variety...">
+            </div>
+
+            <div>
+                <label for="historySort">Sort Planting Plans</label>
+                <select id="historySort">
+                    <option value="latest">Latest Saved</option>
+                    <option value="oldest">Oldest Saved</option>
+                    <option value="capacity">Highest Plant Capacity</option>
+                    <option value="cost">Lowest Estimated Cost</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div id="historyList">
+            No saved planting plans.
+        </div>
+
+        <button type="button" id="clearButton" class="danger">
+            Clear Planting Plan History
+        </button>
+
+    </section>
+
+    <p class="small">
+        All calculations are planning estimates.
+        Actual capacity depends on land shape, access paths,
+        soil conditions, obstacles and variety requirements.
+        Germination, flowering dates and costs are not guaranteed.
+        Saved information is shared within this browser prototype.
+    </p>
+
+</main>
+
+<footer>
+    🌻 Smart Sunflower Care System | Smart Planting Planner
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+/* ACCOUNT SESSION PROTECTION */
+
+function requireAccount() {
+
+    const accountStorage =
+        window.SunflowerAccountStorage;
+
+    if (
+        !accountStorage ||
+        !accountStorage.hasValidSession()
+    ) {
+
+        document.body.style.display = "none";
+
+        window.location.replace("login.html");
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+if (!requireAccount()) {
+
+    throw new Error(
+        "Valid account session required."
+    );
+
+}
+/* SUNFLOWER VARIETIES */
+
+const varieties = {
+    mammoth: {
+        name: "Mammoth Sunflower",
+        plant: 60, row: 75,
+        minDays: 80, maxDays: 120
+    },
+    teddy: {
+        name: "Teddy Bear Sunflower",
+        plant: 30, row: 45,
+        minDays: 60, maxDays: 85
+    },
+    sunspot: {
+        name: "Sunspot Sunflower",
+        plant: 30, row: 45,
+        minDays: 60, maxDays: 80
+    },
+    velvet: {
+        name: "Velvet Queen Sunflower",
+        plant: 45, row: 60,
+        minDays: 70, maxDays: 100
+    },
+    autumn: {
+        name: "Autumn Beauty Sunflower",
+        plant: 45, row: 60,
+        minDays: 75, maxDays: 100
+    },
+    procut: {
+        name: "ProCut Orange Sunflower",
+        plant: 20, row: 30,
+        minDays: 50, maxDays: 65
+    },
+    custom: {
+        name: "Custom Variety",
+        plant: 45, row: 60,
+        minDays: null, maxDays: null
+    }
+};
+/* STORAGE KEYS */
+
+const storageKey = "sunflowerPlantingPlans";
+const seedHistoryKey = "sunflowerSeedHistory";
+const sunlightKey = "sunflowerSunlightHistory";
+const soilKey = "sunflowerSoilHistory";
+const activePlanKey = "sunflowerActivePlantingPlanId";
+
+let currentPlan = null;
+let importedSeed = null;
+let importedSunlight = null;
+let importedSoil = null;
+
+const canvas = document.getElementById("gardenCanvas");
+const ctx = canvas.getContext("2d");
+
+function get(id) {
+    return document.getElementById(id);
+}
+
+function validNumber(value, min, max) {
+    return value !== null &&
+        value !== undefined &&
+        String(value).trim() !== "" &&
+        Number.isFinite(Number(value)) &&
+        Number(value) >= min &&
+        Number(value) <= max;
+}
+
+function number(value) {
+    return Number(value || 0).toLocaleString("en-MY", {
+        maximumFractionDigits: 2
+    });
+}
+
+function money(value) {
+    return new Intl.NumberFormat("en-MY", {
+        style: "currency",
+        currency: "MYR"
+    }).format(Number(value) || 0);
+}
+
+function setToday() {
+    const today = new Date();
+
+    get("plantingDate").value =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+}
+
+function notify(title, message, icon) {
+    if (typeof Swal !== "undefined") {
+        return Swal.fire({
+            titleText: title,
+            text: message,
+            icon: icon,
+            background: "#1e293b",
+            color: "#ffffff",
+            confirmButtonColor: "#ca8a04"
+        });
+    }
+
+    alert(title + "\n" + message);
+    return Promise.resolve();
+}
+
+async function askConfirmation(title, message) {
+    if (typeof Swal !== "undefined") {
+        const result = await Swal.fire({
+            titleText: title,
+            text: message,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, continue",
+            confirmButtonColor: "#ca8a04",
+            background: "#1e293b",
+            color: "#ffffff"
+        });
+
+        return result.isConfirmed;
+    }
+
+    return confirm(message);
+}
+
+/* STORAGE FUNCTIONS */
+
+function readStorage(key) {
+    try {
+        const data = JSON.parse(
+            localStorage.getItem(key) || "[]"
+        );
+
+        return Array.isArray(data)
+            ? data.filter(item =>
+                item &&
+                typeof item === "object" &&
+                !Array.isArray(item)
+            )
+            : [];
+    } catch {
+        return [];
+    }
+}
+
+function getHistory() {
+    return readStorage(storageKey);
+}
+
+function saveHistory(data) {
+    try {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(data)
+        );
+        return true;
+    } catch {
+        notify(
+            "Storage Error",
+            "Unable to save planting plans.",
+            "error"
+        );
+        return false;
+    }
+}
+
+function setActivePlan(id) {
+    try {
+        localStorage.setItem(activePlanKey, String(id));
+        return true;
+    } catch {
+        notify(
+            "Storage Error",
+            "Unable to select the active planting plan.",
+            "error"
+        );
+        return false;
+    }
+}
+
+function removeActivePlan(id) {
+    try {
+        if (
+            id === undefined ||
+            localStorage.getItem(activePlanKey) === String(id)
+        ) {
+            localStorage.removeItem(activePlanKey);
+        }
+    } catch {
+        /* Storage may be unavailable. */
+    }
+}
+
+/* OVERVIEW STATISTICS */
+
+function updateOverview() {
+    const history = getHistory();
+    const latest = history[0];
+
+    get("totalPlans").textContent = number(history.length);
+
+    get("latestCapacity").textContent =
+        latest ? number(latest.capacity) : "--";
+
+    get("latestSeeds").textContent =
+        latest ? number(latest.seedsNeeded) : "--";
+
+    get("latestBudget").textContent =
+        latest ? money(latest.totalCost) : "--";
+}
+
+/* CONNECTED DATA */
+
+function getLatestSeedSelection() {
+    return readStorage(seedHistoryKey).find(record =>
+        Object.prototype.hasOwnProperty.call(
+            varieties, record.seedId
+        ) &&
+        validNumber(record.score, 0, 100)
+    ) || null;
+}
+
+function getLatestSunlight() {
+    return readStorage(sunlightKey).find(record =>
+        validNumber(record.hours, 0, 24)
+    ) || null;
+}
+
+function getLatestSoil() {
+    return readStorage(soilKey).find(record =>
+        validNumber(record.ph, 0, 14) &&
+        validNumber(record.score, 0, 100)
+    ) || null;
+}
+
+function setConnectionStatus(id, text, type) {
+    const element = get(id);
+
+    element.textContent = text;
+
+    element.className =
+        "connection-status" + (type ? " " + type : "");
+}
+
+function updateConnections() {
+    const seed = getLatestSeedSelection();
+    const sunlight = getLatestSunlight();
+    const soil = getLatestSoil();
+
+    get("importSeedButton").disabled = !seed;
+    get("importSunlightButton").disabled = !sunlight;
+    get("importSoilButton").disabled = !soil;
+
+    if (seed) {
+        setConnectionStatus(
+            "seedStatus", "Data Available", "connected"
+        );
+
+        get("seedConnectionInfo").textContent =
+            varieties[seed.seedId].name +
+            " | Compatibility: " + seed.score + "%" +
+            " | Saved: " + (seed.date || "Unknown");
+    } else {
+        setConnectionStatus("seedStatus", "No Data", "");
+
+        get("seedConnectionInfo").textContent =
+            "Save a recommendation in Smart Seed Selection first.";
+    }
+
+    if (sunlight) {
+        setConnectionStatus(
+            "sunlightStatus",
+            "Data Available",
+            Number(sunlight.hours) < 6
+                ? "warning" : "connected"
+        );
+
+        get("sunlightConnectionInfo").textContent =
+            (sunlight.location || "Unnamed area") +
+            " | Direct sunlight: " + sunlight.hours +
+            " hours | Saved: " +
+            (sunlight.date || "Unknown");
+    } else {
+        setConnectionStatus("sunlightStatus", "No Data", "");
+
+        get("sunlightConnectionInfo").textContent =
+            "Save an assessment in Smart Sunlight Advisor first.";
+    }
+
+    if (soil) {
+        setConnectionStatus(
+            "soilStatus", "Data Available",
+            Number(soil.score) < 60
+                ? "warning" : "connected"
+        );
+
+        get("soilConnectionInfo").textContent =
+            (soil.areaName || "Unnamed area") +
+            " | pH: " + soil.ph +
+            " | Score: " + soil.score + "%" +
+            " | Saved: " + (soil.date || "Unknown");
+    } else {
+        setConnectionStatus("soilStatus", "No Data", "");
+
+        get("soilConnectionInfo").textContent =
+            "Save a soil assessment in Fertilizer & Soil Assistant first.";
+    }
+}
+
+/* IMPORTED DATA DISPLAY */
+
+function updateImportedInfo() {
+    get("seedImportInfo").textContent = importedSeed
+        ? "🌱 Seed: " + importedSeed.name +
+          " | Compatibility: " + importedSeed.score + "%" +
+          " | Saved: " + (importedSeed.date || "Unknown")
+        : "No seed recommendation imported.";
+
+    get("sunlightImportInfo").textContent = importedSunlight
+        ? "☀️ Sunlight: " + importedSunlight.hours +
+          " hours | Area: " +
+          (importedSunlight.location || "Unknown") +
+          " | Saved: " + (importedSunlight.date || "Unknown")
+        : "No sunlight assessment imported.";
+
+    get("soilImportInfo").textContent = importedSoil
+        ? "🪴 Soil: pH " + importedSoil.ph +
+          " | Score: " + importedSoil.score + "%" +
+          " | Area: " + (importedSoil.areaName || "Unknown") +
+          " | Saved: " + (importedSoil.date || "Unknown")
+        : "No soil assessment imported.";
+}
+
+function normalizeArea(value) {
+    return String(value || "").trim().toLowerCase();
+}
+
+async function confirmAreaImport(area) {
+    const currentArea = get("areaName").value.trim();
+
+    if (
+        currentArea &&
+        area &&
+        normalizeArea(currentArea) !== normalizeArea(area)
+    ) {
+        return askConfirmation(
+            "Different Planting Area",
+            "The assessment belongs to " + area +
+            ", but your current area is " + currentArea +
+            ". Import only if this assessment is relevant."
+        );
+    }
+
+    return true;
+}
+
+/* IMPORT SEED SELECTION */
+
+get("importSeedButton").addEventListener("click", function() {
+    const seed = getLatestSeedSelection();
+
+    if (!seed) {
+        updateConnections();
+        return;
+    }
+
+    const variety = varieties[seed.seedId];
+
+    importedSeed = {
+        seedId: seed.seedId,
+        name: variety.name,
+        score: Number(seed.score),
+        purpose: seed.purpose || "",
+        space: seed.space || "",
+        sunlight: validNumber(seed.sunlight, 0, 24)
+            ? Number(seed.sunlight) : null,
+        date: seed.date || "",
+        sourceId: seed.id || null
+    };
+
+    get("variety").value = seed.seedId;
+    get("plantSpacing").value = variety.plant;
+    get("rowSpacing").value = variety.row;
+
+    if (!get("areaName").value.trim() && seed.areaName) {
+        get("areaName").value =
+            String(seed.areaName).slice(0, 100);
+    }
+
+    clearResults();
+    updateImportedInfo();
+
+    notify(
+        "Seed Recommendation Imported",
+        variety.name + " and example spacing have been imported.",
+        "success"
+    );
+});
+
+/* IMPORT SUNLIGHT */
+
+get("importSunlightButton").addEventListener(
+    "click", async function() {
+
+    const sunlight = getLatestSunlight();
+
+    if (!sunlight) {
+        updateConnections();
+        return;
+    }
+
+    if (!await confirmAreaImport(sunlight.location)) return;
+
+    importedSunlight = {
+sourceId: sunlight.id || null,
+        location: sunlight.location || "",
+        hours: Number(sunlight.hours),
+        risk: sunlight.risk || "",
+        status: sunlight.status || "",
+        score: validNumber(sunlight.score, 0, 100)
+            ? Number(sunlight.score) : null,
+        date: sunlight.date || ""
+    };
+
+    if (!get("areaName").value.trim()) {
+        get("areaName").value =
+            String(sunlight.location || "").slice(0, 100);
+    }
+
+    clearResults();
+    updateImportedInfo();
+
+    notify(
+        "Sunlight Assessment Imported",
+        "Direct sunlight information has been added to your plan.",
+        "success"
+    );
+});
+
+/* IMPORT SOIL */
+
+get("importSoilButton").addEventListener(
+    "click", async function() {
+
+    const soil = getLatestSoil();
+
+    if (!soil) {
+        updateConnections();
+        return;
+    }
+
+    if (!await confirmAreaImport(soil.areaName)) return;
+
+    importedSoil = {
+sourceId: soil.id || null,
+sourcePlanId: soil.plantingPlanId ||
+    soil.planId || null,
+        areaName: soil.areaName || "",
+        ph: Number(soil.ph),
+        score: Number(soil.score),
+        status: soil.status || "",
+        soilType: soil.soilType || "",
+        drainage: soil.drainage || "",
+        advice: soil.advice || "",
+        date: soil.date || ""
+    };
+
+    if (!get("areaName").value.trim()) {
+        get("areaName").value =
+            String(soil.areaName || "").slice(0, 100);
+    }
+
+    clearResults();
+    updateImportedInfo();
+
+    notify(
+        "Soil Assessment Imported",
+        "Soil suitability information has been added to your plan.",
+        "success"
+    );
+});
+
+get("clearImportedButton").addEventListener("click", function() {
+    importedSeed = null;
+    importedSunlight = null;
+    importedSoil = null;
+
+    clearResults();
+    updateImportedInfo();
+
+    notify(
+        "Imported Information Cleared",
+        "Your manually entered planting configuration has been retained.",
+        "success"
+    );
+});
+
+get("refreshConnections").addEventListener("click", function() {
+    updateConnections();
+
+    notify(
+        "Data Refreshed",
+        "Available cultivation records have been refreshed.",
+        "success"
+    );
+});
+
+/* AUTOMATIC VARIETY SPACING */
+
+get("variety").addEventListener("change", function() {
+    const selected = varieties[this.value];
+
+    if (!selected) return;
+
+    get("plantSpacing").value = selected.plant;
+    get("rowSpacing").value = selected.row;
+
+    if (
+        importedSeed &&
+        importedSeed.seedId !== this.value
+    ) {
+        importedSeed = null;
+    }
+
+    clearResults();
+    updateImportedInfo();
+});
+
+/* DATE CALCULATOR */
+
+function calculateDate(dateString, days) {
+    const date = new Date(dateString + "T12:00:00");
+
+    if (Number.isNaN(date.getTime())) {
+        return "Invalid date";
+    }
+
+    date.setDate(date.getDate() + days);
+
+    return date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+/* GARDEN VISUALIZATION */
+
+function drawEmptyLayout() {
+    if (!ctx) return;
+
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "22px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        "Generate a planting plan",
+        canvas.width / 2,
+        canvas.height / 2
+    );
+}
+
+function drawFlower(x, y, radius) {
+    ctx.fillStyle = "#facc15";
+
+    for (let i = 0; i < 8; i++) {
+        const angle = i * Math.PI / 4;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            x + Math.cos(angle) * radius * 0.65,
+            y + Math.sin(angle) * radius * 0.65,
+            radius * 0.45,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.fillStyle = "#78350f";
+
+    ctx.arc(
+        x, y, radius * 0.55,
+        0, Math.PI * 2
+    );
+
+    ctx.fill();
+}
+
+function drawGarden(plan) {
+    get("layoutDescription").textContent =
+        "Estimated arrangement: " +
+        number(plan.rows) + " rows × " +
+        number(plan.plantsPerRow) +
+        " plants per row. Total capacity: " +
+        number(plan.capacity) +
+        " planting positions. Large layouts use a simplified " +
+        "visual representation. Reserved space is shown " +
+        "as a single access strip.";
+
+    if (!ctx) return;
+
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const margin = 55;
+
+    const scale = Math.min(
+        (canvas.width - margin * 2) / plan.length,
+        (canvas.height - margin * 2) / plan.width
+    );
+
+    const gardenWidth = plan.length * scale;
+    const gardenHeight = plan.width * scale;
+
+    const startX = (canvas.width - gardenWidth) / 2;
+    const startY = (canvas.height - gardenHeight) / 2;
+
+    ctx.fillStyle = "#cbd5e1";
+
+    ctx.fillRect(
+        startX, startY,
+        gardenWidth, gardenHeight
+    );
+
+    const plantingHeight = plan.usableWidth * scale;
+
+    ctx.fillStyle = "#60452d";
+
+    ctx.fillRect(
+        startX, startY,
+        gardenWidth, plantingHeight
+    );
+
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 2;
+
+    ctx.strokeRect(
+        startX, startY,
+        gardenWidth, gardenHeight
+    );
+
+    const visualRows = Math.min(plan.rows, 15);
+    const visualCols = Math.min(plan.plantsPerRow, 30);
+
+    if (visualRows > 0 && visualCols > 0) {
+        const cellWidth = gardenWidth / visualCols;
+        const cellHeight = plantingHeight / visualRows;
+
+        const radius = Math.min(
+            cellWidth, cellHeight, 32
+        ) * 0.30;
+
+        for (let row = 0; row < visualRows; row++) {
+            for (let col = 0; col < visualCols; col++) {
+                drawFlower(
+                    startX + (col + 0.5) * cellWidth,
+                    startY + (row + 0.5) * cellHeight,
+                    radius
+                );
+            }
+        }
+    }
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "16px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        "Length: " + plan.length + " m",
+        canvas.width / 2,
+        startY - 15
+    );
+
+    ctx.fillText(
+        "Width: " + plan.width + " m",
+        canvas.width / 2,
+        startY + gardenHeight + 25
+    );
+}
+
+/* SMART PLANTING CALCULATOR */
+
+get("plannerForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const planName = get("planName").value.trim();
+    const areaName = get("areaName").value.trim();
+    const varietyId = get("variety").value;
+    const variety = varieties[varietyId];
+
+    const length = Number(get("length").value);
+    const width = Number(get("width").value);
+    const plantSpacing = Number(get("plantSpacing").value);
+    const rowSpacing = Number(get("rowSpacing").value);
+    const reserved = Number(get("reserved").value);
+    const germination = Number(get("germination").value);
+    const seedPrice = Number(get("seedPrice").value);
+    const fertilizerCost = Number(get("fertilizerCost").value);
+    const otherCost = Number(get("otherCost").value);
+    const plantingDate = get("plantingDate").value;
+
+    if (
+        !planName ||
+        !areaName ||
+        !plantingDate ||
+        !variety ||
+        !this.checkValidity() ||
+        calculateDate(plantingDate, 0) === "Invalid date"
+    ) {
+        notify(
+            "Invalid Input",
+            "Please complete all planting details correctly.",
+            "error"
+        );
+        return;
+    }
+
+    const values = [
+        length, width, plantSpacing, rowSpacing,
+        reserved, germination, seedPrice,
+        fertilizerCost, otherCost
+    ];
+
+    if (!values.every(Number.isFinite)) {
+        notify(
+            "Invalid Numbers",
+            "Please enter valid numerical values.",
+            "error"
+        );
+        return;
+    }
+
+    const landArea = length * width;
+    const usableWidth = width * (1 - reserved / 100);
+    const usableArea = length * usableWidth;
+
+    const rows = Math.floor(
+        usableWidth / (rowSpacing / 100) + 0.000000001
+    );
+
+    const plantsPerRow = Math.floor(
+        length / (plantSpacing / 100) + 0.000000001
+    );
+
+    const capacity = rows * plantsPerRow;
+
+    if (capacity < 1) {
+        clearResults();
+
+        notify(
+            "Insufficient Planting Space",
+            "Increase the available area or review suitable spacing.",
+            "warning"
+        );
+
+        return;
+    }
+
+    const seedsNeeded = Math.ceil(
+        capacity / (germination / 100)
+    );
+
+    const seedCost = seedsNeeded * seedPrice;
+    const totalCost = seedCost + fertilizerCost + otherCost;
+    const costPerPlant = totalCost / capacity;
+
+    const floweringDate = variety.minDays !== null
+        ? calculateDate(plantingDate, variety.minDays) +
+          " to " +
+          calculateDate(plantingDate, variety.maxDays)
+        : "Refer to your seed supplier's flowering period.";
+
+    let advice =
+        "Your proposed layout provides " +
+        number(capacity) +
+        " planting positions. Prepare approximately " +
+        number(seedsNeeded) +
+        " seeds, including extra seeds for possible " +
+        "germination failure. Avoid overcrowding.";
+
+    const warnings = [];
+
+    if (
+        plantSpacing < variety.plant ||
+        rowSpacing < variety.row
+    ) {
+        warnings.push(
+            "Selected spacing is below the planner's example " +
+            "spacing. Verify supplier instructions."
+        );
+    }
+
+    if (reserved === 0) {
+        warnings.push(
+            "Consider reserving access space for maintenance."
+        );
+    }
+
+    if (germination < 60) {
+        warnings.push(
+            "Consider testing seed quality before large-scale planting."
+        );
+    }
+
+    if (importedSeed && importedSeed.score < 60) {
+        warnings.push(
+            "The imported seed recommendation has a weak " +
+            "preference match. Review your seed selection."
+        );
+    }
+
+    if (importedSunlight) {
+        if (importedSunlight.hours < 6) {
+            warnings.push(
+                "The imported sunlight assessment indicates " +
+                "less than six hours of direct sunlight."
+            );
+        }
+
+        if (
+            importedSunlight.location &&
+            normalizeArea(importedSunlight.location) !==
+            normalizeArea(areaName)
+        ) {
+            warnings.push(
+                "The sunlight assessment has a different area name. " +
+                "Verify its relevance."
+            );
+        }
+    }
+
+    if (importedSoil) {
+        if (importedSoil.score < 60) {
+            warnings.push(
+                "The imported soil assessment indicates poor " +
+                "soil suitability. Review soil preparation first."
+            );
+        } else if (importedSoil.score < 80) {
+            warnings.push(
+                "The imported soil assessment indicates " +
+                "that improvements may be needed."
+            );
+        }
+
+        if (
+            importedSoil.areaName &&
+            normalizeArea(importedSoil.areaName) !==
+            normalizeArea(areaName)
+        ) {
+            warnings.push(
+                "The soil assessment has a different area name. " +
+                "Verify its relevance."
+            );
+        }
+    }
+
+    if (warnings.length) {
+        advice += " Important considerations: " +
+            warnings.join(" ");
+    }
+
+    currentPlan = {
+        id: Date.now().toString() +
+            Math.random().toString(36).slice(2, 8),
+
+        planName,
+        areaName,
+        variety: variety.name,
+        varietyId,
+        length,
+        width,
+        plantSpacing,
+        rowSpacing,
+        reserved,
+        germination,
+        seedPrice,
+        fertilizerCost,
+        otherCost,
+        plantingDate,
+        landArea,
+        usableWidth,
+        usableArea,
+        rows,
+        plantsPerRow,
+        capacity,
+        seedsNeeded,
+        seedCost,
+        totalCost,
+        costPerPlant,
+        floweringDate,
+        advice,
+        warnings,
+
+        compatibilityScore: importedSeed
+            ? importedSeed.score : null,
+
+        sunlightHours: importedSunlight
+            ? importedSunlight.hours
+            : importedSeed
+                ? importedSeed.sunlight : null,
+
+        soilScore: importedSoil
+            ? importedSoil.score : null,
+
+        seedContext: importedSeed
+            ? { ...importedSeed } : null,
+
+        sunlightContext: importedSunlight
+            ? { ...importedSunlight } : null,
+
+        soilContext: importedSoil
+            ? { ...importedSoil } : null,
+
+        createdAt: new Date().toISOString(),
+        date: new Date().toLocaleString()
+    };
+
+    displayPlan(currentPlan);
+
+    get("saveButton").disabled = false;
+    get("printButton").disabled = false;
+
+    updateWorkflow();
+});
+
+/* DISPLAY PLANTING RESULTS */
+
+function displayPlan(plan) {
+    get("planTitle").textContent =
+        plan.planName + " | " +
+        (plan.areaName || plan.planName) +
+        " | " + plan.variety;
+
+    get("landArea").textContent =
+        number(plan.landArea) + " m²";
+
+    get("usableArea").textContent =
+        number(plan.usableArea) + " m²";
+
+    get("capacity").textContent = number(plan.capacity);
+    get("seedsNeeded").textContent = number(plan.seedsNeeded);
+    get("rows").textContent = number(plan.rows);
+    get("plantsPerRow").textContent = number(plan.plantsPerRow);
+
+    get("plannedDateResult").textContent =
+        calculateDate(plan.plantingDate, 0);
+
+    get("floweringDate").textContent = plan.floweringDate;
+
+    get("compatibilityResult").textContent =
+        validNumber(plan.compatibilityScore, 0, 100)
+            ? plan.compatibilityScore +
+              "% preference match from Smart Seed Selection."
+            : "No imported recommendation.";
+
+    if (plan.sunlightContext) {
+        get("sunlightResult").textContent =
+            plan.sunlightContext.hours +
+            " hours of direct sunlight | Area: " +
+            (plan.sunlightContext.location || "Unknown") +
+            " | Saved: " +
+            (plan.sunlightContext.date || "Unknown");
+    } else if (validNumber(plan.sunlightHours, 0, 24)) {
+        get("sunlightResult").textContent =
+            plan.sunlightHours +
+            " hours entered during seed selection. " +
+            "No separate sunlight assessment imported.";
+    } else {
+        get("sunlightResult").textContent =
+            "No imported sunlight assessment.";
+    }
+
+    get("soilResult").textContent = plan.soilContext
+        ? "pH " + plan.soilContext.ph +
+          " | Score: " + plan.soilContext.score + "%" +
+          " | " + plan.soilContext.status +
+          " | Area: " + (plan.soilContext.areaName || "Unknown")
+        : "No imported soil assessment.";
+
+    get("advice").textContent = plan.advice;
+
+    get("seedCost").textContent = money(plan.seedCost);
+    get("fertilizerResult").textContent = money(plan.fertilizerCost);
+    get("otherResult").textContent = money(plan.otherCost);
+    get("totalCost").textContent = money(plan.totalCost);
+    get("costPerPlant").textContent = money(plan.costPerPlant);
+
+    drawGarden(plan);
+}
+
+/* WORKFLOW INTEGRATION */
+
+function isCurrentPlanSaved() {
+    return currentPlan &&
+        getHistory().some(plan => plan.id === currentPlan.id);
+}
+
+function updateWorkflow() {
+    const saved = Boolean(isCurrentPlanSaved());
+
+    document.querySelectorAll(".workflow-button")
+        .forEach(button => {
+            button.disabled = !saved;
+        });
+
+    if (!currentPlan) {
+        get("workflowInfo").textContent =
+            "No planting plan selected.";
+    } else if (!saved) {
+        get("workflowInfo").textContent =
+            "Save your generated planting plan before continuing.";
+    } else {
+        get("workflowInfo").textContent =
+            "Selected plan: " + currentPlan.planName +
+            " | Area: " +
+            (currentPlan.areaName || currentPlan.planName) +
+            " | Usable area: " +
+            number(currentPlan.usableArea) + " m²" +
+            " | Estimated capacity: " +
+            number(currentPlan.capacity) + " plants.";
+    }
+}
+
+document.querySelectorAll(".workflow-button")
+.forEach(button => {
+    button.addEventListener("click", function() {
+        if (!isCurrentPlanSaved()) {
+            updateWorkflow();
+
+            notify(
+                "Save Required",
+                "Please save or load an existing planting plan first.",
+                "warning"
+            );
+
+            return;
+        }
+
+        if (setActivePlan(currentPlan.id)) {
+            location.href = this.dataset.module;
+        }
+    });
+});
+
+/* SAVE PLANTING PLAN */
+
+get("saveButton").addEventListener("click", function() {
+    if (!currentPlan) return;
+
+    const history = getHistory();
+
+    if (history.some(plan => plan.id === currentPlan.id)) {
+        this.disabled = true;
+        updateWorkflow();
+
+        notify(
+            "Already Saved",
+            "This planting plan is already saved.",
+            "info"
+        );
+
+        return;
+    }
+
+    currentPlan.date = new Date().toLocaleString();
+    currentPlan.savedAt = new Date().toISOString();
+
+    history.unshift(currentPlan);
+
+    if (!saveHistory(history)) return;
+
+    this.disabled = true;
+
+    const activeSaved = setActivePlan(currentPlan.id);
+
+    displayHistory();
+    updateWorkflow();
+
+    if (activeSaved) {
+        notify(
+            "Planting Plan Saved",
+            "Your planting plan and imported cultivation " +
+            "information have been saved successfully.",
+            "success"
+        );
+    }
+});
+
+/* PRINT AND SAVE PDF */
+
+get("printButton").addEventListener("click", function() {
+    if (currentPlan) {
+        window.print();
+    }
+});
+
+/* DISPLAY SAVED HISTORY */
+
+function displayHistory() {
+    updateOverview();
+
+    let history = getHistory();
+
+    const list = get("historyList");
+
+    const search = get("historySearch")
+        .value.toLowerCase().trim();
+
+    const sort = get("historySort").value;
+
+    list.replaceChildren();
+
+    history = history.filter(plan =>
+        [
+            plan.planName,
+            plan.areaName,
+            plan.variety
+        ].some(value =>
+            String(value || "").toLowerCase().includes(search)
+        )
+    );
+
+    if (sort === "oldest") {
+        history.reverse();
+    } else if (sort === "capacity") {
+        history.sort((a, b) =>
+            Number(b.capacity) - Number(a.capacity)
+        );
+    } else if (sort === "cost") {
+        history.sort((a, b) =>
+            Number(a.totalCost) - Number(b.totalCost)
+        );
+    }
+
+    if (!history.length) {
+        const empty = document.createElement("div");
+
+        empty.className = "empty-state";
+
+        empty.textContent = search
+            ? "No matching planting plans found."
+            : "No saved planting plans.";
+
+        list.appendChild(empty);
+        return;
+    }
+
+    history.forEach(plan => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+
+        const title = document.createElement("strong");
+        title.textContent = "🌻 " + plan.planName;
+        item.appendChild(title);
+
+        const details = [
+            "Area: " + (plan.areaName || plan.planName),
+            "Variety: " + plan.variety,
+            "Land Area: " + number(plan.landArea) + " m²",
+            "Usable Area: " + number(plan.usableArea) + " m²",
+            "Plant Capacity: " + number(plan.capacity),
+            "Seeds Required: " + number(plan.seedsNeeded),
+            "Estimated Cost: " + money(plan.totalCost),
+            "Planting Date: " + calculateDate(plan.plantingDate, 0),
+            "Flowering Period: " + plan.floweringDate,
+
+            "Seed Compatibility: " +
+                (validNumber(plan.compatibilityScore, 0, 100)
+                    ? plan.compatibilityScore + "%"
+                    : "Not imported"),
+
+            "Sunlight: " +
+                (validNumber(plan.sunlightHours, 0, 24)
+                    ? plan.sunlightHours + " hours"
+                    : "Not imported"),
+
+            "Soil Score: " +
+                (validNumber(plan.soilScore, 0, 100)
+                    ? plan.soilScore + "%"
+                    : "Not imported"),
+
+            "Saved: " + (plan.date || "Unknown")
+        ];
+
+        details.forEach(detail => {
+            const line = document.createElement("div");
+            line.textContent = detail;
+            item.appendChild(line);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "history-actions";
+
+        const loadButton = document.createElement("button");
+        loadButton.type = "button";
+        loadButton.textContent = "Load Plan";
+
+        loadButton.addEventListener("click", function() {
+            loadPlan(plan);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "danger";
+        deleteButton.textContent = "Delete Plan";
+
+        deleteButton.addEventListener("click", function() {
+            deletePlan(plan);
+        });
+
+        actions.append(loadButton, deleteButton);
+        item.appendChild(actions);
+        list.appendChild(item);
+    });
+}
+
+/* LOAD SAVED PLAN */
+
+function loadPlan(plan) {
+const savedPlan = getHistory().find(item =>
+
+    plan &&
+    plan.id != null &&
+    String(plan.id).trim() !== "" &&
+    item.id != null &&
+    String(item.id) === String(plan.id)
+
+);
+
+if (!savedPlan) {
+
+    displayHistory();
+    updateWorkflow();
+
+    notify(
+        "Planting Plan Unavailable",
+        "This planting plan no longer exists or cannot be retrieved.",
+        "warning"
+    );
+
+    return;
+
+}
+
+plan = savedPlan;
+    if (!Object.prototype.hasOwnProperty.call(
+        varieties, plan.varietyId
+    )) {
+        notify(
+            "Invalid Plan",
+            "The saved variety is not available.",
+            "error"
+        );
+        return;
+    }
+
+    const requiredNumbers = [
+        plan.length, plan.width,
+        plan.usableWidth, plan.rows,
+        plan.plantsPerRow, plan.capacity
+    ];
+
+    if (!requiredNumbers.every(value =>
+        validNumber(value, 0.000001, 1000000000)
+    )) {
+        notify(
+            "Invalid Plan",
+            "This saved planting plan contains invalid dimensions.",
+            "error"
+        );
+        return;
+    }
+if (!setActivePlan(plan.id)) return;
+    get("planName").value = plan.planName || "";
+    get("areaName").value = plan.areaName || plan.planName || "";
+    get("variety").value = plan.varietyId;
+
+    const fields = [
+        "length",
+        "width",
+        "plantSpacing",
+        "rowSpacing",
+        "reserved",
+        "germination",
+        "seedPrice",
+        "fertilizerCost",
+        "otherCost",
+        "plantingDate"
+    ];
+
+    fields.forEach(id => {
+        get(id).value = plan[id] ?? "";
+    });
+
+    importedSeed = plan.seedContext || null;
+    importedSunlight = plan.sunlightContext || null;
+    importedSoil = plan.soilContext || null;
+
+    currentPlan = plan;
+
+    updateImportedInfo();
+    displayPlan(plan);
+
+    get("saveButton").disabled = true;
+    get("printButton").disabled = false;
+
+    updateWorkflow();
+
+    get("inputCard").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    notify(
+        "Planting Plan Loaded",
+        "Your saved planting configuration has been restored.",
+        "success"
+    );
+}
+
+/* DELETE INDIVIDUAL PLAN */
+
+async function deletePlan(plan) {
+    const confirmed = await askConfirmation(
+        "Delete Planting Plan?",
+        "This saved planting plan will be removed."
+    );
+
+    if (!confirmed) return;
+
+    const history = getHistory();
+
+    const index = history.findIndex(saved =>
+        plan.id
+            ? saved.id === plan.id
+            : JSON.stringify(saved) === JSON.stringify(plan)
+    );
+
+    if (index === -1) {
+        displayHistory();
+        updateWorkflow();
+        return;
+    }
+
+    history.splice(index, 1);
+
+    if (!saveHistory(history)) return;
+
+    if (plan.id) {
+        removeActivePlan(plan.id);
+    }
+
+    if (currentPlan && currentPlan.id === plan.id) {
+        clearResults();
+    }
+
+    displayHistory();
+    updateWorkflow();
+
+    notify(
+        "Plan Deleted",
+        "The planting plan has been removed.",
+        "success"
+    );
+}
+
+/* CLEAR ALL HISTORY */
+
+get("clearButton").addEventListener("click", async function() {
+    if (!getHistory().length) {
+        notify(
+            "No Saved Plans",
+            "There are no planting plans to clear.",
+            "info"
+        );
+        return;
+    }
+
+    const confirmed = await askConfirmation(
+        "Clear Planting History?",
+        "All saved planting plans will be permanently deleted. " +
+        "Seed, sunlight and soil records will not be removed."
+    );
+
+    if (!confirmed || !saveHistory([])) return;
+
+    removeActivePlan();
+
+    clearResults();
+    displayHistory();
+
+    notify(
+        "History Cleared",
+        "All planting plans have been removed.",
+        "success"
+    );
+});
+
+/* RESET RESULTS */
+
+function clearResults() {
+    currentPlan = null;
+
+    [
+        "landArea",
+        "usableArea",
+        "capacity",
+        "seedsNeeded",
+        "rows",
+        "plantsPerRow"
+    ].forEach(id => {
+        get(id).textContent = "--";
+    });
+
+    get("planTitle").textContent =
+        "Generate a planting plan to begin.";
+
+    get("plannedDateResult").textContent =
+        "Not calculated yet.";
+
+    get("floweringDate").textContent =
+        "Not calculated yet.";
+
+    get("compatibilityResult").textContent =
+        "Generate a planting plan.";
+
+    get("sunlightResult").textContent =
+        "Generate a planting plan.";
+
+    get("soilResult").textContent =
+        "Generate a planting plan.";
+
+    get("advice").textContent =
+        "Complete the planting configuration.";
+
+    [
+        "seedCost",
+        "fertilizerResult",
+        "otherResult",
+        "totalCost",
+        "costPerPlant"
+    ].forEach(id => {
+        get(id).textContent = "RM 0.00";
+    });
+
+    get("layoutDescription").textContent =
+        "Generate a planting plan to view the layout.";
+
+    get("saveButton").disabled = true;
+    get("printButton").disabled = true;
+
+    drawEmptyLayout();
+    updateWorkflow();
+}
+
+/* FORM EVENTS */
+
+get("plannerForm").addEventListener("input", function() {
+    clearResults();
+});
+
+get("plannerForm").addEventListener("reset", function() {
+    importedSeed = null;
+    importedSunlight = null;
+    importedSoil = null;
+
+    clearResults();
+    updateImportedInfo();
+
+    setTimeout(setToday, 0);
+});
+
+get("historySearch").addEventListener(
+    "input", displayHistory
+);
+
+get("historySort").addEventListener(
+    "change", displayHistory
+);
+
+/* AUTOMATIC STORAGE REFRESH */
+
+window.addEventListener("storage", function(event) {
+    if (
+        event.key === storageKey ||
+        event.key === null
+    ) {
+        displayHistory();
+        updateWorkflow();
+
+        if (currentPlan && get("saveButton").disabled) {
+            get("saveButton").disabled =
+                Boolean(isCurrentPlanSaved());
+        }
+    }
+
+    if (
+        event.key === seedHistoryKey ||
+        event.key === sunlightKey ||
+        event.key === soilKey ||
+        event.key === null
+    ) {
+        updateConnections();
+    }
+});
+
+document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+        displayHistory();
+        updateConnections();
+        updateWorkflow();
+    }
+});
+
+/* INITIALIZE SYSTEM */
+
+setToday();
+drawEmptyLayout();
+displayHistory();
+updateConnections();
+updateImportedInfo();
+updateWorkflow();
+
+</script>
+
+<script src="navigation.js"></script>
+
+</body>
+</html>

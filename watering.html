@@ -1,423 +1,4855 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="account-storage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Watering & Maintenance</title>
 
-    <title>Watering & Maintenance | Smart Sunflower Care</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+h1, h2, h3 {
+    color: #facc15;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.small, .subtitle {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.page-label {
+    color: #facc15;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero {
+    padding: 30px;
+    background: linear-gradient(120deg, #1e293b, #164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.stat-card .icon {
+    font-size: 28px;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.integration-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.integration-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.integration-item h3 {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+.integration-item button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    accent-color: #facc15;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 1px solid #facc15;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.92);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #334155;
+    color: white;
+}
+
+.danger {
+    background: #991b1b;
+    color: white;
+}
+
+.success {
+    background: #166534;
+    color: white;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.result-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 18px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.integration-item .result-box {
+    font-size: 13px;
+    padding: 12px;
+}
+
+.result-value {
+    font-size: 38px;
+    color: #22c55e;
+    font-weight: bold;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.info {
+    background: #172554;
+    border: 1px solid #1d4ed8;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    line-height: 1.7;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.warning {
+    background: #422006;
+    border: 1px solid #a16207;
+    color: #fde68a;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.weather-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.weather-item strong {
+    display: block;
+    font-size: 23px;
+    color: #facc15;
+    margin-top: 10px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+th {
+    color: #facc15;
+    background: #0f172a;
+}
+
+td button {
+    font-size: 11px;
+    padding: 8px 10px;
+    margin: 3px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #422006;
+    color: #fde68a;
+}
+
+.completed {
+    background: #14532d;
+    color: #86efac;
+}
+
+.overdue {
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+.empty {
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px;
+}
+
+.chart-row {
+    margin: 18px 0;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.chart-track {
+    height: 12px;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #67e8f9);
+    border-radius: 10px;
+}
+
+.module-link {
+    display: inline-block;
+    color: #facc15;
+    text-decoration: none;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid, .integration-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .weather-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
 </head>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="popup.js"></script>
+
 <body>
-
-<header class="navbar">
-    <div class="logo">
-        🌻
-        <div>
-            <span>GARDEN INTELLIGENCE</span>
-            <h2>Smart Sunflower Care</h2>
-        </div>
-    </div>
-<button type="button" class="mobile-menu-btn"
-    onclick="toggleMobileMenu()"
-    aria-label="Navigation menu">
-    ☰
-</button>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="growth.html">Growth</a>
-        <a href="monitoring.html">Monitoring</a>
-        <a href="watering.html" class="active">Watering</a>
-        <a href="recommendations.html">Care</a>
-        <a href="history.html">History</a>
-<a href="about.html">About</a>
-<div class="profile-menu">
-    <button type="button" class="profile-btn" onclick="toggleProfile()" aria-label="Account menu">
-        👤
-    </button>
-
-    <div class="profile-dropdown" id="profileDropdown" style="display: none;">
-        <div class="profile-info">
-            <strong id="navUsername">Guest</strong>
-            <p id="profileEmail"></p>
-        </div>
-<a href="profile.html">👤 Edit Profile</a>
-        <a href="settings.html">⚙️ Settings</a>
-        <a href="login.html" id="navAuth">Login</a>
-    </div>
-</div>    </nav>
-</header>
-
 
 <main class="container">
 
-    <section class="hero">
-        <p class="page-label">PAGE 4 · WATERING & MAINTENANCE</p>
+<section class="hero">
 
-        <h1>
-            Keep your sunflower
-            <span>hydrated & healthy.</span>
-        </h1>
+    <div style="font-size:45px;">💧🌻</div>
 
-        <p class="hero-text">
-            Check watering alerts, update soil moisture and complete
-            regular maintenance tasks to keep your sunflower healthy.
-        </p>
-    </section>
+    <p class="page-label">
+        SMART CULTIVATION MANAGEMENT
+    </p>
 
+    <h1>Smart Watering & Maintenance</h1>
 
-    <section class="watering-layout">
+    <p>
+        Plan irrigation, calculate water requirements,
+        manage cultivation tasks and connect planting,
+        soil and weather information in one place.
+    </p>
 
-        <div class="watering-card">
+    <p class="small">
+        Recommendations use user-entered observations
+        and saved cultivation information.
+        No physical moisture sensors are connected.
+    </p>
 
-            <p class="page-label">WATERING STATUS</p>
+</section>
 
-            <div class="watering-status-top">
+<section class="stats-grid">
 
-                <div>
-                    <h2 id="wateringTitle">
-                        Watering Required
-                    </h2>
+    <div class="stat-card">
+        <div class="icon">💧</div>
+        <p>Total Recorded Water Usage</p>
+        <h2 id="totalWater">0 L</h2>
+        <span class="small">All saved watering records</span>
+    </div>
 
-                    <p id="wateringMessage">
-                        Soil moisture is currently low.
-                        Your sunflower may need water.
-                    </p>
-                </div>
+    <div class="stat-card">
+        <div class="icon">📅</div>
+        <p>Pending Watering Schedules</p>
+        <h2 id="pendingSchedules">0</h2>
+        <span class="small">Upcoming and overdue schedules</span>
+    </div>
 
-                <div class="watering-icon">
-                    💧
-                </div>
+    <div class="stat-card">
+        <div class="icon">🛠️</div>
+        <p>Pending Maintenance Tasks</p>
+        <h2 id="pendingTasks">0</h2>
+        <span class="small">Tasks requiring attention</span>
+    </div>
 
+    <div class="stat-card">
+        <div class="icon">✅</div>
+        <p>Completed Maintenance Tasks</p>
+        <h2 id="completedTasks">0</h2>
+        <span class="small">Successfully recorded tasks</span>
+    </div>
+
+</section>
+
+<!-- CROSS-MODULE INTEGRATION -->
+
+<section class="card">
+
+    <h2>🔗 Connected Cultivation Data</h2>
+
+    <p class="small">
+        Import saved planting plans, soil assessments
+        and weather forecasts into your watering workflow.
+    </p>
+
+    <label for="connectedPlanSelect">
+        Select Saved Planting Plan
+    </label>
+
+    <select id="connectedPlanSelect">
+        <option value="">Select a planting plan</option>
+    </select>
+
+    <div class="integration-grid">
+
+        <div class="integration-item">
+
+            <h3>🌻 Planting Planner</h3>
+
+            <div id="connectedPlanInfo" class="result-box">
+                No planting plan selected.
             </div>
 
-
-            <div class="moisture-display">
-
-                <div class="moisture-number"
-                     id="wateringMoisture">
-                    42%
-                </div>
-
-                <div class="progress big-progress">
-                    <div
-                        class="progress-fill"
-                        id="wateringMoistureBar"
-                        style="width: 42%;">
-                    </div>
-                </div>
-
-            </div>
-
-
-            <button
-                class="primary-btn button-style"
-                id="waterPlantBtn">
-                💦 Water Plant
+            <button id="importConnectedPlan">
+                Import Planting Plan
             </button>
 
+            <a href="planting-planner.html" class="module-link">
+                Open Planting Planner →
+            </a>
 
-            <button
-                class="secondary-btn button-style"
-                id="resetWaterBtn">
-                Reset Moisture
+        </div>
+
+        <div class="integration-item">
+
+            <h3>🪴 Soil Assessment</h3>
+
+            <div id="connectedSoilInfo" class="result-box">
+                No matching soil assessment.
+            </div>
+
+            <button id="importConnectedSoil">
+                Import Soil Drainage
             </button>
 
+            <a href="fertilizer-soil.html" class="module-link">
+                Open Fertilizer & Soil →
+            </a>
+
         </div>
 
+        <div class="integration-item">
 
-        <div class="last-watered-card">
+            <h3>🌦️ Weather Advisory</h3>
 
-            <p class="page-label">LAST WATERED</p>
-
-            <div class="last-watered-icon">
-                🕒
+            <div id="connectedWeatherInfo" class="result-box">
+                No saved weather forecast.
             </div>
 
-            <h2 id="lastWateredText">
-                No watering recorded yet
-            </h2>
+            <button id="importConnectedWeather">
+                Consider Saved Weather
+            </button>
 
-            <p>
-                Every watering activity will be saved
-                automatically.
-            </p>
-
-        </div>
-
-    </section>
-
-
-
-    <section class="maintenance-section">
-
-        <div class="section-title">
-
-            <div>
-                <p class="page-label">PLANT MAINTENANCE</p>
-                <h2>Maintenance Checklist</h2>
-            </div>
-
-            <div class="health-status" id="maintenanceStatus">
-                0 / 4 Completed
-            </div>
+            <a href="weather.html" class="module-link">
+                Open Weather Advisory →
+            </a>
 
         </div>
 
+    </div>
 
-        <div class="maintenance-grid">
+    <div class="buttons">
 
-            <label class="maintenance-item">
-
-                <input
-                    type="checkbox"
-                    class="maintenance-check"
-                    data-task="Remove dry leaves">
-
-                <div>
-                    <span>🍂</span>
-
-                    <div>
-                        <h3>Remove Dry Leaves</h3>
-                        <p>
-                            Remove damaged or dry leaves
-                            around the sunflower.
-                        </p>
-                    </div>
-                </div>
-
-            </label>
-
-
-            <label class="maintenance-item">
-
-                <input
-                    type="checkbox"
-                    class="maintenance-check"
-                    data-task="Check soil condition">
-
-                <div>
-                    <span>🌱</span>
-
-                    <div>
-                        <h3>Check Soil Condition</h3>
-                        <p>
-                            Make sure the soil is loose
-                            and drains properly.
-                        </p>
-                    </div>
-                </div>
-
-            </label>
-
-
-            <label class="maintenance-item">
-
-                <input
-                    type="checkbox"
-                    class="maintenance-check"
-                    data-task="Inspect plant support">
-
-                <div>
-                    <span>🪵</span>
-
-                    <div>
-                        <h3>Inspect Plant Support</h3>
-                        <p>
-                            Ensure the stem support is
-                            stable and secure.
-                        </p>
-                    </div>
-                </div>
-
-            </label>
-
-
-            <label class="maintenance-item">
-
-                <input
-                    type="checkbox"
-                    class="maintenance-check"
-                    data-task="Check pests">
-
-                <div>
-                    <span>🐛</span>
-
-                    <div>
-                        <h3>Check for Pests</h3>
-                        <p>
-                            Inspect the leaves and stem
-                            for insects or damage.
-                        </p>
-                    </div>
-                </div>
-
-            </label>
-
-        </div>
-
-
-        <button
-            class="primary-btn button-style maintenance-save-btn"
-            id="saveMaintenanceBtn">
-            Save Maintenance
+        <button id="refreshConnectedData" class="secondary">
+            Refresh Connected Data
         </button>
 
-    </section>
+        <button id="disconnectPlan" class="secondary">
+            Disconnect Imported Data
+        </button>
 
+    </div>
 
+    <div id="connectionStatus" class="info">
+        Select and import a saved planting plan to begin.
+    </div>
 
-    <section class="watering-alert-box">
+    <div class="warning">
+        Planting capacity is an estimate, not the actual
+        number of growing plants. Soil assessments do not
+        measure current moisture. Forecast rainfall must
+        not be treated as rainfall already received.
+    </div>
 
-        <div>
+</section>
 
-            <p class="page-label">SMART ALERT</p>
+<section class="grid">
 
-            <h2 id="wateringAlertTitle">
-                ⚠️ Watering attention needed
-            </h2>
+<!-- SMART WATERING ADVISOR -->
 
-            <p id="wateringAlertMessage">
-                Current soil moisture is below the
-                recommended level.
-            </p>
+<div class="card">
+
+    <h2>💧 Smart Watering Advisor</h2>
+
+    <p class="small">
+        Assess watering requirements using current
+        planting observations and imported cultivation data.
+    </p>
+
+    <form id="advisorForm">
+
+        <label for="advisorArea">Planting Area Name</label>
+
+        <input id="advisorArea"
+            placeholder="Example: Farm A"
+            maxlength="100"
+            required>
+
+        <label for="plantStage">Plant Development Stage</label>
+
+        <select id="plantStage">
+            <option value="Germination">Germination</option>
+            <option value="Seedling">Seedling</option>
+            <option value="Vegetative">Vegetative Growth</option>
+            <option value="Flowering">Flowering</option>
+            <option value="Seed Development">Seed Development</option>
+            <option value="Maturity">Maturity</option>
+        </select>
+
+        <label for="soilCondition">Observed Soil Condition</label>
+
+        <select id="soilCondition" required>
+            <option value="">Select current soil condition</option>
+            <option value="dry">Dry Soil</option>
+            <option value="slightly-dry">Slightly Dry Soil</option>
+            <option value="moist">Moist Soil</option>
+            <option value="wet">Wet / Waterlogged Soil</option>
+        </select>
+
+        <label for="weatherCondition">Current Weather Condition</label>
+
+        <select id="weatherCondition">
+            <option value="sunny">Sunny</option>
+            <option value="hot">Very Hot</option>
+            <option value="cloudy">Cloudy</option>
+            <option value="rainy">Rainy</option>
+        </select>
+
+        <label for="drainage">Soil Drainage</label>
+
+        <select id="drainage">
+            <option value="good">Good Drainage</option>
+            <option value="moderate">Moderate Drainage</option>
+            <option value="poor">Poor Drainage</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="useSavedWeather">
+            Consider latest saved weather forecast
+        </label>
+
+        <div id="advisorConnection" class="info">
+            Manual assessment mode.
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit">
+                Analyze Watering
+            </button>
+
+            <button type="reset" class="secondary">
+                Reset
+            </button>
 
         </div>
 
-        <a href="monitoring.html"
-           class="secondary-btn">
-            Check Monitoring
-        </a>
+    </form>
 
-    </section>
+    <div id="advisorResult" class="result-box">
+        Complete the assessment to receive watering advice.
+    </div>
 
+    <div class="buttons">
+        <button id="saveAssessment" hidden>
+            Save Assessment
+        </button>
+    </div>
 
+</div>
 
-    <section class="alert-box">
+<!-- WEATHER INTEGRATION -->
 
-        <div>
+<div class="card">
 
-            <p class="page-label">
-                NEXT STEP
-            </p>
+    <h2>🌦️ Saved Weather Integration</h2>
 
-            <h2>
-                ✨ Need sunflower care advice?
-            </h2>
+    <p class="small">
+        Latest saved information from Weather & Risk Advisory.
+    </p>
 
-            <p>
-                View personalised recommendations based
-                on the latest plant conditions.
-            </p>
+    <div id="weatherLocation" class="result-box">
+        No saved weather information.
+    </div>
+
+    <div class="weather-grid">
+
+        <div class="weather-item">
+            <span>Temperature</span>
+            <strong id="weatherTemp">--</strong>
+        </div>
+
+        <div class="weather-item">
+            <span>Rain Probability</span>
+            <strong id="weatherRain">--</strong>
+        </div>
+
+        <div class="weather-item">
+            <span>Humidity</span>
+            <strong id="weatherHumidity">--</strong>
+        </div>
+
+    </div>
+
+    <div id="weatherAdvice" class="result-box">
+        Save a forecast in the weather module first.
+    </div>
+
+    <div class="buttons">
+        <button id="refreshWeather" class="secondary">
+            Refresh Saved Data
+        </button>
+    </div>
+
+    <a href="weather.html" class="module-link">
+        Open Weather & Risk Advisory →
+    </a>
+
+    <div class="warning">
+        Verify the forecast date and location before
+        using saved weather information. Always inspect
+        actual soil conditions before irrigation.
+    </div>
+
+</div>
+
+</section>
+
+<section class="grid">
+
+<!-- WATER REQUIREMENT CALCULATOR -->
+
+<div class="card">
+
+    <h2>🚿 Water Requirement Calculator</h2>
+
+    <p class="small">
+        Estimate irrigation volume using the selected
+        water application depth and planting area.
+    </p>
+
+    <form id="calculatorForm">
+
+        <label for="calculatorArea">Planting Area Name</label>
+
+        <input id="calculatorArea"
+            maxlength="100"
+            placeholder="Example: Farm A"
+            required>
+
+        <label for="landArea">Planting Area (m²)</label>
+
+        <input type="number"
+            id="landArea"
+            min="0.01"
+            max="1000000"
+            step="0.01"
+            required>
+
+        <label for="waterDepth">Target Water Application (mm)</label>
+
+        <input type="number"
+            id="waterDepth"
+            min="0.1"
+            max="200"
+            step="0.1"
+            required>
+
+        <label for="effectiveRainfall">Effective Rainfall Already Received (mm)</label>
+
+        <input type="number"
+            id="effectiveRainfall"
+            min="0"
+            max="500"
+            step="0.1"
+            value="0"
+            required>
+
+        <label for="efficiency">Irrigation Efficiency (%)</label>
+
+        <input type="number"
+            id="efficiency"
+            min="1"
+            max="100"
+            step="1"
+            value="85"
+            required>
+
+        <div id="calculatorConnection" class="info">
+            Enter planting area manually or import a plan.
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit">
+                Calculate Water
+            </button>
+
+            <button type="reset" class="secondary">
+                Reset
+            </button>
 
         </div>
 
-        <a href="recommendations.html"
-           class="primary-btn">
-            View Recommendations
-        </a>
+    </form>
 
-    </section>
+    <div class="result-box">
+
+        Estimated Gross Irrigation Volume
+
+        <div id="waterResult" class="result-value">
+            -- L
+        </div>
+
+        <div id="waterDetails">
+            Enter your irrigation parameters.
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button id="useCalculation" hidden>
+            Use in Watering Schedule
+        </button>
+    </div>
+
+    <div class="info">
+        Formula: Area × Net Water Depth ÷ Efficiency.
+        One millimetre over one square metre equals
+        one litre. The target depth must be selected
+        according to actual cultivation needs.
+    </div>
+
+</div>
+
+<!-- WATERING SCHEDULE -->
+
+<div class="card" id="scheduleSection">
+
+    <h2>📅 Watering Schedule</h2>
+
+    <form id="scheduleForm">
+
+        <label for="scheduleArea">Planting Area</label>
+
+        <input id="scheduleArea"
+            maxlength="100"
+            placeholder="Example: Farm A"
+            required>
+
+        <label for="scheduleVolume">Planned Water Volume (Litres)</label>
+
+        <input type="number"
+            id="scheduleVolume"
+            min="0.01"
+            max="1000000000"
+            step="0.01"
+            required>
+
+        <label for="scheduleDate">Scheduled Date</label>
+
+        <input type="date" id="scheduleDate" required>
+
+        <label for="scheduleTime">Scheduled Time</label>
+
+        <input type="time" id="scheduleTime" required>
+
+        <label for="scheduleRepeat">Repeat Reminder</label>
+
+        <select id="scheduleRepeat">
+            <option value="none">One Time</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+        </select>
+
+        <label for="scheduleNotes">Notes</label>
+
+        <textarea id="scheduleNotes"
+            maxlength="500"
+            placeholder="Optional watering instructions"></textarea>
+
+        <label>
+            <input type="checkbox" id="scheduleReminder" checked>
+            Create notification reminder
+        </label>
+
+        <div id="scheduleConnection" class="info">
+            No calculator result connected.
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit">
+                Create Watering Schedule
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="info">
+        Reminders can be created in Notification Centre.
+        Recurring reminders do not automatically record
+        completed watering. Confirm actual water usage
+        separately. Background push is not supported.
+    </div>
+
+    <a href="notifications.html" class="module-link">
+        Open Notification Centre →
+    </a>
+
+</div>
+
+</section>
+
+<!-- SCHEDULE LIST -->
+
+<section class="card">
+
+    <h2>📋 Scheduled Watering Activities</h2>
+
+    <p class="small">
+        Record actual water usage when a scheduled
+        watering activity is completed.
+    </p>
+
+    <label for="scheduleSearch">Search Watering Schedules</label>
+
+    <input id="scheduleSearch"
+        placeholder="Search planting area or plan">
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Planting Area</th>
+                    <th>Planned Volume</th>
+                    <th>Scheduled Time</th>
+                    <th>Repeat</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleTable"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<section class="grid">
+
+<!-- MAINTENANCE TASK MANAGER -->
+
+<div class="card">
+
+    <h2>🛠️ Maintenance Task Manager</h2>
+
+    <form id="taskForm">
+
+        <label for="taskName">Task Name</label>
+
+        <input id="taskName"
+            maxlength="100"
+            placeholder="Example: Remove weeds"
+            required>
+
+        <label for="taskArea">Planting Area</label>
+
+        <input id="taskArea"
+            maxlength="100"
+            placeholder="Example: Farm B"
+            required>
+
+        <label for="taskCategory">Task Category</label>
+
+        <select id="taskCategory">
+            <option>Weed Removal</option>
+            <option>Soil Inspection</option>
+            <option>Drainage Inspection</option>
+            <option>Plant Support</option>
+            <option>Equipment Maintenance</option>
+            <option>General Maintenance</option>
+        </select>
+
+        <label for="taskPriority">Priority</label>
+
+        <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+        </select>
+
+        <label for="taskDate">Due Date</label>
+
+        <input type="date" id="taskDate" required>
+
+        <label for="taskTime">Due Time</label>
+
+        <input type="time" id="taskTime" required>
+
+        <label for="taskNotes">Task Description</label>
+
+        <textarea id="taskNotes"
+            maxlength="500"
+            placeholder="Describe the maintenance task"></textarea>
+
+        <label>
+            <input type="checkbox" id="taskReminder" checked>
+            Create notification reminder
+        </label>
+
+        <div class="buttons">
+
+            <button type="submit" id="taskSubmit">
+                Add Maintenance Task
+            </button>
+
+            <button type="button"
+                id="cancelEdit"
+                class="secondary"
+                hidden>
+                Cancel Edit
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- MANUAL WATERING RECORD -->
+
+<div class="card">
+
+    <h2>📝 Record Watering Activity</h2>
+
+    <p class="small">
+        Record actual watering that has already been performed.
+    </p>
+
+    <form id="recordForm">
+
+        <label for="recordArea">Planting Area</label>
+
+        <input id="recordArea"
+            maxlength="100"
+            placeholder="Example: Farm A"
+            required>
+
+        <label for="recordVolume">Actual Water Used (Litres)</label>
+
+        <input type="number"
+            id="recordVolume"
+            min="0.01"
+            max="1000000000"
+            step="0.01"
+            required>
+
+        <label for="recordDate">Watering Date</label>
+
+        <input type="date" id="recordDate" required>
+
+        <label for="recordMethod">Watering Method</label>
+
+        <select id="recordMethod">
+            <option>Manual Watering</option>
+            <option>Drip Irrigation</option>
+            <option>Sprinkler Irrigation</option>
+            <option>Hose Irrigation</option>
+            <option>Other</option>
+        </select>
+
+        <label for="recordNotes">Notes</label>
+
+        <textarea id="recordNotes"
+            maxlength="500"
+            placeholder="Optional observations"></textarea>
+
+        <div class="buttons">
+            <button type="submit">
+                Save Watering Record
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</section>
+
+<!-- MAINTENANCE TABLE -->
+
+<section class="card">
+
+    <h2>📌 Maintenance Task List</h2>
+
+    <label for="taskSearch">Search Maintenance Tasks</label>
+
+    <input id="taskSearch"
+        placeholder="Search task, area or plan">
+
+    <label for="taskFilter">Filter Tasks</label>
+
+    <select id="taskFilter">
+        <option value="all">All Tasks</option>
+        <option value="pending">Pending Tasks</option>
+        <option value="completed">Completed Tasks</option>
+        <option value="overdue">Overdue Tasks</option>
+    </select>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Area</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="taskTable"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- WATER USAGE SUMMARY -->
+
+<section class="card">
+
+    <h2>📊 Water Usage Summary</h2>
+
+    <p class="small">
+        Total recorded water consumption by planting area.
+        Planned irrigation is not included.
+    </p>
+
+    <div id="waterChart"></div>
+
+</section>
+
+<!-- WATERING HISTORY -->
+
+<section class="card">
+
+    <h2>📜 Watering Activity History</h2>
+
+    <label for="historySearch">Search Watering History</label>
+
+    <input id="historySearch"
+        placeholder="Search area, method or planting plan">
+
+    <div class="buttons">
+
+        <button id="exportHistory" class="secondary">
+            Download History
+        </button>
+
+        <button id="clearHistory" class="danger">
+            Clear History
+        </button>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Planting Area</th>
+                    <th>Water Used</th>
+                    <th>Date</th>
+                    <th>Method</th>
+                    <th>Notes</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ASSESSMENT HISTORY -->
+
+<section class="card">
+
+    <h2>📋 Watering Assessment History</h2>
+
+    <label for="assessmentSearch">Search Assessments</label>
+
+    <input id="assessmentSearch"
+        placeholder="Search area or recommendation">
+
+    <div class="buttons">
+        <button id="clearAssessments" class="danger">
+            Clear Assessments
+        </button>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Area</th>
+                    <th>Soil Condition</th>
+                    <th>Recommendation</th>
+                    <th>Risk</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="assessmentTable"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- CONNECTED WORKFLOW -->
+
+<section class="card">
+
+    <h2>🌻 Continue Cultivation Workflow</h2>
+
+    <p class="small">
+        Review your saved watering activities and continue
+        managing other cultivation requirements.
+    </p>
+
+    <div class="integration-grid">
+
+        <div class="integration-item">
+            <h3>💡 Care Recommendations</h3>
+            <p class="small">
+                Review cultivation risks and recommended actions.
+            </p>
+            <a href="recommendations.html" class="module-link">
+                Open Recommendations →
+            </a>
+        </div>
+
+        <div class="integration-item">
+            <h3>🔔 Notification Centre</h3>
+            <p class="small">
+                Review watering reminders and maintenance alerts.
+            </p>
+            <a href="notifications.html" class="module-link">
+                Open Notifications →
+            </a>
+        </div>
+
+        <div class="integration-item">
+            <h3>📜 Activity History</h3>
+            <p class="small">
+                Review recorded cultivation activities.
+            </p>
+            <a href="history.html" class="module-link">
+                Open Activity History →
+            </a>
+        </div>
+
+    </div>
+
+</section>
 
 </main>
 
-
 <footer>
-    <p>
-        🌻 Smart Sunflower Care and Seed Monitoring System
-    </p>
+    🌻 Smart Sunflower Care System |
+    Smart Watering & Maintenance
 </footer>
 
-<div id="toast" class="toast"></div>
-<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script>
-    const navAuth = document.getElementById("navAuth");
 
-    if (localStorage.getItem("sunflowerCurrentUser")) {
-        navAuth.textContent = "Logout";
-        navAuth.style.color = "#ef4444";
-        navAuth.href = "#";
-navAuth.onclick = async function(event) {
-    event.preventDefault();
+(function () {
 
-    const confirmed = await showConfirm(
-        "Are you sure you want to logout?",
-        "Yes, Logout"
-    );
+"use strict";
+/* ACCOUNT SESSION PROTECTION */
 
-    if (!confirmed) return;
+{
+    const accountStorage =
+        window.SunflowerAccountStorage;
 
-    localStorage.removeItem("sunflowerCurrentUser");
+    if (
+        !accountStorage ||
+        !accountStorage.hasValidSession()
+    ) {
+        document.body.style.display = "none";
 
-    showSuccess("Logged out successfully!")
-        .then(() => {
-            window.location.href = "login.html";
-        });
+        window.location.replace("login.html");
+
+        throw new Error(
+            "Valid account session required."
+        );
+    }
+}
+// STORAGE KEYS
+
+const keys = {
+    assessments: "sunflowerWateringAssessments",
+    schedules: "sunflowerWateringSchedules",
+    tasks: "sunflowerMaintenanceTasks",
+    history: "sunflowerWateringHistory",
+    weather: "sunflowerWeatherHistory",
+    reminders: "sunflowerReminders",
+    plans: "sunflowerPlantingPlans",
+    activePlan: "sunflowerActivePlantingPlanId",
+    soil: "sunflowerSoilHistory",
+    settings: "sunflowerSettings"
 };
-            }
-</script>
-<script>
-    function toggleProfile() {
-        const dropdown = document.getElementById("profileDropdown");
 
-        dropdown.style.display =
-            dropdown.style.display === "none" ? "block" : "none";
-    }
+const get = id => document.getElementById(id);
 
-    const profileUser = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
+let currentAssessment = null;
+let currentCalculation = null;
+let scheduleCalculation = null;
+let editingTask = null;
+let importedPlan = null;
+let importedSoil = null;
+let confirmedWeather = null;
 
-    if (profileUser) {
-        document.getElementById("navUsername").textContent =
-            profileUser.name;
+// GENERAL FUNCTIONS
 
-        document.getElementById("profileEmail").textContent =
-            profileUser.email;
-    }
+function read(key) {
 
-    document.addEventListener("click", function(event) {
-        if (!event.target.closest(".profile-menu")) {
-            document.getElementById("profileDropdown").style.display = "none";
-        }
-    });
-</script>
-<script>
-    const avatarAccount = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
-
-    const navProfileButton = document.querySelector(".profile-btn");
-
-    if (avatarAccount && navProfileButton) {
-
-        const savedPicture = localStorage.getItem(
-            "sunflowerPicture_" +
-            avatarAccount.email.toLowerCase()
+    try {
+        const data = JSON.parse(
+            localStorage.getItem(key) || "[]"
         );
 
-        if (savedPicture) {
+        return Array.isArray(data)
+            ? data.filter(item =>
+                item && typeof item === "object")
+            : [];
 
-            navProfileButton.textContent = "";
-
-            navProfileButton.style.padding = "0";
-            navProfileButton.style.overflow = "hidden";
-            navProfileButton.style.borderRadius = "50%";
-
-            const profileImage = document.createElement("img");
-
-            profileImage.src = savedPicture;
-            profileImage.alt = "Profile Picture";
-            profileImage.style.width = "100%";
-            profileImage.style.height = "100%";
-            profileImage.style.objectFit = "cover";
-            profileImage.style.borderRadius = "50%";
-
-            navProfileButton.appendChild(profileImage);
-        }
+    } catch {
+        return [];
     }
+
+}
+
+function readObject(key) {
+
+    try {
+        const data = JSON.parse(
+            localStorage.getItem(key) || "{}"
+        );
+
+        return data &&
+            typeof data === "object" &&
+            !Array.isArray(data)
+            ? data : {};
+
+    } catch {
+        return {};
+    }
+
+}
+
+function save(key, data) {
+
+    try {
+
+        localStorage.setItem(
+            key,
+            JSON.stringify(data)
+        );
+
+        return true;
+
+    } catch {
+
+        popup(
+            "Storage Error",
+            "Unable to save data in this browser.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+}
+
+function uid() {
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+
+}
+
+function popup(title, text, icon = "success") {
+
+    if (typeof Swal !== "undefined") {
+
+        return Swal.fire({
+            title,
+            text,
+            icon,
+            background: "#1e293b",
+            color: "#ffffff",
+            confirmButtonColor: "#ca8a04"
+        });
+
+    }
+
+    alert(title + "\n" + text);
+
+    return Promise.resolve();
+
+}
+
+async function confirmAction(
+    message,
+    title = "Are you sure?",
+    button = "Confirm"
+) {
+
+    if (typeof Swal !== "undefined") {
+
+        const result = await Swal.fire({
+            title,
+            text: message,
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: button,
+            confirmButtonColor: "#ca8a04",
+            background: "#1e293b",
+            color: "#ffffff"
+        });
+
+        return result.isConfirmed;
+
+    }
+
+    return confirm(message);
+
+}
+
+function localDate(date = new Date()) {
+
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1)
+            .padStart(2, "0") + "-" +
+        String(date.getDate())
+            .padStart(2, "0");
+
+}
+
+function localTime(date = new Date()) {
+
+    return String(date.getHours())
+        .padStart(2, "0") + ":" +
+        String(date.getMinutes())
+            .padStart(2, "0");
+
+}
+
+function formatDate(value) {
+
+    if (!value) return "Not recorded";
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? String(value)
+        : date.toLocaleString("en-MY");
+
+}
+
+function number(value) {
+
+    const amount = Number(value);
+
+    return Number.isFinite(amount)
+        ? amount.toLocaleString("en-MY", {
+            maximumFractionDigits: 2
+        })
+        : "--";
+
+}
+
+function displayValue(value, suffix) {
+
+    return value === null ||
+        value === undefined ||
+        value === "" ||
+        !Number.isFinite(Number(value))
+        ? "--"
+        : number(value) + suffix;
+
+}
+
+function text(id) {
+    return get(id).value.trim();
+}
+
+function numeric(id) {
+    return Number(get(id).value);
+}
+
+function normalize(value) {
+
+    return String(value || "")
+        .trim()
+        .toLowerCase();
+
+}
+
+function validVolume(value) {
+
+    return Number.isFinite(value) &&
+        value > 0 &&
+        value <= 1000000000;
+
+}
+
+function setField(id, value) {
+
+    get(id).value = value;
+
+    get(id).dispatchEvent(
+        new Event("input", {bubbles: true})
+    );
+
+}
+
+function matchesSearch(record, query) {
+
+    if (!query) return true;
+
+    return normalize(JSON.stringify(record))
+        .includes(normalize(query));
+
+}
+
+// PLANTING PLAN INTEGRATION
+
+function planArea(plan) {
+
+    return String(
+        plan.areaName || plan.planName || ""
+    ).trim();
+
+}
+
+function validPlans() {
+
+    return read(keys.plans).filter(plan =>
+
+        plan.id != null &&
+        planArea(plan) &&
+        Number.isFinite(Number(plan.usableArea)) &&
+        Number(plan.usableArea) >= 0.01 &&
+        Number(plan.usableArea) <= 1000000
+
+    );
+
+}
+
+function selectedPlan() {
+
+    return validPlans().find(plan =>
+
+        String(plan.id) ===
+        get("connectedPlanSelect").value
+
+    ) || null;
+
+}
+
+function planContextFor(area) {
+
+    if (!importedPlan) return null;
+
+    if (
+        normalize(area) !==
+        normalize(importedPlan.areaName)
+    ) return null;
+
+    const exists = validPlans().some(plan =>
+
+        String(plan.id) === importedPlan.id
+
+    );
+
+    return exists ? {...importedPlan} : null;
+
+}
+
+function planFields(context) {
+
+    return {
+        planId: context ? context.id : null,
+        planContext: context || null
+    };
+
+}
+function findSoil() {
+
+    const plan = selectedPlan();
+
+    const records = read(keys.soil);
+
+    if (plan) {
+
+        const exact = records.find(record => {
+
+            const recordId =
+                record.plantingPlanId ||
+                record.planId;
+
+            return recordId &&
+                String(recordId) === String(plan.id);
+
+        });
+
+        if (exact) return exact;
+
+    }
+
+    const area = plan
+        ? planArea(plan)
+        : text("advisorArea");
+
+    if (!area) return null;
+
+    return records.find(record =>
+
+        !record.plantingPlanId &&
+        !record.planId &&
+        normalize(record.areaName) === normalize(area)
+
+    ) || null;
+
+}
+
+function latestWeather() {
+
+    return read(keys.weather)[0] || null;
+
+}
+
+function weatherSignature(weather) {
+
+    return weather
+        ? JSON.stringify(weather)
+        : "";
+
+}
+
+function refreshPlans() {
+
+    const select = get("connectedPlanSelect");
+
+    const previous = select.value;
+
+    const plans = validPlans();
+
+    let activeId = "";
+
+    try {
+        activeId =
+            localStorage.getItem(keys.activePlan) || "";
+    } catch {}
+
+    select.replaceChildren();
+
+    const placeholder =
+        document.createElement("option");
+
+    placeholder.value = "";
+    placeholder.textContent =
+        "Select a planting plan";
+
+    select.appendChild(placeholder);
+
+    plans.forEach(plan => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = String(plan.id);
+
+        option.textContent =
+            (plan.planName || "Planting Plan") +
+            " — " + planArea(plan);
+
+        select.appendChild(option);
+
+    });
+
+    if (plans.some(plan =>
+        String(plan.id) === previous)) {
+
+        select.value = previous;
+
+    } else if (plans.some(plan =>
+        String(plan.id) === activeId)) {
+
+        select.value = activeId;
+
+    }
+
+    if (
+        importedPlan &&
+        !plans.some(plan =>
+            String(plan.id) === importedPlan.id)
+    ) {
+
+        importedPlan = null;
+importedSoil = null;
+confirmedWeather = null;
+
+get("useSavedWeather").checked = false;
+
+if (scheduleCalculation) {
+
+    scheduleCalculation = null;
+
+    get("scheduleConnection").textContent =
+        "Previous calculator result disconnected. " +
+        "Review the entered water volume.";
+
+}
+
+        get("connectionStatus").textContent =
+            "The imported planting plan no longer exists. " +
+            "Previously entered values have been retained.";
+
+        invalidateAssessment();
+        invalidateCalculation();
+
+    }
+
+    renderConnections();
+
+}
+
+function renderConnections() {
+
+    const plan = selectedPlan();
+    const soil = findSoil();
+    const weather = latestWeather();
+
+    get("importConnectedPlan").disabled = !plan;
+
+    get("importConnectedSoil").disabled =
+        !soil ||
+        !["good", "moderate", "poor"]
+            .includes(soil.drainage);
+
+    get("importConnectedWeather").disabled =
+        !weather;
+
+    get("connectedPlanInfo").textContent = plan
+
+        ? "Plan: " + plan.planName +
+          "\nArea: " + planArea(plan) +
+          "\nVariety: " +
+          (plan.variety || "Unknown") +
+          "\nUsable area: " +
+          number(plan.usableArea) + " m²" +
+          "\nEstimated capacity: " +
+          (plan.capacity ?? "Unknown") + " plants" +
+          "\nPlanting date: " +
+          (plan.plantingDate || "Not recorded")
+
+        : "No planting plan selected.";
+
+    get("connectedSoilInfo").textContent = soil
+
+        ? "Area: " + soil.areaName +
+          "\nSoil type: " +
+          (soil.soilType || "Unknown") +
+          "\npH: " + (soil.ph ?? "Unknown") +
+          "\nDrainage: " + soil.drainage +
+          "\nSuitability: " +
+          (soil.status || "Unknown") +
+          "\nAssessment date: " +
+          (soil.date || "Unknown")
+
+        : "No matching soil assessment found.";
+
+    get("connectedWeatherInfo").textContent = weather
+
+        ? "Location: " +
+          (weather.location || "Unknown") +
+          "\nTemperature: " +
+          displayValue(weather.temperature, " °C") +
+          "\nRain probability: " +
+          displayValue(weather.rainProbability, "%") +
+          "\nRisk: " +
+          (weather.status || "Unknown") +
+          "\nForecast time: " +
+          (weather.weatherTime || "Unknown")
+
+        : "No saved weather forecast.";
+
+    renderFormConnections();
+
+}
+
+function renderFormConnections() {
+
+    const advisorPlan =
+        planContextFor(text("advisorArea"));
+
+    const calculatorPlan =
+        planContextFor(text("calculatorArea"));
+
+    let advisorMessage = advisorPlan
+
+        ? "Connected plan: " +
+          advisorPlan.planName +
+          " | " + advisorPlan.variety
+
+        : "Manual assessment mode.";
+
+    if (
+        importedSoil &&
+        normalize(importedSoil.areaName) ===
+        normalize(text("advisorArea")) &&
+        importedSoil.drainage === text("drainage")
+    ) {
+
+        advisorMessage +=
+
+            "\nImported soil: " +
+            importedSoil.soilType +
+            " | pH " + importedSoil.ph +
+            " | " + importedSoil.drainage +
+            " drainage";
+
+    }
+
+    get("advisorConnection").textContent =
+        advisorMessage;
+
+    get("calculatorConnection").textContent =
+        calculatorPlan
+
+        ? "Connected plan: " +
+          calculatorPlan.planName +
+          " | Planned usable area: " +
+          number(calculatorPlan.usableArea) +
+          " m². You may adjust the irrigation area."
+
+        : "Enter planting area manually or import a plan.";
+
+}
+
+get("connectedPlanSelect").addEventListener(
+    "change",
+    renderConnections
+);
+function applyPlantingPlan(plan, showMessage = true) {
+
+    if (!plan) return;
+
+    if (editingTask) {
+        resetTaskForm();
+    }
+
+    importedPlan = {
+
+        id: String(plan.id),
+        planName: plan.planName || "Planting Plan",
+        areaName: planArea(plan),
+        variety: plan.variety || "",
+        varietyId: plan.varietyId || "",
+        usableArea: Number(plan.usableArea),
+        capacity: plan.capacity ?? null,
+        plantingDate: plan.plantingDate || "",
+        importedAt: new Date().toISOString()
+
+    };
+
+    importedSoil = null;
+    confirmedWeather = null;
+    scheduleCalculation = null;
+
+    get("useSavedWeather").checked = false;
+
+    get("scheduleVolume").value = "";
+
+    get("scheduleConnection").textContent =
+        "No calculator result connected.";
+
+    get("connectedPlanSelect").value = importedPlan.id;
+
+    [
+        "advisorArea",
+        "calculatorArea",
+        "scheduleArea",
+        "taskArea",
+        "recordArea"
+    ].forEach(id =>
+        setField(id, importedPlan.areaName)
+    );
+
+    setField(
+        "landArea",
+        Math.round(importedPlan.usableArea * 100) / 100
+    );
+
+    try {
+
+        localStorage.setItem(
+            keys.activePlan,
+            importedPlan.id
+        );
+
+    } catch {}
+
+    get("connectionStatus").textContent =
+        "Connected to " +
+        importedPlan.planName +
+        " | " + importedPlan.variety +
+        " | " +
+        number(importedPlan.usableArea) + " m²";
+
+    renderConnections();
+
+    if (showMessage) {
+
+        popup(
+            "Planting Plan Imported",
+            "Planting area and irrigation area have been filled."
+        );
+
+    }
+
+}
+
+get("importConnectedPlan").addEventListener(
+    "click",
+    async function () {
+
+        const plan = selectedPlan();
+
+        if (!plan) return;
+
+        const approved = await confirmAction(
+
+            "Import " + planArea(plan) +
+            " and " + plan.usableArea +
+            " m² into the watering forms? " +
+            "Existing area names will be replaced.",
+
+            "Import Planting Plan",
+            "Import Data"
+
+        );
+
+        if (!approved) return;
+
+        const current = selectedPlan();
+
+        if (
+            !current ||
+            JSON.stringify(current) !==
+            JSON.stringify(plan)
+        ) {
+
+            return popup(
+                "Plan Changed",
+                "Please select and import the plan again.",
+                "warning"
+            );
+
+        }
+
+        applyPlantingPlan(current);
+
+    }
+);
+
+function importActivePlantingPlan() {
+
+    let activeId = "";
+
+    try {
+
+        activeId = localStorage.getItem(
+            keys.activePlan
+        ) || "";
+
+    } catch {
+
+        return;
+
+    }
+
+    if (!activeId) return;
+
+    const plan = validPlans().find(item =>
+        String(item.id) === String(activeId)
+    );
+
+    if (plan) {
+
+        applyPlantingPlan(plan, false);
+
+    }
+
+}
+
+// SOIL INTEGRATION
+
+get("importConnectedSoil").addEventListener(
+    "click",
+    async function () {
+
+        const soil = findSoil();
+
+        if (!soil) return;
+
+        if (!await confirmAction(
+
+            "Import " + soil.drainage +
+            " drainage from the assessment for " +
+            soil.areaName +
+            "? Confirm that the assessment is still relevant.",
+
+            "Import Soil Assessment",
+            "Import Data"
+
+        )) return;
+
+        if (!["good", "moderate", "poor"]
+            .includes(soil.drainage)) return;
+
+        const current = findSoil();
+
+        if (
+            !current ||
+            JSON.stringify(current) !== JSON.stringify(soil)
+        ) {
+
+            return popup(
+                "Soil Data Changed",
+                "Please import the assessment again.",
+                "warning"
+            );
+
+        }
+
+        const plan = selectedPlan();
+
+if (
+    plan &&
+    (
+        !importedPlan ||
+        String(plan.id) !== importedPlan.id
+    )
+) {    return popup(
+        "Different Planting Plan",
+        "Import the selected planting plan first.",
+        "warning"
+    );
+}
+
+const targetArea = plan
+    ? planArea(plan)
+    : soil.areaName;
+
+setField("advisorArea", targetArea);
+        setField("drainage", soil.drainage);
+
+importedSoil = {
+
+    areaName: targetArea,
+    sourceId: soil.id || null,
+    plantingPlanId: soil.plantingPlanId ||
+        soil.planId || null,
+            soilType: soil.soilType || "Unknown",
+            ph: soil.ph ?? null,
+            drainage: soil.drainage,
+            score: soil.score ?? null,
+            status: soil.status || "",
+            assessmentDate: soil.date || "",
+            importedAt: new Date().toISOString()
+
+        };
+
+        invalidateAssessment();
+        renderFormConnections();
+
+        popup(
+
+            "Soil Data Imported",
+
+            "Drainage has been imported. " +
+            "Select current soil moisture manually."
+
+        );
+
+    }
+);
+
+// WEATHER INTEGRATION
+
+function renderWeather() {
+
+    const weather = latestWeather();
+
+    if (!weather) {
+
+        get("weatherLocation").textContent =
+            "No saved weather information.";
+
+        get("weatherTemp").textContent = "--";
+        get("weatherRain").textContent = "--";
+        get("weatherHumidity").textContent = "--";
+
+        get("weatherAdvice").textContent =
+            "Save a forecast in the weather module first.";
+
+        return;
+
+    }
+
+    get("weatherLocation").textContent =
+
+        "Location: " +
+        (weather.location || "Unknown") +
+        "\nForecast time: " +
+        (weather.weatherTime || "Not recorded") +
+        "\nRisk status: " +
+        (weather.status || "Not recorded");
+
+    get("weatherTemp").textContent =
+        displayValue(weather.temperature, " °C");
+
+    get("weatherRain").textContent =
+        displayValue(weather.rainProbability, "%");
+
+    get("weatherHumidity").textContent =
+        displayValue(weather.humidity, "%");
+
+    get("weatherAdvice").textContent =
+
+        weather.wateringAdvice ||
+        "Review current soil and weather conditions.";
+
+}
+
+get("importConnectedWeather").addEventListener(
+    "click",
+    async function () {
+
+        const weather = latestWeather();
+
+        if (!weather) return;
+
+        const area = text("advisorArea");
+
+        if (!area) {
+
+            return popup(
+                "Planting Area Required",
+                "Enter or import a planting area first.",
+                "warning"
+            );
+
+        }
+
+        if (!await confirmAction(
+
+            "Use the saved forecast for " +
+            (weather.location || "Unknown location") +
+            " in " + area +
+            "? Verify its location and forecast date: " +
+            (weather.weatherTime || "Unknown"),
+
+            "Connect Weather Data",
+            "Use Forecast"
+
+        )) return;
+
+        if (
+            weatherSignature(latestWeather()) !==
+            weatherSignature(weather) ||
+            normalize(text("advisorArea")) !==
+            normalize(area)
+        ) {
+
+            return popup(
+                "Data Changed",
+                "Please confirm the weather information again.",
+                "warning"
+            );
+
+        }
+
+        confirmedWeather = {
+            area: normalize(area),
+            signature: weatherSignature(weather)
+        };
+
+        get("useSavedWeather").checked = true;
+
+        invalidateAssessment();
+
+        popup(
+            "Weather Data Connected",
+            "The next watering assessment will consider this forecast."
+        );
+
+    }
+);
+
+get("refreshWeather").addEventListener(
+    "click",
+    function () {
+
+        renderWeather();
+        renderConnections();
+        invalidateAssessment();
+
+        popup(
+            "Weather Data Refreshed",
+            "Latest saved weather information has been loaded."
+        );
+
+    }
+);
+
+get("refreshConnectedData").addEventListener(
+    "click",
+    function () {
+
+        refreshPlans();
+        renderWeather();
+        invalidateAssessment();
+
+        popup(
+            "Connected Data Refreshed",
+            "Planting, soil and weather information has been refreshed."
+        );
+
+    }
+);
+
+get("disconnectPlan").addEventListener(
+    "click",
+    function () {
+
+        importedPlan = null;
+        importedSoil = null;
+        confirmedWeather = null;
+        scheduleCalculation = null;
+
+        get("connectedPlanSelect").value = "";
+        get("useSavedWeather").checked = false;
+
+        get("connectionStatus").textContent =
+            "Imported data disconnected. " +
+            "Previously entered form values are retained.";
+
+        get("scheduleConnection").textContent =
+            "No calculator result connected.";
+
+        invalidateAssessment();
+        invalidateCalculation();
+        renderConnections();
+
+    }
+);
+
+// SMART WATERING ADVISOR
+
+function invalidateAssessment() {
+
+    currentAssessment = null;
+
+    get("saveAssessment").hidden = true;
+
+    get("advisorResult").textContent =
+        "Complete the assessment to receive watering advice.";
+
+    get("advisorResult").style.color = "";
+
+}
+
+get("advisorForm").addEventListener(
+    "input",
+    function (event) {
+
+        invalidateAssessment();
+
+        if (event.target.id === "advisorArea") {
+
+            confirmedWeather = null;
+            get("useSavedWeather").checked = false;
+
+        }
+
+        if (
+            importedSoil &&
+            (
+                normalize(text("advisorArea")) !==
+                normalize(importedSoil.areaName) ||
+                text("drainage") !== importedSoil.drainage
+            )
+        ) {
+
+            importedSoil = null;
+
+        }
+
+        renderConnections();
+
+    }
+);
+
+get("advisorForm").addEventListener(
+    "reset",
+    function () {
+
+        importedSoil = null;
+        confirmedWeather = null;
+
+        invalidateAssessment();
+
+        setTimeout(renderConnections, 0);
+
+    }
+);
+
+get("advisorForm").addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+        const area = text("advisorArea");
+        const stage = text("plantStage");
+        const soil = text("soilCondition");
+        const weather = text("weatherCondition");
+        const drainage = text("drainage");
+
+        if (!area || !soil) return;
+
+        const useWeather =
+            get("useSavedWeather").checked;
+
+        const savedWeather =
+            useWeather ? latestWeather() : null;
+
+        if (savedWeather) {
+
+            const signature =
+                weatherSignature(savedWeather);
+
+            if (
+                !confirmedWeather ||
+                confirmedWeather.area !== normalize(area) ||
+                confirmedWeather.signature !== signature
+            ) {
+
+                if (!await confirmAction(
+
+                    "Confirm that the saved forecast for " +
+                    (savedWeather.location || "Unknown location") +
+                    " is relevant to " + area +
+                    ". Forecast time: " +
+                    (savedWeather.weatherTime || "Unknown"),
+
+                    "Verify Weather Information",
+                    "Confirm Forecast"
+
+                )) return;
+
+                if (
+                    signature !==
+                    weatherSignature(latestWeather()) ||
+                    area !== text("advisorArea") ||
+                    stage !== text("plantStage") ||
+                    soil !== text("soilCondition") ||
+                    weather !== text("weatherCondition") ||
+                    drainage !== text("drainage") ||
+                    !get("useSavedWeather").checked
+                ) {
+
+                    return popup(
+                        "Assessment Changed",
+                        "Please analyze the watering assessment again.",
+                        "warning"
+                    );
+
+                }
+
+                confirmedWeather = {
+                    area: normalize(area),
+                    signature
+                };
+
+            }
+
+        }
+
+        let status;
+        let advice;
+        let risk;
+
+        if (soil === "wet") {
+
+            status = "Avoid Additional Watering";
+            risk = "High";
+
+            advice =
+                "The observed soil is wet or waterlogged. " +
+                "Avoid additional irrigation and inspect " +
+                "drainage to reduce root stress.";
+
+        } else if (soil === "dry") {
+
+            status = "Watering May Be Required";
+            risk = "Medium";
+
+            advice =
+                "Check moisture around the root zone. " +
+                "If the soil is genuinely dry, apply " +
+                "appropriate irrigation gradually.";
+
+        } else if (soil === "slightly-dry") {
+
+            status = "Monitor Soil Moisture";
+            risk = "Medium";
+
+            advice =
+                "Check root-zone moisture before deciding " +
+                "whether irrigation is needed.";
+
+        } else {
+
+            status = "Watering Not Immediately Required";
+            risk = "Low";
+
+            advice =
+                "The observed soil is moist. Continue " +
+                "monitoring before applying more water.";
+
+        }
+
+        if (
+            stage === "Germination" ||
+            stage === "Seedling"
+        ) {
+
+            advice +=
+                "\n\nYoung plants require consistent " +
+                "moisture without waterlogging.";
+
+        }
+
+        if (stage === "Flowering") {
+
+            advice +=
+                "\n\nMonitor moisture carefully during " +
+                "flowering to reduce water stress.";
+
+        }
+
+        if (stage === "Seed Development") {
+
+            advice +=
+                "\n\nMonitor moisture during seed development " +
+                "and avoid prolonged waterlogging.";
+
+        }
+
+        if (stage === "Maturity") {
+
+            advice +=
+                "\n\nAdjust irrigation according to actual " +
+                "seed maturity and harvest plans.";
+
+        }
+
+        if (weather === "hot") {
+
+            advice +=
+                "\n\nHot weather can increase water loss. " +
+                "Inspect soil more frequently.";
+
+        }
+
+        if (weather === "rainy") {
+
+            advice +=
+                "\n\nCheck effective rainfall before " +
+                "adding irrigation.";
+
+        }
+
+        if (drainage === "poor") {
+
+            advice +=
+                "\n\nPoor drainage increases waterlogging risk. " +
+                "Inspect drainage before irrigation.";
+
+            if (soil === "wet") {
+
+                risk = "High";
+
+            } else if (risk === "Low") {
+
+                risk = "Medium";
+
+            }
+
+        }
+
+        const planContext = planContextFor(area);
+
+        if (planContext) {
+
+            advice +=
+
+                "\n\nConnected planting plan: " +
+                planContext.planName +
+                "\nVariety: " + planContext.variety +
+                "\nUsable area: " +
+                number(planContext.usableArea) + " m²";
+
+        }
+
+        let soilContext = null;
+
+        if (
+            importedSoil &&
+            normalize(importedSoil.areaName) ===
+            normalize(area) &&
+            importedSoil.drainage === drainage
+        ) {
+
+            soilContext = {...importedSoil};
+
+            advice +=
+
+                "\n\nImported soil assessment:" +
+                "\nSoil type: " + soilContext.soilType +
+                "\npH: " + soilContext.ph +
+                "\nDrainage: " + soilContext.drainage +
+                "\nAssessment date: " +
+                soilContext.assessmentDate;
+
+            if (soilContext.soilType === "sandy") {
+
+                advice +=
+                    "\nSandy soil may dry more quickly. " +
+                    "Check moisture regularly.";
+
+            }
+
+            if (soilContext.soilType === "clay") {
+
+                advice +=
+                    "\nClay soil may retain water longer. " +
+                    "Avoid excessive irrigation.";
+
+            }
+
+        }
+
+        let weatherContext = null;
+
+        if (useWeather) {
+
+            if (savedWeather) {
+
+                weatherContext = {
+
+                    location: savedWeather.location,
+                    rainProbability: savedWeather.rainProbability,
+                    temperature: savedWeather.temperature,
+                    humidity: savedWeather.humidity,
+                    status: savedWeather.status,
+                    weatherTime: savedWeather.weatherTime,
+                    savedDate: savedWeather.date || "",
+                    confirmedAt: new Date().toISOString()
+
+                };
+
+                advice +=
+
+                    "\n\nSaved forecast location: " +
+                    (savedWeather.location || "Unknown") +
+                    "\nForecast time: " +
+                    (savedWeather.weatherTime || "Unknown");
+
+                if (
+                    savedWeather.rainProbability != null &&
+                    Number(savedWeather.rainProbability) >= 70
+                ) {
+
+                    advice +=
+                        "\nHigh saved rain probability. " +
+                        "Review the latest forecast before irrigation.";
+
+                }
+
+                if (
+                    Number(savedWeather.temperature) >= 35
+                ) {
+
+                    advice +=
+                        "\nHigh saved temperature. " +
+                        "Monitor root-zone moisture more frequently.";
+
+                }
+
+                advice +=
+                    "\nForecast rainfall is not measured rainfall. " +
+                    "Confirm current local conditions.";
+
+            } else {
+
+                advice +=
+                    "\n\nNo saved weather forecast found.";
+
+            }
+
+        }
+
+        currentAssessment = {
+
+            id: uid(),
+            area,
+            stage,
+            soil,
+            weather,
+            drainage,
+            status,
+            risk,
+            advice,
+            weatherContext,
+            soilContext,
+            ...planFields(planContext),
+            date: new Date().toISOString()
+
+        };
+
+        get("advisorResult").textContent =
+
+            status +
+            "\nRisk Level: " + risk +
+            "\n\n" + advice;
+
+        get("advisorResult").style.color =
+
+            risk === "High"
+                ? "#fca5a5"
+                : risk === "Medium"
+                    ? "#fde68a"
+                    : "#86efac";
+
+        get("saveAssessment").hidden = false;
+
+    }
+);
+
+get("saveAssessment").addEventListener(
+    "click",
+    function () {
+
+        if (!currentAssessment) return;
+
+        const data = read(keys.assessments);
+
+        if (data.some(item =>
+            item.id === currentAssessment.id)) return;
+
+        data.unshift(currentAssessment);
+
+        if (!save(keys.assessments, data)) return;
+
+        currentAssessment = null;
+
+        this.hidden = true;
+
+        renderAll();
+
+        popup(
+            "Assessment Saved",
+            "Your watering assessment has been recorded."
+        );
+
+    }
+);
+
+// WATER REQUIREMENT CALCULATOR
+
+function invalidateCalculation() {
+
+    currentCalculation = null;
+
+    get("waterResult").textContent = "-- L";
+
+    get("waterDetails").textContent =
+        "Enter your irrigation parameters.";
+
+    get("useCalculation").hidden = true;
+
+}
+
+get("calculatorForm").addEventListener(
+    "input",
+    function () {
+
+        invalidateCalculation();
+        renderFormConnections();
+
+    }
+);
+
+get("calculatorForm").addEventListener(
+    "reset",
+    function () {
+
+        invalidateCalculation();
+
+        setTimeout(renderFormConnections, 0);
+
+    }
+);
+
+get("calculatorForm").addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        const areaName = text("calculatorArea");
+        const area = numeric("landArea");
+        const depth = numeric("waterDepth");
+        const rainfall = numeric("effectiveRainfall");
+        const efficiency = numeric("efficiency");
+
+        if (
+            !areaName ||
+            ![area, depth, rainfall, efficiency]
+                .every(Number.isFinite) ||
+            area <= 0 ||
+            area > 1000000 ||
+            depth <= 0 ||
+            depth > 200 ||
+            rainfall < 0 ||
+            rainfall > 500 ||
+            efficiency <= 0 ||
+            efficiency > 100
+        ) {
+
+            return popup(
+                "Invalid Input",
+                "Please enter valid irrigation parameters.",
+                "error"
+            );
+
+        }
+
+        const netDepth = Math.max(
+            0,
+            depth - rainfall
+        );
+
+        const netVolume = area * netDepth;
+
+        const grossVolume = Math.round(
+
+            netVolume / (efficiency / 100) * 100
+
+        ) / 100;
+
+        const planContext = planContextFor(areaName);
+
+        currentCalculation = {
+
+            areaName,
+            area,
+            depth,
+            rainfall,
+            efficiency,
+            netDepth,
+            netVolume,
+            grossVolume,
+            ...planFields(planContext),
+            calculatedAt: new Date().toISOString()
+
+        };
+
+        get("waterResult").textContent =
+            number(grossVolume) + " L";
+
+        let details =
+
+            "Planting area: " + number(area) + " m²" +
+            "\nNet application depth: " +
+            number(netDepth) + " mm" +
+            "\nNet water volume: " +
+            number(netVolume) + " L" +
+            "\nIrrigation efficiency: " +
+            efficiency + "%";
+
+        if (planContext) {
+
+            details +=
+
+                "\n\nConnected plan: " +
+                planContext.planName +
+                "\nVariety: " + planContext.variety +
+                "\nEstimated capacity: " +
+                (planContext.capacity ?? "Unknown");
+
+        }
+
+        if (grossVolume === 0) {
+
+            details +=
+
+                "\n\nEntered effective rainfall meets or " +
+                "exceeds the selected application depth.";
+
+        }
+
+        details +=
+
+            "\n\nThis is an estimate, not a measured requirement.";
+
+        get("waterDetails").textContent = details;
+
+        get("useCalculation").hidden =
+            !validVolume(grossVolume);
+
+    }
+);
+
+get("useCalculation").addEventListener(
+    "click",
+    async function () {
+
+        if (!currentCalculation) return;
+
+        const calculation = {...currentCalculation};
+
+        if (!await confirmAction(
+
+            "Transfer " +
+            number(calculation.grossVolume) +
+            " L to the watering schedule for " +
+            calculation.areaName + "?",
+
+            "Transfer Water Calculation",
+            "Use Calculation"
+
+        )) return;
+
+        if (
+            !currentCalculation ||
+            currentCalculation.calculatedAt !==
+            calculation.calculatedAt
+        ) return;
+
+        get("scheduleArea").value =
+            calculation.areaName;
+
+        get("scheduleVolume").value =
+            calculation.grossVolume;
+
+        scheduleCalculation = calculation;
+
+        get("scheduleConnection").textContent =
+
+            "Connected calculator result: " +
+            number(calculation.grossVolume) +
+            " L | " +
+            number(calculation.area) + " m²" +
+            " | Efficiency: " +
+            calculation.efficiency + "%";
+
+        get("scheduleSection").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+);
+
+get("scheduleForm").addEventListener(
+    "input",
+    function () {
+
+        if (
+            scheduleCalculation &&
+            (
+                normalize(text("scheduleArea")) !==
+                normalize(scheduleCalculation.areaName) ||
+                numeric("scheduleVolume") !==
+                scheduleCalculation.grossVolume
+            )
+        ) {
+
+            scheduleCalculation = null;
+
+            get("scheduleConnection").textContent =
+                "Manual schedule values. " +
+                "Previous calculator result disconnected.";
+
+        }
+
+    }
+);
+
+// NOTIFICATION CENTRE INTEGRATION
+
+function remindersEnabled() {
+
+    const settings = readObject(keys.settings);
+
+    return settings.reminders !== false;
+
+}
+
+function createReminder(
+    title,
+    message,
+    dueAt,
+    priority,
+    repeat,
+    sourceId
+) {
+
+    const reminders = read(keys.reminders);
+
+    const reminder = {
+
+        id: uid(),
+        title,
+        category: "maintenance",
+        priority,
+        repeat,
+        message,
+        dueAt,
+        completed: false,
+        sourceId: sourceId || null,
+        createdAt: new Date().toISOString()
+
+    };
+
+    reminders.unshift(reminder);
+
+    return save(keys.reminders, reminders)
+        ? reminder.id
+        : null;
+
+}
+
+function stopReminder(id) {
+
+    if (!id) return true;
+
+    const reminders = read(keys.reminders);
+
+    const reminder = reminders.find(
+        item => item.id === id
+    );
+
+    if (!reminder) return true;
+
+    reminder.completed = true;
+
+    return save(keys.reminders, reminders);
+
+}
+
+function updateReminder(
+    id,
+    title,
+    message,
+    dueAt,
+    priority,
+    repeat = "none",
+    sourceId = null
+) {
+
+    const reminders = read(keys.reminders);
+
+    const reminder = reminders.find(
+        item => item.id === id
+    );
+
+    if (!reminder) {
+
+        return createReminder(
+            title,
+            message,
+            dueAt,
+            priority,
+            repeat,
+            sourceId
+        );
+
+    }
+
+    reminder.title = title;
+    reminder.message = message;
+    reminder.dueAt = dueAt;
+    reminder.priority = priority;
+    reminder.repeat = repeat;
+    reminder.completed = false;
+    reminder.sourceId = sourceId;
+
+    return save(keys.reminders, reminders)
+        ? id
+        : null;
+
+}
+
+// WATERING SCHEDULE
+
+get("scheduleForm").addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        const area = text("scheduleArea");
+        const volume = numeric("scheduleVolume");
+        const repeat = text("scheduleRepeat");
+        const notes = text("scheduleNotes");
+
+        const due = new Date(
+
+            text("scheduleDate") + "T" +
+            text("scheduleTime")
+
+        );
+
+        if (
+            !area ||
+            !validVolume(volume) ||
+            Number.isNaN(due.getTime()) ||
+            due.getTime() <= Date.now()
+        ) {
+
+            return popup(
+                "Invalid Schedule",
+                "Enter a valid area, volume and future time.",
+                "warning"
+            );
+
+        }
+
+        const planContext = planContextFor(area);
+
+        const calculationContext =
+            scheduleCalculation &&
+            normalize(scheduleCalculation.areaName) ===
+            normalize(area) &&
+            scheduleCalculation.grossVolume === volume
+
+            ? {...scheduleCalculation}
+
+            : null;
+
+        const wantsReminder =
+
+            get("scheduleReminder").checked &&
+            remindersEnabled();
+
+        const schedule = {
+
+            id: uid(),
+            area,
+            volume,
+            dueAt: due.toISOString(),
+            repeat,
+            notes,
+            completed: false,
+            reminderId: null,
+            reminderEnabled: wantsReminder,
+            calculationContext,
+            ...planFields(planContext),
+            createdAt: new Date().toISOString()
+
+        };
+
+        const schedules = read(keys.schedules);
+const duplicateSchedule = schedules.some(item =>
+
+    item.completed === false &&
+
+    normalize(item.area) === normalize(schedule.area) &&
+
+    new Date(item.dueAt).getTime() ===
+        new Date(schedule.dueAt).getTime() &&
+
+    Number(item.volume) === Number(schedule.volume) &&
+
+    item.repeat === schedule.repeat &&
+
+    String(item.planId ?? item.planContext?.id ?? "") ===
+        String(schedule.planId ?? schedule.planContext?.id ?? "")
+
+);
+
+if (duplicateSchedule) {
+
+    return popup(
+        "Duplicate Schedule",
+        "An identical pending watering schedule already exists for this planting area.",
+        "warning"
+    );
+
+}
+
+        schedules.unshift(schedule);
+
+        if (!save(keys.schedules, schedules)) return;
+
+        let linked = true;
+
+        if (wantsReminder) {
+
+            schedule.reminderId = createReminder(
+
+                "Watering Reminder: " + area,
+
+                "Review soil conditions before applying " +
+                number(volume) +
+                " L of planned irrigation. " + notes,
+
+                schedule.dueAt,
+                "medium",
+                repeat,
+                schedule.id
+
+            );
+
+            linked = Boolean(schedule.reminderId);
+
+            if (linked && !save(keys.schedules, schedules)) {
+
+                stopReminder(schedule.reminderId);
+
+                linked = false;
+
+            }
+
+        }
+
+        this.reset();
+
+        scheduleCalculation = null;
+
+        get("scheduleConnection").textContent =
+            "No calculator result connected.";
+
+        setDefaults();
+        renderAll();
+
+        popup(
+
+            "Schedule Saved",
+
+            !linked
+
+                ? "Schedule saved, but reminder linking failed."
+
+                : wantsReminder
+
+                    ? "Watering schedule and reminder created."
+
+                    : "Watering schedule saved without a reminder.",
+
+            linked ? "success" : "warning"
+
+        );
+
+    }
+);
+
+async function completeSchedule(id) {
+
+    const schedule = read(keys.schedules)
+        .find(item => item.id === id);
+
+    if (!schedule || schedule.completed) return;
+
+    let volume;
+
+    if (typeof Swal !== "undefined") {
+
+        const result = await Swal.fire({
+
+            title: "Record Actual Water Used",
+
+            text: "Enter the actual volume applied in litres.",
+
+            input: "number",
+
+            inputValue: schedule.volume,
+
+            inputAttributes: {
+                min: "0.01",
+                max: "1000000000",
+                step: "0.01"
+            },
+
+            showCancelButton: true,
+            background: "#1e293b",
+            color: "#ffffff",
+            confirmButtonColor: "#ca8a04",
+
+            inputValidator: value => {
+
+                if (!validVolume(Number(value))) {
+
+                    return "Enter a valid positive water volume.";
+
+                }
+
+            }
+
+        });
+
+        if (!result.isConfirmed) return;
+
+        volume = Number(result.value);
+
+    } else {
+
+        const value = prompt(
+            "Actual water used (litres):",
+            schedule.volume
+        );
+
+        if (value === null) return;
+
+        volume = Number(value);
+
+    }
+
+    if (!validVolume(volume)) return;
+
+    const schedules = read(keys.schedules);
+
+    const item = schedules.find(
+        entry => entry.id === id
+    );
+
+    if (
+        !item ||
+        item.completed ||
+        item.dueAt !== schedule.dueAt
+    ) {
+
+        return popup(
+            "Schedule Changed",
+            "Please refresh and select the schedule again.",
+            "warning"
+        );
+
+    }
+
+    const occurrenceId =
+        item.id + ":" + item.dueAt;
+
+    const history = read(keys.history);
+
+    if (!history.some(entry =>
+        entry.occurrenceId === occurrenceId)) {
+
+        history.unshift({
+
+            id: uid(),
+            occurrenceId,
+            area: item.area,
+            volume,
+            date: localDate(),
+            method: "Scheduled Watering",
+            notes: item.notes,
+            ...planFields(item.planContext || null),
+            calculationContext:
+                item.calculationContext || null,
+            createdAt: new Date().toISOString()
+
+        });
+
+        if (!save(keys.history, history)) return;
+
+    }
+
+    if (item.repeat === "none") {
+
+        item.completed = true;
+
+        item.completedAt =
+            new Date().toISOString();
+
+    } else {
+
+        const next = new Date(item.dueAt);
+
+        const interval =
+            item.repeat === "weekly" ? 7 : 1;
+
+        do {
+
+            next.setDate(
+                next.getDate() + interval
+            );
+
+        } while (next.getTime() <= Date.now());
+
+        item.dueAt = next.toISOString();
+
+    }
+
+    if (!save(keys.schedules, schedules)) {
+
+        renderAll();
+
+        return;
+
+    }
+
+    let reminderSaved = true;
+
+    if (item.completed) {
+
+        reminderSaved =
+            stopReminder(item.reminderId);
+
+    } else if (
+        remindersEnabled() &&
+        (
+            item.reminderEnabled === true ||
+            item.reminderId
+        )
+    ) {
+
+        const reminderId = updateReminder(
+
+            item.reminderId,
+
+            "Watering Reminder: " + item.area,
+
+            "Review soil conditions before applying " +
+            number(item.volume) +
+            " L of planned irrigation. " +
+            (item.notes || ""),
+
+            item.dueAt,
+            "medium",
+            item.repeat,
+            item.id
+
+        );
+
+        reminderSaved = Boolean(reminderId);
+
+        if (reminderSaved) {
+
+            item.reminderId = reminderId;
+
+            reminderSaved =
+                save(keys.schedules, schedules);
+
+        }
+
+    } else {
+
+        reminderSaved =
+            stopReminder(item.reminderId);
+
+    }
+
+    renderAll();
+
+    popup(
+
+        "Watering Recorded",
+
+        reminderSaved
+
+            ? "Actual water usage has been saved."
+
+            : "Water usage saved. Review the linked reminder.",
+
+        reminderSaved ? "success" : "warning"
+
+    );
+
+}
+
+async function deleteSchedule(id) {
+
+    if (!await confirmAction(
+
+        "Delete this watering schedule and stop its reminder?"
+
+    )) return;
+
+    const schedules = read(keys.schedules);
+
+    const item = schedules.find(
+        entry => entry.id === id
+    );
+
+    if (!item) return;
+
+    if (!stopReminder(item.reminderId)) return;
+
+    if (!save(
+
+        keys.schedules,
+
+        schedules.filter(entry => entry.id !== id)
+
+    )) return;
+
+    renderAll();
+
+}
+
+// MAINTENANCE TASK MANAGER
+
+get("taskForm").addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        const name = text("taskName");
+        const area = text("taskArea");
+
+        const due = new Date(
+
+            text("taskDate") + "T" +
+            text("taskTime")
+
+        );
+
+        if (
+            !name ||
+            !area ||
+            Number.isNaN(due.getTime()) ||
+            due.getTime() <= Date.now()
+        ) {
+
+            return popup(
+                "Invalid Task",
+                "Enter a task, area and future due time.",
+                "warning"
+            );
+
+        }
+
+        const tasks = read(keys.tasks);
+
+        const existing = tasks.find(
+            item => item.id === editingTask
+        );
+
+        if (
+            editingTask &&
+            (!existing || existing.completed)
+        ) {
+
+            resetTaskForm();
+
+            return popup(
+                "Task Unavailable",
+                "Please create a new task.",
+                "warning"
+            );
+
+        }
+
+        let planContext = planContextFor(area);
+
+        if (
+            existing &&
+            normalize(existing.area) === normalize(area)
+        ) {
+
+            planContext =
+                existing.planContext || planContext;
+
+        }
+
+        const wantsReminder =
+
+            get("taskReminder").checked &&
+            remindersEnabled();
+
+        const task = {
+
+            id: existing ? existing.id : uid(),
+            name,
+            area,
+            category: text("taskCategory"),
+            priority: text("taskPriority"),
+            dueAt: due.toISOString(),
+            notes: text("taskNotes"),
+            completed: false,
+
+            reminderId: existing
+                ? existing.reminderId
+                : null,
+
+            reminderEnabled: wantsReminder,
+
+            ...planFields(planContext),
+
+            createdAt: existing
+                ? existing.createdAt
+                : new Date().toISOString(),
+
+            updatedAt: new Date().toISOString()
+
+        };
+const duplicateTask = tasks.some(item =>
+
+    item.completed === false &&
+
+    String(item.id) !== String(task.id) &&
+
+    normalize(item.name) === normalize(task.name) &&
+
+    normalize(item.area) === normalize(task.area) &&
+
+    item.category === task.category &&
+
+    new Date(item.dueAt).getTime() ===
+        new Date(task.dueAt).getTime() &&
+
+    String(item.planId ?? item.planContext?.id ?? "") ===
+        String(task.planId ?? task.planContext?.id ?? "")
+
+);
+
+if (duplicateTask) {
+
+    return popup(
+        "Duplicate Maintenance Task",
+        "An identical pending maintenance task already exists.",
+        "warning"
+    );
+
+}
+        const updated = existing
+
+            ? tasks.map(item =>
+                item.id === task.id ? task : item)
+
+            : [task, ...tasks];
+
+        if (!save(keys.tasks, updated)) return;
+
+        let reminderSaved = true;
+
+        if (wantsReminder) {
+
+            const reminderId = updateReminder(
+
+                task.reminderId,
+
+                "Maintenance: " + task.name,
+
+                "Area: " + task.area +
+                ". " + task.notes,
+
+                task.dueAt,
+                task.priority,
+                "none",
+                task.id
+
+            );
+
+            reminderSaved = Boolean(reminderId);
+
+            if (reminderSaved) {
+
+                task.reminderId = reminderId;
+
+            }
+
+        } else {
+
+            reminderSaved =
+                stopReminder(task.reminderId);
+
+            if (reminderSaved) {
+
+                task.reminderId = null;
+
+            }
+
+        }
+
+        const linkSaved = save(keys.tasks, updated);
+
+        resetTaskForm();
+        renderAll();
+
+        popup(
+
+            existing ? "Task Updated" : "Task Added",
+
+            reminderSaved && linkSaved
+
+                ? "Maintenance task saved successfully."
+
+                : "Task saved. Review its notification reminder.",
+
+            reminderSaved && linkSaved
+                ? "success"
+                : "warning"
+
+        );
+
+    }
+);
+
+function resetTaskForm() {
+
+    editingTask = null;
+
+    get("taskForm").reset();
+
+    get("taskSubmit").textContent =
+        "Add Maintenance Task";
+
+    get("cancelEdit").hidden = true;
+
+    setDefaults();
+
+}
+
+get("cancelEdit").addEventListener(
+    "click",
+    resetTaskForm
+);
+
+function editTask(id) {
+
+    const task = read(keys.tasks).find(
+        item => item.id === id
+    );
+
+    if (!task || task.completed) return;
+
+    editingTask = id;
+
+    get("taskName").value = task.name;
+    get("taskArea").value = task.area;
+    get("taskCategory").value = task.category;
+    get("taskPriority").value = task.priority;
+
+    const due = new Date(task.dueAt);
+
+    get("taskDate").value = localDate(due);
+    get("taskTime").value = localTime(due);
+    get("taskNotes").value = task.notes || "";
+
+    get("taskReminder").checked =
+        Boolean(task.reminderId) &&
+        remindersEnabled();
+
+    get("taskSubmit").textContent =
+        "Update Task";
+
+    get("cancelEdit").hidden = false;
+
+    get("taskForm").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+async function completeTask(id) {
+
+    if (!await confirmAction(
+
+        "Mark this maintenance task as completed?"
+
+    )) return;
+
+    const tasks = read(keys.tasks);
+
+    const task = tasks.find(
+        item => item.id === id
+    );
+
+    if (!task || task.completed) return;
+
+    task.completed = true;
+
+    task.completedAt =
+        new Date().toISOString();
+
+    if (!save(keys.tasks, tasks)) return;
+
+    const stopped =
+        stopReminder(task.reminderId);
+
+    if (editingTask === id) {
+        resetTaskForm();
+    }
+
+    renderAll();
+
+    popup(
+
+        "Task Completed",
+
+        stopped
+
+            ? "Maintenance activity recorded successfully."
+
+            : "Task completed. Review its linked reminder.",
+
+        stopped ? "success" : "warning"
+
+    );
+
+}
+
+async function deleteTask(id) {
+
+    if (!await confirmAction(
+
+        "Delete this maintenance task?"
+
+    )) return;
+
+    const tasks = read(keys.tasks);
+
+    const task = tasks.find(
+        item => item.id === id
+    );
+
+    if (!task) return;
+
+    if (!stopReminder(task.reminderId)) return;
+
+    if (!save(
+
+        keys.tasks,
+
+        tasks.filter(item => item.id !== id)
+
+    )) return;
+
+    if (editingTask === id) {
+        resetTaskForm();
+    }
+
+    renderAll();
+
+}
+
+// MANUAL WATERING HISTORY
+
+get("recordForm").addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        const area = text("recordArea");
+        const volume = numeric("recordVolume");
+        const date = text("recordDate");
+
+        if (
+            !area ||
+            !validVolume(volume) ||
+            !date ||
+            date > localDate()
+        ) {
+
+            return popup(
+                "Invalid Record",
+                "Enter a valid area, volume and non-future date.",
+                "warning"
+            );
+
+        }
+
+        const history = read(keys.history);
+
+        history.unshift({
+
+            id: uid(),
+            area,
+            volume,
+            date,
+            method: text("recordMethod"),
+            notes: text("recordNotes"),
+            ...planFields(planContextFor(area)),
+            createdAt: new Date().toISOString()
+
+        });
+
+        if (!save(keys.history, history)) return;
+
+        this.reset();
+
+        setDefaults();
+        renderAll();
+
+        popup(
+            "Watering Saved",
+            "Actual watering activity has been recorded."
+        );
+
+    }
+);
+
+async function deleteRecord(id) {
+
+    if (!await confirmAction(
+
+        "Delete this watering record?"
+
+    )) return;
+
+    if (!save(
+
+        keys.history,
+
+        read(keys.history).filter(
+            item => item.id !== id
+        )
+
+    )) return;
+
+    renderAll();
+
+}
+
+async function deleteAssessment(id) {
+
+    if (!await confirmAction(
+
+        "Delete this watering assessment?"
+
+    )) return;
+
+    if (!save(
+
+        keys.assessments,
+
+        read(keys.assessments).filter(
+            item => item.id !== id
+        )
+
+    )) return;
+
+    renderAll();
+
+}
+
+get("clearHistory").addEventListener(
+    "click",
+    async function () {
+
+        if (!await confirmAction(
+
+            "Delete all watering activity records? " +
+            "Saved schedules and tasks will remain."
+
+        )) return;
+
+        if (save(keys.history, [])) {
+            renderAll();
+        }
+
+    }
+);
+
+get("clearAssessments").addEventListener(
+    "click",
+    async function () {
+
+        if (!await confirmAction(
+
+            "Delete all saved watering assessments?"
+
+        )) return;
+
+        if (save(keys.assessments, [])) {
+            renderAll();
+        }
+
+    }
+);
+
+// SAFE TABLE RENDERING
+
+function addCell(row, value) {
+
+    const cell = document.createElement("td");
+
+    cell.textContent = value ?? "";
+
+    row.appendChild(cell);
+
+    return cell;
+
+}
+
+function addButton(cell, label, style, action) {
+
+    const button =
+        document.createElement("button");
+
+    button.type = "button";
+    button.className = style;
+    button.textContent = label;
+
+    button.addEventListener("click", action);
+
+    cell.appendChild(button);
+
+}
+
+function emptyTable(body, columns, message) {
+
+    const row = document.createElement("tr");
+
+    const cell = addCell(row, message);
+
+    cell.colSpan = columns;
+    cell.className = "empty";
+
+    body.appendChild(row);
+
+}
+
+function statusOf(item) {
+
+    if (item.completed) return "completed";
+
+    return new Date(item.dueAt).getTime() < Date.now()
+
+        ? "overdue"
+
+        : "pending";
+
+}
+
+function statusCell(row, item) {
+
+    const cell = addCell(row, "");
+
+    const status = statusOf(item);
+
+    const badge =
+        document.createElement("span");
+
+    badge.className = "status " + status;
+
+    badge.textContent =
+
+        status.charAt(0).toUpperCase() +
+        status.slice(1);
+
+    cell.appendChild(badge);
+
+}
+
+function areaLabel(item) {
+
+    let label = item.area || "Unknown Area";
+
+    if (item.planContext) {
+
+        label +=
+
+            "\nPlan: " +
+            (item.planContext.planName || "Saved Plan");
+
+    }
+
+    return label;
+
+}
+
+function showDetails(title, record) {
+
+    let details = "";
+
+    Object.entries(record).forEach(([key, value]) => {
+
+        if (
+            value == null ||
+            key === "id" ||
+            key === "reminderId"
+        ) return;
+
+        const label = key.replace(
+            /([A-Z])/g,
+            " $1"
+        );
+
+        details +=
+
+            label.charAt(0).toUpperCase() +
+            label.slice(1) + ": " +
+
+            (
+                typeof value === "object"
+                    ? JSON.stringify(value, null, 2)
+                    : String(value)
+            ) +
+
+            "\n\n";
+
+    });
+
+    if (typeof Swal !== "undefined") {
+
+        const content =
+            document.createElement("div");
+
+        content.style.textAlign = "left";
+        content.style.whiteSpace = "pre-wrap";
+        content.style.overflowWrap = "anywhere";
+        content.style.maxHeight = "420px";
+        content.style.overflowY = "auto";
+        content.style.fontSize = "13px";
+
+        content.textContent = details;
+
+        return Swal.fire({
+
+            title,
+            html: content,
+            background: "#1e293b",
+            color: "#ffffff",
+            confirmButtonColor: "#ca8a04"
+
+        });
+
+    }
+
+    alert(title + "\n\n" + details);
+
+}
+
+function renderSchedules() {
+
+    const body = get("scheduleTable");
+
+    body.replaceChildren();
+
+    const query = text("scheduleSearch");
+
+    const schedules = read(keys.schedules)
+        .filter(item => matchesSearch(item, query));
+
+    if (!schedules.length) {
+
+        return emptyTable(
+            body,
+            6,
+            "No matching watering schedules."
+        );
+
+    }
+
+    schedules.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        addCell(row, areaLabel(item));
+
+        addCell(
+            row,
+            number(item.volume) + " L"
+        );
+
+        addCell(
+            row,
+            formatDate(item.dueAt)
+        );
+
+        addCell(
+            row,
+            item.repeat || "none"
+        );
+
+        statusCell(row, item);
+
+        const actions = addCell(row, "");
+
+        addButton(
+            actions,
+            "View",
+            "secondary",
+            () => showDetails("Watering Schedule", item)
+        );
+
+        if (!item.completed) {
+
+            addButton(
+                actions,
+                "Complete",
+                "success",
+                () => completeSchedule(item.id)
+            );
+
+        }
+
+        addButton(
+            actions,
+            "Delete",
+            "danger",
+            () => deleteSchedule(item.id)
+        );
+
+        body.appendChild(row);
+
+    });
+
+}
+
+function renderTasks() {
+
+    const body = get("taskTable");
+
+    body.replaceChildren();
+
+    const filter = text("taskFilter");
+    const query = text("taskSearch");
+
+    const tasks = read(keys.tasks).filter(item => {
+
+        const status = statusOf(item);
+
+        const matchesStatus =
+
+            filter === "all" ||
+
+            (
+                filter === "pending" &&
+                !item.completed
+            ) ||
+
+            status === filter;
+
+        return matchesStatus &&
+            matchesSearch(item, query);
+
+    });
+
+    if (!tasks.length) {
+
+        return emptyTable(
+            body,
+            6,
+            "No matching maintenance tasks."
+        );
+
+    }
+
+    tasks.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        addCell(
+            row,
+            item.name + "\n" +
+            (item.category || "")
+        );
+
+        addCell(row, areaLabel(item));
+
+        addCell(
+            row,
+            String(item.priority || "medium")
+                .toUpperCase()
+        );
+
+        addCell(
+            row,
+            formatDate(item.dueAt)
+        );
+
+        statusCell(row, item);
+
+        const actions = addCell(row, "");
+
+        addButton(
+            actions,
+            "View",
+            "secondary",
+            () => showDetails("Maintenance Task", item)
+        );
+
+        if (!item.completed) {
+
+            addButton(
+                actions,
+                "Complete",
+                "success",
+                () => completeTask(item.id)
+            );
+
+            addButton(
+                actions,
+                "Edit",
+                "secondary",
+                () => editTask(item.id)
+            );
+
+        }
+
+        addButton(
+            actions,
+            "Delete",
+            "danger",
+            () => deleteTask(item.id)
+        );
+
+        body.appendChild(row);
+
+    });
+
+}
+
+function renderHistory() {
+
+    const body = get("historyTable");
+
+    body.replaceChildren();
+
+    const query = text("historySearch");
+
+    const history = read(keys.history)
+        .filter(item => matchesSearch(item, query));
+
+    if (!history.length) {
+
+        return emptyTable(
+            body,
+            6,
+            "No matching watering activities."
+        );
+
+    }
+
+    history.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        addCell(row, areaLabel(item));
+
+        addCell(
+            row,
+            number(item.volume) + " L"
+        );
+
+        addCell(row, item.date);
+        addCell(row, item.method);
+        addCell(row, item.notes || "-");
+
+        const actions = addCell(row, "");
+
+        addButton(
+            actions,
+            "View",
+            "secondary",
+            () => showDetails("Watering Activity", item)
+        );
+
+        addButton(
+            actions,
+            "Delete",
+            "danger",
+            () => deleteRecord(item.id)
+        );
+
+        body.appendChild(row);
+
+    });
+
+}
+
+function renderAssessments() {
+
+    const body = get("assessmentTable");
+
+    body.replaceChildren();
+
+    const query = text("assessmentSearch");
+
+    const records = read(keys.assessments)
+        .filter(item => matchesSearch(item, query));
+
+    if (!records.length) {
+
+        return emptyTable(
+            body,
+            6,
+            "No matching watering assessments."
+        );
+
+    }
+
+    records.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        addCell(row, areaLabel(item));
+        addCell(row, item.soil);
+        addCell(row, item.status);
+
+        const riskCell =
+            addCell(row, item.risk || "Unknown");
+
+        const risk = normalize(item.risk);
+
+        riskCell.style.color =
+
+            risk === "high"
+                ? "#fca5a5"
+                : risk === "medium"
+                    ? "#fde68a"
+                    : risk === "low"
+                        ? "#86efac"
+                        : "#94a3b8";
+
+        addCell(row, formatDate(item.date));
+
+        const actions = addCell(row, "");
+
+        addButton(
+            actions,
+            "View",
+            "secondary",
+            () => showDetails("Watering Assessment", item)
+        );
+
+        if (item.id) {
+
+            addButton(
+                actions,
+                "Delete",
+                "danger",
+                () => deleteAssessment(item.id)
+            );
+
+        }
+
+        body.appendChild(row);
+
+    });
+
+}
+
+// SEARCH AND FILTER EVENTS
+
+get("scheduleSearch").addEventListener(
+    "input",
+    renderSchedules
+);
+
+get("taskSearch").addEventListener(
+    "input",
+    renderTasks
+);
+
+get("taskFilter").addEventListener(
+    "change",
+    renderTasks
+);
+
+get("historySearch").addEventListener(
+    "input",
+    renderHistory
+);
+
+get("assessmentSearch").addEventListener(
+    "input",
+    renderAssessments
+);
+
+// DASHBOARD STATISTICS
+
+function renderStats() {
+
+    const history = read(keys.history);
+    const schedules = read(keys.schedules);
+    const tasks = read(keys.tasks);
+
+    const total = history.reduce((sum, item) => {
+
+        const volume = Number(item.volume);
+
+        return sum + (
+
+            Number.isFinite(volume)
+                ? Math.max(0, volume)
+                : 0
+
+        );
+
+    }, 0);
+
+    get("totalWater").textContent =
+        number(total) + " L";
+
+    get("pendingSchedules").textContent =
+
+        schedules.filter(
+            item => !item.completed
+        ).length;
+
+    get("pendingTasks").textContent =
+
+        tasks.filter(
+            item => !item.completed
+        ).length;
+
+    get("completedTasks").textContent =
+
+        tasks.filter(
+            item => item.completed
+        ).length;
+
+}
+
+// WATER USAGE CHART
+
+function renderChart() {
+
+    const chart = get("waterChart");
+
+    chart.replaceChildren();
+
+    const totals = new Map();
+
+    read(keys.history).forEach(item => {
+
+        const area = String(
+            item.area || "Unknown Area"
+        ).trim();
+
+        const key = normalize(area);
+
+        const value = Number(item.volume);
+
+        const volume = Number.isFinite(value)
+            ? Math.max(0, value)
+            : 0;
+
+        const previous = totals.get(key);
+
+        totals.set(key, {
+
+            area: previous ? previous.area : area,
+
+            volume:
+                (previous ? previous.volume : 0) +
+                volume
+
+        });
+
+    });
+
+    const entries = Array.from(totals.values())
+
+        .sort((a, b) => b.volume - a.volume);
+
+    if (!entries.length) {
+
+        chart.textContent =
+            "No water usage data available.";
+
+        return;
+
+    }
+
+    const maximum = Math.max(
+
+        1,
+
+        ...entries.map(item => item.volume)
+
+    );
+
+    entries.forEach(item => {
+
+        const row =
+            document.createElement("div");
+
+        row.className = "chart-row";
+
+        const label =
+            document.createElement("div");
+
+        label.className = "chart-label";
+
+        const name =
+            document.createElement("span");
+
+        name.textContent = item.area;
+
+        const amount =
+            document.createElement("strong");
+
+        amount.textContent =
+            number(item.volume) + " L";
+
+        label.append(name, amount);
+
+        const track =
+            document.createElement("div");
+
+        track.className = "chart-track";
+
+        const fill =
+            document.createElement("div");
+
+        fill.className = "chart-fill";
+
+        fill.style.width =
+
+            (item.volume / maximum * 100) + "%";
+
+        track.appendChild(fill);
+
+        row.append(label, track);
+
+        chart.appendChild(row);
+
+    });
+
+}
+
+// EXPORT WATERING HISTORY
+
+get("exportHistory").addEventListener(
+    "click",
+    function () {
+
+        const history = read(keys.history);
+
+        if (!history.length) {
+
+            return popup(
+                "No Records",
+                "There is no watering history to export.",
+                "warning"
+            );
+
+        }
+
+        const content =
+
+            "SMART SUNFLOWER WATERING HISTORY\n" +
+
+            "Exported: " +
+            new Date().toLocaleString() +
+
+            "\n\n" +
+
+            history.map(item =>
+
+                "Area: " + item.area +
+
+                "\nPlanting Plan: " +
+
+                (
+                    item.planContext
+                        ? item.planContext.planName
+                        : "Manual record"
+                ) +
+
+                "\nWater Used: " +
+                item.volume + " L" +
+
+                "\nDate: " + item.date +
+
+                "\nMethod: " + item.method +
+
+                "\nNotes: " + (item.notes || "-") +
+
+                "\n----------------------------\n"
+
+            ).join("\n");
+
+        const blob = new Blob(
+
+            [content],
+
+            {type: "text/plain;charset=utf-8"}
+
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "sunflower-watering-history.txt";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(
+
+            () => URL.revokeObjectURL(url),
+
+            1000
+
+        );
+
+    }
+);
+
+// SYSTEM SETTINGS INTEGRATION
+
+function applyReminderSettings() {
+
+    const enabled = remindersEnabled();
+
+    [
+        "scheduleReminder",
+        "taskReminder"
+    ].forEach(id => {
+
+        const field = get(id);
+
+        field.disabled = !enabled;
+
+        if (!enabled) {
+
+            field.checked = false;
+
+            field.title =
+                "Reminders are disabled in System Settings.";
+
+        } else {
+
+            field.title = "";
+
+        }
+
+    });
+
+}
+
+// INITIALIZATION
+
+function setDefaults() {
+
+    const future =
+        new Date(Date.now() + 3600000);
+
+    get("scheduleDate").min = localDate();
+
+    get("taskDate").min = localDate();
+
+    get("recordDate").max = localDate();
+
+    if (!get("scheduleDate").value) {
+
+        get("scheduleDate").value =
+            localDate(future);
+
+    }
+
+    if (!get("scheduleTime").value) {
+
+        get("scheduleTime").value =
+            localTime(future);
+
+    }
+
+    if (!get("taskDate").value) {
+
+        get("taskDate").value =
+            localDate(future);
+
+    }
+
+    if (!get("taskTime").value) {
+
+        get("taskTime").value =
+            localTime(future);
+
+    }
+
+    if (!get("recordDate").value) {
+
+        get("recordDate").value =
+            localDate();
+
+    }
+
+    applyReminderSettings();
+
+}
+
+function renderAll() {
+
+    renderStats();
+    renderSchedules();
+    renderTasks();
+    renderHistory();
+    renderAssessments();
+    renderChart();
+
+}
+
+window.addEventListener(
+    "storage",
+    function (event) {
+
+        if (
+            event.key === keys.plans ||
+            event.key === keys.activePlan ||
+            event.key === keys.soil ||
+            event.key === keys.weather ||
+            event.key === null
+        ) {
+
+            refreshPlans();
+            renderWeather();
+
+            if (
+                confirmedWeather &&
+                confirmedWeather.signature !==
+                weatherSignature(latestWeather())
+            ) {
+
+                confirmedWeather = null;
+
+            }
+
+            invalidateAssessment();
+
+        }
+
+        if (
+            event.key === keys.settings ||
+            event.key === null
+        ) {
+
+            applyReminderSettings();
+
+        }
+
+        renderAll();
+
+    }
+);
+
+document.addEventListener(
+    "visibilitychange",
+    function () {
+
+        if (!document.hidden) {
+
+            refreshPlans();
+            renderAll();
+            renderWeather();
+            setDefaults();
+
+        }
+
+    }
+);
+
+window.addEventListener(
+    "pageshow",
+    function () {
+
+        refreshPlans();
+        renderAll();
+        renderWeather();
+        setDefaults();
+
+    }
+);
+
+setInterval(function () {
+
+    if (!document.hidden) {
+
+        renderSchedules();
+        renderTasks();
+
+    }
+
+}, 60000);
+
+setDefaults();
+refreshPlans();
+importActivePlantingPlan();
+renderWeather();
+renderAll();
+
+})();
+
 </script>
+
+<script src="navigation.js"></script>
+
 </body>
 </html>

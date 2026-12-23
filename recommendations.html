@@ -1,384 +1,4851 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="account-storage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Care Recommendations</title>
 
-    <title>Care Recommendations | Smart Sunflower Care</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+.hero-banner {
+    background: linear-gradient(120deg, #1e293b, #164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.hero-icon {
+    font-size: 42px;
+}
+
+.page-label {
+    color: #facc15;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    color: #facc15;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+h2, h3 {
+    color: #facc15;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.subtitle {
+    color: #cbd5e1;
+}
+
+.small {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .care-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.stat-icon {
+    font-size: 27px;
+}
+
+.stat-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #facc15;
+}
+
+.red {
+    color: #f87171;
+}
+
+.green {
+    color: #4ade80;
+}
+
+.blue {
+    color: #38bdf8;
+}
+
+.care-card {
+    margin-bottom: 22px;
+}
+
+.care-card h2 {
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.connection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.connection-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+
+.connection-item h3 {
+    font-size: 16px;
+    margin-top: 0;
+}
+
+.connection-value {
+    font-size: 23px;
+    font-weight: bold;
+    color: #facc15;
+    margin: 12px 0;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    padding: 13px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    accent-color: #facc15;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 1px solid #facc15;
+}
+
+button, .module-button {
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover, .module-button:hover {
+    filter: brightness(0.9);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #334155;
+    color: white;
+}
+
+.danger {
+    background: #7f1d1d;
+    color: white;
+}
+
+.success {
+    background: #166534;
+    color: white;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.info-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.warning-box {
+    background: #422006;
+    border: 1px solid #a16207;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #334155;
+    font-size: 14px;
+}
+
+.source-count {
+    color: #facc15;
+    font-weight: bold;
+    text-align: right;
+}
+
+.recommendation {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.recommendation.high {
+    border-left-color: #ef4444;
+}
+
+.recommendation.medium {
+    border-left-color: #facc15;
+}
+
+.recommendation.low {
+    border-left-color: #22c55e;
+}
+
+.recommendation h3 {
+    margin: 12px 0;
+}
+
+.priority {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.priority.high {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.priority.medium {
+    background: #713f12;
+    color: #fde68a;
+}
+
+.priority.low {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.priority.info {
+    background: #164e63;
+    color: #bae6fd;
+}
+
+.filter-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.filter-row > * {
+    flex: 1;
+    min-width: 150px;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+}
+
+.task-item input {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-content strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.task-content.completed strong {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.task-item button {
+    padding: 8px 11px;
+    font-size: 12px;
+}
+
+.progress-track {
+    height: 12px;
+    border-radius: 20px;
+    background: #334155;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #facc15, #22c55e);
+    transition: width 0.3s;
+}
+
+.history-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.history-item summary {
+    cursor: pointer;
+    color: #facc15;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.guide-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.guide-icon {
+    font-size: 30px;
+}
+
+.empty {
+    color: #94a3b8;
+    padding: 25px 10px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+dialog {
+    width: min(550px, 92vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,0.75);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .connection-grid, .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+
+    .hero-banner {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .grid, .guide-grid, .connection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card, .care-card {
+        padding: 16px;
+    }
+
+    .stat-number {
+        font-size: 26px;
+    }
+
+    .task-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 380px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
 </head>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="popup.js"></script>
+
 <body>
-
-<header class="navbar">
-    <div class="logo">
-        🌻
-        <div>
-            <span>GARDEN INTELLIGENCE</span>
-            <h2>Smart Sunflower Care</h2>
-        </div>
-    </div>
-<button type="button" class="mobile-menu-btn"
-    onclick="toggleMobileMenu()"
-    aria-label="Navigation menu">
-    ☰
-</button>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="growth.html">Growth</a>
-        <a href="monitoring.html">Monitoring</a>
-        <a href="watering.html">Watering</a>
-        <a href="recommendations.html" class="active">Care</a>
-        <a href="history.html">History</a>
-<a href="about.html">About</a>
-<div class="profile-menu">
-    <button type="button" class="profile-btn" onclick="toggleProfile()" aria-label="Account menu">
-        👤
-    </button>
-
-    <div class="profile-dropdown" id="profileDropdown" style="display: none;">
-        <div class="profile-info">
-            <strong id="navUsername">Guest</strong>
-            <p id="profileEmail"></p>
-        </div>
-<a href="profile.html">👤 Edit Profile</a>
-        <a href="settings.html">⚙️ Settings</a>
-        <a href="login.html" id="navAuth">Login</a>
-    </div>
-</div>
-    </nav>
-</header>
-
 
 <main class="container">
 
-    <section class="hero">
+<section class="hero-banner">
 
-        <p class="page-label">PAGE 5 · PERSONALISED CARE</p>
+    <div class="hero-icon">✨🌻</div>
 
-        <h1>
-            Smart care
-            <span>recommendations.</span>
-        </h1>
+    <p class="page-label">
+        SMART CULTIVATION MANAGEMENT
+    </p>
 
-        <p class="hero-text">
-            Get sunflower care recommendations based on the latest
-            temperature, humidity and soil moisture readings.
-        </p>
+    <h1>Smart Care Recommendations</h1>
 
-    </section>
+    <p class="subtitle">
+        Generate connected cultivation recommendations,
+        identify priority risks and organize sunflower
+        care activities using saved system information.
+    </p>
 
+    <p class="small">
+        Recommendations are generated using predefined
+        cultivation rules and saved user assessments.
+        No physical sensors or external AI services
+        are connected.
+    </p>
 
-    <section class="care-overview">
+</section>
 
-        <div class="care-score-card">
+<section class="stats-grid">
 
-            <p class="page-label">OVERALL CARE SCORE</p>
+    <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <p>Total Recommendations</p>
+        <div id="totalRecommendations"
+        class="stat-number">0</div>
+        <small>Current generated actions</small>
+    </div>
 
-            <div class="care-score-circle">
-                <span id="careScore">72</span>
-                <small>/100</small>
-            </div>
+    <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <p>High Priority</p>
+        <div id="highCount"
+        class="stat-number red">0</div>
+        <small>Actions requiring attention</small>
+    </div>
 
-            <h2 id="careScoreTitle">
-                Good Condition
-            </h2>
+    <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <p>Pending Care Tasks</p>
+        <div id="pendingCount"
+        class="stat-number blue">0</div>
+        <small>Saved incomplete tasks</small>
+    </div>
 
-            <p id="careScoreMessage">
-                Your sunflower is doing well, but some conditions
-                may need attention.
+    <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <p>Completed Care Tasks</p>
+        <div id="completedCount"
+        class="stat-number green">0</div>
+        <small>Successfully recorded tasks</small>
+    </div>
+
+</section>
+
+<!-- PLANTING PLAN CONNECTION -->
+
+<section class="care-card">
+
+    <h2>🔗 Connected Cultivation Plan</h2>
+
+    <p class="small">
+        Select a saved planting plan to generate
+        recommendations using matching cultivation records.
+    </p>
+
+    <label for="planSelect">
+        Select Planting Plan
+    </label>
+
+    <select id="planSelect">
+        <option value="">No planting plan selected</option>
+    </select>
+
+    <div class="connection-grid">
+
+        <div class="connection-item">
+            <h3>🌻 Selected Variety</h3>
+            <div id="planVariety"
+            class="connection-value">--</div>
+            <p id="planNameDisplay" class="small">
+                No plan selected
             </p>
+        </div>
+
+        <div class="connection-item">
+            <h3>📐 Usable Planting Area</h3>
+            <div id="planAreaDisplay"
+            class="connection-value">-- m²</div>
+            <p id="planLocation" class="small">
+                No planting area selected
+            </p>
+        </div>
+
+        <div class="connection-item">
+            <h3>🌱 Estimated Plant Capacity</h3>
+            <div id="planCapacity"
+            class="connection-value">--</div>
+            <p id="planDateDisplay" class="small">
+                No planting date recorded
+            </p>
+        </div>
+
+    </div>
+
+    <div class="button-row">
+
+        <button id="importPlan">
+            Import Planting Plan
+        </button>
+
+        <button id="disconnectPlan"
+        class="secondary">
+            Disconnect Plan
+        </button>
+
+        <a href="planting-planner.html"
+        class="module-button secondary">
+            Open Planting Planner →
+        </a>
+
+    </div>
+
+    <div id="planConnectionStatus" class="info-box small">
+        No planting plan imported.
+    </div>
+
+</section>
+
+<div class="grid">
+
+<!-- PERSONALIZED ANALYSIS -->
+
+<section class="care-card">
+
+    <h2>✨ Personalized Care Analysis</h2>
+
+    <p class="small">
+        Select the cultivation area and recommendation
+        focus before generating an analysis.
+    </p>
+
+    <form id="analysisForm">
+
+        <label for="careName">
+            Care Plan Name
+        </label>
+
+        <input id="careName"
+        maxlength="100"
+        placeholder="Example: Farm A Weekly Care"
+        required>
+
+        <label for="analysisMode">
+            Analysis Mode
+        </label>
+
+        <select id="analysisMode">
+
+            <option value="all">
+                General System Overview
+            </option>
+
+            <option value="area">
+                Specific Planting Area
+            </option>
+
+            <option value="plan">
+                Connected Planting Plan
+            </option>
+
+        </select>
+
+        <div id="areaField" hidden>
+
+            <label for="careArea">
+                Planting Area Name
+            </label>
+
+            <input id="careArea"
+            maxlength="100"
+            placeholder="Example: Farm A">
 
         </div>
 
+        <label for="focus">
+            Recommendation Focus
+        </label>
 
-        <div class="latest-reading-card">
+        <select id="focus">
 
-            <p class="page-label">LATEST CONDITIONS</p>
+            <option value="all">
+                All Cultivation Categories
+            </option>
 
-            <div class="latest-reading-row">
-                <span>🌡️ Temperature</span>
-                <strong id="careTemperature">24°C</strong>
-            </div>
+            <option value="seed">
+                Seed Selection
+            </option>
 
-            <div class="latest-reading-row">
-                <span>💧 Humidity</span>
-                <strong id="careHumidity">55%</strong>
-            </div>
+            <option value="planting">
+                Planting Management
+            </option>
 
-            <div class="latest-reading-row">
-                <span>🪴 Soil Moisture</span>
-                <strong id="careSoil">42%</strong>
-            </div>
+            <option value="sunlight">
+                Sunlight Management
+            </option>
 
-            <button
-                class="primary-btn button-style"
-                id="generateCareBtn">
-                ✨ Generate Recommendations
+            <option value="disease">
+                Pest & Disease Control
+            </option>
+
+            <option value="soil">
+                Soil Improvement
+            </option>
+
+            <option value="fertilizer">
+                Fertilizer Management
+            </option>
+
+            <option value="weather">
+                Weather Protection
+            </option>
+
+            <option value="watering">
+                Watering Management
+            </option>
+
+            <option value="harvest">
+                Harvest Preparation
+            </option>
+
+        </select>
+
+        <label for="careNotes">
+            Additional Care Notes
+        </label>
+
+        <textarea id="careNotes"
+        rows="4"
+        maxlength="1000"
+        placeholder="Optional notes for your care plan"></textarea>
+
+        <div class="button-row">
+
+            <button type="submit">
+                Generate Recommendations
+            </button>
+
+            <button type="button"
+            id="resetAnalysis"
+            class="secondary">
+                Reset
             </button>
 
         </div>
 
-    </section>
+    </form>
 
+    <div id="analysisModeInfo" class="info-box small">
+        General overview uses the latest saved record
+        from each module. Records may belong to
+        different planting areas.
+    </div>
 
-    <section class="recommendation-section">
+</section>
 
-        <div class="section-title">
-            <div>
-                <p class="page-label">SMART RECOMMENDATIONS</p>
-                <h2>What your sunflower needs</h2>
-            </div>
-        </div>
+<!-- CONNECTED SYSTEM DATA -->
 
+<section class="care-card">
 
-        <div class="recommendation-grid">
+    <h2>📡 Connected System Data</h2>
 
-            <div class="recommendation-card"
-                 id="waterRecommendation">
+    <p class="small">
+        Available records and matching cultivation data.
+    </p>
 
-                <div class="recommendation-icon">💧</div>
+    <div id="sourceList"></div>
 
-                <div>
-                    <p class="page-label">WATER</p>
-                    <h3 id="waterRecommendationTitle">
-                        Water Now
-                    </h3>
+    <div class="button-row">
 
-                    <p id="waterRecommendationText">
-                        Soil moisture is below the recommended range.
-                        Give your sunflower a moderate amount of water.
-                    </p>
-
-                    <a href="watering.html"
-                       class="recommendation-action">
-                        Go to Watering →
-                    </a>
-                </div>
-
-            </div>
-
-
-            <div class="recommendation-card"
-                 id="temperatureRecommendation">
-
-                <div class="recommendation-icon">🌡️</div>
-
-                <div>
-                    <p class="page-label">TEMPERATURE</p>
-
-                    <h3 id="temperatureRecommendationTitle">
-                        Temperature Looks Good
-                    </h3>
-
-                    <p id="temperatureRecommendationText">
-                        Current temperature is suitable for
-                        sunflower growth.
-                    </p>
-
-                    <a href="monitoring.html"
-                       class="recommendation-action">
-                        Check Monitoring →
-                    </a>
-                </div>
-
-            </div>
-
-
-            <div class="recommendation-card"
-                 id="humidityRecommendation">
-
-                <div class="recommendation-icon">💦</div>
-
-                <div>
-                    <p class="page-label">HUMIDITY</p>
-
-                    <h3 id="humidityRecommendationTitle">
-                        Humidity is Balanced
-                    </h3>
-
-                    <p id="humidityRecommendationText">
-                        Current air moisture is within the
-                        recommended range.
-                    </p>
-
-                    <a href="monitoring.html"
-                       class="recommendation-action">
-                        View Humidity →
-                    </a>
-                </div>
-
-            </div>
-
-
-            <div class="recommendation-card">
-
-                <div class="recommendation-icon">☀️</div>
-
-                <div>
-                    <p class="page-label">DAILY CARE</p>
-
-                    <h3>Maintain Good Sunlight</h3>
-
-                    <p>
-                        Keep your sunflower in an area with good
-                        sunlight and continue checking its leaves,
-                        stem and soil regularly.
-                    </p>
-
-                    <a href="growth.html"
-                       class="recommendation-action">
-                        Check Plant Growth →
-                    </a>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <section class="care-tip-card">
-
-        <div>
-            <p class="page-label">TODAY'S CARE TIP</p>
-
-            <h2 id="dailyCareTip">
-                🌻 Check the soil before adding more water.
-            </h2>
-
-            <p>
-                Smart recommendations will change according to
-                your latest environmental readings.
-            </p>
-        </div>
-
-        <button
-            class="secondary-btn button-style"
-            id="newTipBtn">
-            New Care Tip
+        <button id="refreshData"
+        class="secondary">
+            🔄 Refresh System Data
         </button>
 
-    </section>
+    </div>
 
+    <div class="warning-box">
+        Records without a matching planting plan or
+        planting area are excluded from targeted analysis.
+        Missing records do not indicate safe conditions.
+        Always verify assessment dates.
+    </div>
 
-    <section class="alert-box">
+</section>
 
-        <div>
-            <p class="page-label">ACTIVITY RECORD</p>
+</div>
 
-            <h2>📊 Review your sunflower history.</h2>
+<!-- MAINTENANCE OVERVIEW -->
 
-            <p>
-                View saved monitoring readings, watering activities
-                and maintenance records.
+<section class="care-card">
+
+    <h2>🛠️ Connected Maintenance Overview</h2>
+
+    <div class="connection-grid">
+
+        <div class="connection-item">
+            <h3>💧 Pending Watering</h3>
+            <div id="pendingWatering"
+            class="connection-value">0</div>
+            <p class="small">
+                Pending irrigation schedules
             </p>
         </div>
 
-        <a href="history.html" class="primary-btn">
-            View History
+        <div class="connection-item">
+            <h3>📋 Pending Maintenance</h3>
+            <div id="pendingMaintenance"
+            class="connection-value">0</div>
+            <p class="small">
+                Incomplete maintenance tasks
+            </p>
+        </div>
+
+        <div class="connection-item">
+            <h3>⚠️ Overdue Activities</h3>
+            <div id="overdueActivities"
+            class="connection-value red">0</div>
+            <p class="small">
+                Activities past their due time
+            </p>
+        </div>
+
+    </div>
+
+    <div class="button-row">
+
+        <a href="watering.html"
+        class="module-button">
+            Open Watering & Maintenance →
         </a>
 
-    </section>
+        <a href="notifications.html"
+        class="module-button secondary">
+            Open Notification Centre →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- GENERATED RECOMMENDATIONS -->
+
+<section class="care-card">
+
+    <h2>📋 Generated Care Recommendations</h2>
+
+    <p id="analysisStatus" class="small">
+        Generate an analysis to view your care recommendations.
+    </p>
+
+    <div class="filter-row">
+
+        <input id="recommendationSearch"
+        placeholder="Search recommendations">
+
+        <select id="priorityFilter">
+
+            <option value="all">All Priorities</option>
+            <option value="high">High Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="low">Low Priority</option>
+            <option value="info">Information Required</option>
+
+        </select>
+
+        <select id="categoryFilter">
+
+            <option value="all">All Categories</option>
+            <option value="seed">Seed Selection</option>
+            <option value="planting">Planting</option>
+            <option value="sunlight">Sunlight</option>
+            <option value="disease">Pest & Disease</option>
+            <option value="soil">Soil</option>
+            <option value="fertilizer">Fertilizer</option>
+            <option value="weather">Weather</option>
+            <option value="watering">Watering</option>
+            <option value="harvest">Harvest</option>
+
+        </select>
+
+    </div>
+
+    <div id="recommendationList"></div>
+
+    <div class="button-row">
+
+        <button id="saveAnalysis" disabled>
+            💾 Save Care Recommendations
+        </button>
+
+        <button id="addPriorityTasks"
+        class="secondary" disabled>
+            Add Priority Actions to Checklist
+        </button>
+
+        <button id="exportAnalysis"
+        class="secondary" disabled>
+            Download Care Report
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CARE ACTION CHECKLIST -->
+
+<section class="care-card">
+
+    <h2>✅ Care Action Checklist</h2>
+
+    <p class="small">
+        Organize recommended cultivation actions and
+        transfer selected activities to Maintenance Manager.
+    </p>
+
+    <strong id="progressText">
+        0% Completed
+    </strong>
+
+    <div class="progress-track">
+
+        <div id="taskProgress"
+        class="progress-fill"></div>
+
+    </div>
+
+    <form id="taskForm">
+
+        <label for="taskName">
+            Custom Care Task
+        </label>
+
+        <input id="taskName"
+        maxlength="150"
+        placeholder="Example: Inspect damaged sunflower leaves"
+        required>
+
+        <label for="customTaskArea">
+            Planting Area
+        </label>
+
+        <input id="customTaskArea"
+        maxlength="100"
+        placeholder="Optional planting area">
+
+        <div class="button-row">
+
+            <button type="submit">
+                + Add Care Task
+            </button>
+
+            <button type="button"
+            id="clearCompleted"
+            class="secondary">
+                Clear Completed Tasks
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="filter-row">
+
+        <input id="taskSearch"
+        placeholder="Search care tasks">
+
+        <select id="taskFilter">
+
+            <option value="all">All Tasks</option>
+            <option value="pending">Pending Tasks</option>
+            <option value="completed">Completed Tasks</option>
+
+        </select>
+
+    </div>
+
+    <div id="taskList"></div>
+
+</section>
+
+<!-- CULTIVATION GUIDE -->
+
+<section class="care-card">
+
+    <h2>🌻 Essential Sunflower Care Guide</h2>
+
+    <div class="guide-grid" id="guideList"></div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section class="care-card">
+
+    <h2>📜 Care Recommendation History</h2>
+
+    <p class="small">
+        Review saved care plans, source information
+        and previously generated recommendations.
+    </p>
+
+    <input id="historySearch"
+    placeholder="Search care plan, area or recommendation">
+
+    <div id="historyList"></div>
+
+    <div class="button-row">
+
+        <button id="clearHistory"
+        class="danger">
+            Clear Recommendation History
+        </button>
+
+        <a href="history.html"
+        class="module-button secondary">
+            Open Activity History →
+        </a>
+
+    </div>
+
+</section>
 
 </main>
 
+<!-- MAINTENANCE TRANSFER DIALOG -->
+
+<dialog id="maintenanceDialog">
+
+    <h2>🛠️ Create Maintenance Task</h2>
+
+    <p class="small">
+        Transfer a care action to Watering & Maintenance.
+    </p>
+
+    <form id="maintenanceForm">
+
+        <label for="maintenanceName">
+            Task Name
+        </label>
+
+        <input id="maintenanceName"
+        maxlength="100"
+        required>
+
+        <label for="maintenanceArea">
+            Planting Area
+        </label>
+
+        <input id="maintenanceArea"
+        maxlength="100"
+        required>
+
+        <label for="maintenancePriority">
+            Priority
+        </label>
+
+        <select id="maintenancePriority">
+
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+
+        </select>
+
+        <label for="maintenanceDate">
+            Due Date
+        </label>
+
+        <input type="date"
+        id="maintenanceDate"
+        required>
+
+        <label for="maintenanceTime">
+            Due Time
+        </label>
+
+        <input type="time"
+        id="maintenanceTime"
+        required>
+
+        <label for="maintenanceNotes">
+            Task Instructions
+        </label>
+
+        <textarea id="maintenanceNotes"
+        rows="5"
+        maxlength="500"></textarea>
+
+        <label>
+
+            <input type="checkbox"
+            id="maintenanceReminder"
+            checked>
+
+            Create notification reminder
+
+        </label>
+
+        <div class="button-row">
+
+            <button type="submit">
+                Create Task
+            </button>
+
+            <button type="button"
+            id="cancelMaintenance"
+            class="secondary">
+                Cancel
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
 
 <footer>
-    <p>🌻 Smart Sunflower Care and Seed Monitoring System</p>
+    🌻 Smart Sunflower Care System |
+    Smart Care Recommendations
 </footer>
 
-<div id="toast" class="toast"></div>
-<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script>
-    const navAuth = document.getElementById("navAuth");
 
-    if (localStorage.getItem("sunflowerCurrentUser")) {
-        navAuth.textContent = "Logout";
-        navAuth.style.color = "#ef4444";
-        navAuth.href = "#";
-navAuth.onclick = async function(event) {
-    event.preventDefault();
+(function () {
 
-    const confirmed = await showConfirm(
-        "Are you sure you want to logout?",
-        "Yes, Logout"
-    );
+"use strict";
 
-    if (!confirmed) return;
+// STORAGE KEYS
 
-    localStorage.removeItem("sunflowerCurrentUser");
+const keys = {
 
-    showSuccess("Logged out successfully!")
-        .then(() => {
-            window.location.href = "login.html";
-        });
+    history: "sunflowerCareHistory",
+    tasks: "sunflowerCareTasks",
+    plans: "sunflowerPlantingPlans",
+    activePlan: "sunflowerActivePlantingPlanId",
+    schedules: "sunflowerWateringSchedules",
+    maintenance: "sunflowerMaintenanceTasks",
+    reminders: "sunflowerReminders",
+    settings: "sunflowerSettings"
+
 };
-            }
-</script>
-<script>
-    function toggleProfile() {
-        const dropdown = document.getElementById("profileDropdown");
 
-        dropdown.style.display =
-            dropdown.style.display === "none" ? "block" : "none";
+const sources = {
+
+    seed: {
+        name: "Smart Seed Selection",
+        key: "sunflowerSeedHistory",
+        file: "seed-selection.html",
+        icon: "🌱"
+    },
+
+    planting: {
+        name: "Smart Planting Planner",
+        key: "sunflowerPlantingPlans",
+        file: "planting-planner.html",
+        icon: "📐"
+    },
+
+    sunlight: {
+        name: "Sunlight Advisor",
+        key: "sunflowerSunlightHistory",
+        file: "sunlight.html",
+        icon: "☀️"
+    },
+
+    disease: {
+        name: "Pest & Disease Control",
+        key: "sunflowerDiseaseHistory",
+        file: "pest-disease.html",
+        icon: "🛡️"
+    },
+
+    soil: {
+        name: "Soil Assessment",
+        key: "sunflowerSoilHistory",
+        file: "fertilizer-soil.html",
+        icon: "🪴"
+    },
+
+    fertilizer: {
+        name: "Fertilizer Assessment",
+        key: "sunflowerFertilizerHistory",
+        file: "fertilizer-soil.html",
+        icon: "🧪"
+    },
+
+    weather: {
+        name: "Weather & Risk Advisory",
+        key: "sunflowerWeatherHistory",
+        file: "weather.html",
+        icon: "🌦️"
+    },
+
+    watering: {
+        name: "Watering & Maintenance",
+        key: "sunflowerWateringAssessments",
+        file: "watering.html",
+        icon: "💧"
+    },
+
+    harvest: {
+        name: "Harvest Assessment",
+        key: "sunflowerHarvestHistory",
+        file: "harvest.html",
+        icon: "🌻"
     }
 
-    const profileUser = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
+};
 
-    if (profileUser) {
-        document.getElementById("navUsername").textContent =
-            profileUser.name;
+let recommendations = [];
+let currentAnalysis = null;
+let importedPlan = null;
+let maintenanceTransfer = null;
 
-        document.getElementById("profileEmail").textContent =
-            profileUser.email;
-    }
+const get = id => document.getElementById(id);
 
-    document.addEventListener("click", function(event) {
-        if (!event.target.closest(".profile-menu")) {
-            document.getElementById("profileDropdown").style.display = "none";
-        }
-    });
-</script>
-<script>
-    const avatarAccount = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
+// GENERAL UTILITIES
 
-    const navProfileButton = document.querySelector(".profile-btn");
+function readArray(key) {
 
-    if (avatarAccount && navProfileButton) {
+    try {
 
-        const savedPicture = localStorage.getItem(
-            "sunflowerPicture_" +
-            avatarAccount.email.toLowerCase()
+        const data = JSON.parse(
+            localStorage.getItem(key) || "[]"
         );
 
-        if (savedPicture) {
+        return Array.isArray(data)
 
-            navProfileButton.textContent = "";
+            ? data.filter(item =>
+                item && typeof item === "object")
 
-            navProfileButton.style.padding = "0";
-            navProfileButton.style.overflow = "hidden";
-            navProfileButton.style.borderRadius = "50%";
+            : [];
 
-            const profileImage = document.createElement("img");
+    } catch {
 
-            profileImage.src = savedPicture;
-            profileImage.alt = "Profile Picture";
-            profileImage.style.width = "100%";
-            profileImage.style.height = "100%";
-            profileImage.style.objectFit = "cover";
-            profileImage.style.borderRadius = "50%";
+        return [];
 
-            navProfileButton.appendChild(profileImage);
-        }
     }
+
+}
+
+function readObject(key) {
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem(key) || "{}"
+        );
+
+        return data &&
+            typeof data === "object" &&
+            !Array.isArray(data)
+            ? data : {};
+
+    } catch {
+
+        return {};
+
+    }
+
+}
+
+function saveArray(key, data) {
+
+    try {
+
+        localStorage.setItem(
+            key,
+            JSON.stringify(data)
+        );
+
+        return true;
+
+    } catch {
+
+        notify(
+            "Storage Error",
+            "Your records could not be saved.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+}
+
+function uniqueId() {
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+
+}
+
+function notify(title, message, icon = "success") {
+
+    if (typeof Swal !== "undefined") {
+
+        return Swal.fire({
+
+            title,
+            text: message,
+            icon,
+            background: "#1e293b",
+            color: "#ffffff",
+            confirmButtonColor: "#ca8a04"
+
+        });
+
+    }
+
+    alert(title + "\n" + message);
+
+    return Promise.resolve();
+
+}
+
+async function confirmAction(message) {
+
+    if (typeof Swal !== "undefined") {
+
+        const result = await Swal.fire({
+
+            title: "Confirm Action",
+            text: message,
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Confirm",
+            confirmButtonColor: "#ca8a04",
+            background: "#1e293b",
+            color: "#ffffff"
+
+        });
+
+        return result.isConfirmed;
+
+    }
+
+    return confirm(message);
+
+}
+
+function textValue(value, fallback = "Not recorded") {
+
+    return value === undefined ||
+        value === null ||
+        value === ""
+
+        ? fallback
+
+        : String(value);
+
+}
+
+function numericValue(value) {
+
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) return NaN;
+
+    return Number(value);
+
+}
+
+function normalize(value) {
+
+    return String(value ?? "")
+        .trim()
+        .toLowerCase();
+
+}
+
+function field(id) {
+
+    return get(id).value.trim();
+
+}
+
+function formatNumber(value) {
+
+    const number = numericValue(value);
+
+    return Number.isFinite(number)
+
+        ? number.toLocaleString("en-MY", {
+            maximumFractionDigits: 2
+        })
+
+        : "--";
+
+}
+
+function localDate(date = new Date()) {
+
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1)
+            .padStart(2, "0") + "-" +
+        String(date.getDate())
+            .padStart(2, "0");
+
+}
+
+function localTime(date = new Date()) {
+
+    return String(date.getHours())
+        .padStart(2, "0") + ":" +
+        String(date.getMinutes())
+            .padStart(2, "0");
+
+}
+
+function recordDate(record) {
+
+    return record.createdAt ||
+        record.savedAt ||
+        record.date ||
+        record.weatherTime ||
+        "";
+
+}
+
+function matchesSearch(record, query) {
+
+    return !query ||
+        normalize(JSON.stringify(record))
+            .includes(normalize(query));
+
+}
+
+function element(tag, text, className) {
+
+    const item = document.createElement(tag);
+
+    if (text !== undefined) {
+
+        item.textContent = text;
+
+    }
+
+    if (className) {
+
+        item.className = className;
+
+    }
+
+    return item;
+
+}
+
+function makeButton(label, style, callback) {
+
+    const button = element(
+        "button",
+        label,
+        style
+    );
+
+    button.type = "button";
+
+    button.addEventListener("click", callback);
+
+    return button;
+
+}
+
+function makeLink(label, href, style = "") {
+
+    const link = element(
+        "a",
+        label,
+        "module-button " + style
+    );
+
+    link.href = href;
+
+    return link;
+
+}
+
+function createEmpty(message) {
+
+    return element("div", message, "empty");
+
+}
+
+// PLANTING PLAN CONNECTION
+
+function planArea(plan) {
+
+    return String(
+        plan.areaName ||
+        plan.planName ||
+        ""
+    ).trim();
+
+}
+
+function availablePlans() {
+
+    return readArray(keys.plans).filter(plan =>
+
+        plan.id != null &&
+        planArea(plan)
+
+    );
+
+}
+
+function selectedPlan() {
+
+    return availablePlans().find(plan =>
+
+        String(plan.id) === field("planSelect")
+
+    ) || null;
+
+}
+
+function planSnapshot(plan) {
+
+    return {
+
+        id: String(plan.id),
+        planName: plan.planName || "Planting Plan",
+        areaName: planArea(plan),
+        variety: plan.variety || "",
+        varietyId: plan.varietyId || "",
+        usableArea: plan.usableArea ?? null,
+        capacity: plan.capacity ?? null,
+        plantingDate: plan.plantingDate || "",
+        importedAt: new Date().toISOString()
+
+    };
+
+}
+
+function refreshPlans() {
+
+    const select = get("planSelect");
+
+    const previous = select.value;
+
+    const plans = availablePlans();
+
+    let activeId = "";
+
+    try {
+
+        activeId =
+            localStorage.getItem(keys.activePlan) || "";
+
+    } catch {}
+
+    select.replaceChildren();
+
+    const placeholder = element(
+        "option",
+        "No planting plan selected"
+    );
+
+    placeholder.value = "";
+
+    select.appendChild(placeholder);
+
+    plans.forEach(plan => {
+
+        const option = element(
+
+            "option",
+
+            textValue(plan.planName) +
+            " — " + planArea(plan)
+
+        );
+
+        option.value = String(plan.id);
+
+        select.appendChild(option);
+
+    });
+
+    if (plans.some(plan =>
+        String(plan.id) === previous)) {
+
+        select.value = previous;
+
+    } else if (plans.some(plan =>
+        String(plan.id) === activeId)) {
+
+        select.value = activeId;
+
+    }
+
+    if (
+        importedPlan &&
+        !plans.some(plan =>
+            String(plan.id) === importedPlan.id)
+    ) {
+
+        importedPlan = null;
+
+        get("analysisMode").value = "all";
+
+        get("planConnectionStatus").textContent =
+            "The previously imported plan is no longer available.";
+
+        resetAnalysis();
+
+    }
+
+    renderPlan();
+
+}
+
+function renderPlan() {
+
+    const plan = selectedPlan();
+
+    get("importPlan").disabled = !plan;
+
+    get("planVariety").textContent = plan
+
+        ? textValue(plan.variety, "Unknown")
+
+        : "--";
+
+    get("planNameDisplay").textContent = plan
+
+        ? textValue(plan.planName)
+
+        : "No plan selected";
+
+    get("planAreaDisplay").textContent = plan
+
+        ? formatNumber(plan.usableArea) + " m²"
+
+        : "-- m²";
+
+    get("planLocation").textContent = plan
+
+        ? planArea(plan)
+
+        : "No planting area selected";
+
+    get("planCapacity").textContent = plan
+
+        ? formatNumber(plan.capacity)
+
+        : "--";
+
+    get("planDateDisplay").textContent = plan
+
+        ? "Planting date: " +
+            textValue(plan.plantingDate)
+
+        : "No planting date recorded";
+
+}
+
+get("planSelect").addEventListener(
+    "change",
+    renderPlan
+);
+
+get("importPlan").addEventListener(
+    "click",
+    async function () {
+
+        const plan = selectedPlan();
+
+        if (!plan) return;
+
+        if (!await confirmAction(
+
+            "Connect care recommendations to " +
+            planArea(plan) + " using " +
+            textValue(plan.planName) + "?"
+
+        )) return;
+
+        const current = selectedPlan();
+
+        if (
+            !current ||
+            JSON.stringify(current) !== JSON.stringify(plan)
+        ) {
+
+            return notify(
+                "Plan Changed",
+                "Select and import the plan again.",
+                "warning"
+            );
+
+        }
+
+        importedPlan = planSnapshot(current);
+
+        get("careName").value =
+            (importedPlan.planName + " Care Plan")
+                .slice(0, 100);
+
+        get("careArea").value =
+            importedPlan.areaName;
+
+        get("customTaskArea").value =
+            importedPlan.areaName;
+
+        get("analysisMode").value = "plan";
+
+        try {
+
+            localStorage.setItem(
+                keys.activePlan,
+                importedPlan.id
+            );
+
+        } catch {}
+
+        get("planConnectionStatus").textContent =
+
+            "Connected plan: " +
+            importedPlan.planName +
+            "\nPlanting area: " +
+            importedPlan.areaName +
+            "\nVariety: " +
+            importedPlan.variety +
+            "\nImported: " +
+            new Date().toLocaleString();
+
+        updateAnalysisMode();
+        resetAnalysis();
+        renderSources();
+        renderMaintenanceOverview();
+
+        notify(
+            "Planting Plan Connected",
+            "Matching cultivation records will be used in the next analysis."
+        );
+
+    }
+);
+
+get("disconnectPlan").addEventListener(
+    "click",
+    function () {
+
+        importedPlan = null;
+
+        get("planSelect").value = "";
+        get("analysisMode").value = "all";
+        get("careArea").value = "";
+
+        get("planConnectionStatus").textContent =
+            "Planting plan disconnected.";
+
+        renderPlan();
+        updateAnalysisMode();
+        resetAnalysis();
+        renderSources();
+        renderMaintenanceOverview();
+
+    }
+);
+
+// ANALYSIS SCOPE
+
+function currentScope() {
+
+    const mode = field("analysisMode");
+
+    if (mode === "plan") {
+
+        return {
+
+            mode,
+            area: importedPlan
+                ? importedPlan.areaName
+                : "",
+
+            plan: importedPlan
+                ? {...importedPlan}
+                : null
+
+        };
+
+    }
+
+    return {
+
+        mode,
+
+        area: mode === "area"
+            ? field("careArea")
+            : "",
+
+        plan: null
+
+    };
+
+}
+
+function updateAnalysisMode() {
+
+    const scope = currentScope();
+
+    get("areaField").hidden =
+        scope.mode !== "area";
+
+    get("careArea").required =
+        scope.mode === "area";
+
+    if (scope.mode === "plan") {
+
+        get("analysisModeInfo").textContent =
+            scope.plan
+
+                ? "Connected plan analysis: " +
+                  scope.plan.planName +
+                  ". Records linked to this plan or matching its area will be considered."
+
+                : "Import a planting plan before generating this analysis.";
+
+    } else if (scope.mode === "area") {
+
+        get("analysisModeInfo").textContent =
+
+            "Only records with a matching planting area " +
+            "will be considered. Records explicitly linked " +
+            "to other areas are excluded.";
+
+    } else {
+
+        get("analysisModeInfo").textContent =
+
+            "General overview uses the latest saved " +
+            "record from each module. Records may " +
+            "belong to different planting areas.";
+
+    }
+
+}
+
+function recordPlanId(record, category) {
+
+    if (category === "planting") {
+
+        return record.id != null
+            ? String(record.id)
+            : "";
+
+    }
+
+    return String(
+
+        record.plantingPlanId ||
+        record.planId ||
+        record.planContext?.id ||
+        record.plantingPlan?.id ||
+        ""
+
+    );
+
+}
+
+function recordAreas(record, category) {
+
+    const values = [
+
+        record.areaName,
+        record.plantingAreaName,
+        record.planContext?.areaName,
+        record.plantingPlanName,
+        record.planContext?.planName
+
+    ];
+
+    if (typeof record.area === "string") {
+
+        values.push(record.area);
+
+    }
+
+    if (category === "planting") {
+
+        values.push(record.planName);
+
+    }
+
+    if (category === "sunlight") {
+
+        values.push(record.location);
+
+    }
+
+    if (category === "harvest") {
+
+        values.push(record.batchName);
+
+    }
+
+    if (category === "weather") {
+
+        values.push(record.location);
+
+    }
+
+    return values.filter(value =>
+
+        typeof value === "string" &&
+        value.trim()
+
+    );
+
+}
+
+function matchesScope(record, category, scope) {
+
+    if (scope.mode === "all") return true;
+
+    if (!scope.area) return false;
+
+    const linkedId =
+        recordPlanId(record, category);
+
+    if (scope.mode === "plan" && scope.plan) {
+
+        if (linkedId) {
+
+            return linkedId === scope.plan.id;
+
+        }
+
+    }
+
+    const acceptedAreas = [
+
+        normalize(scope.area)
+
+    ];
+
+    if (scope.plan) {
+
+        acceptedAreas.push(
+            normalize(scope.plan.planName)
+        );
+
+    }
+
+    return recordAreas(record, category)
+        .some(area =>
+            acceptedAreas.includes(normalize(area)));
+
+}
+
+function matchingRecords(category, scope) {
+
+    return readArray(sources[category].key)
+
+        .filter(record =>
+            matchesScope(record, category, scope));
+
+}
+
+function latestRecord(category, scope) {
+
+    return matchingRecords(category, scope)[0]
+        || null;
+
+}
+
+function displayArea(record, category) {
+
+    if (!record) return "Not recorded";
+
+    return textValue(
+
+        recordAreas(record, category)[0] ||
+        record.location ||
+        record.batchName ||
+        record.name
+
+    );
+
+}
+
+// CONNECTED SOURCE DISPLAY
+
+function renderSources() {
+
+    const list = get("sourceList");
+
+    const scope = currentScope();
+
+    list.replaceChildren();
+
+    Object.entries(sources).forEach(
+        ([category, source]) => {
+
+            const total =
+                readArray(source.key).length;
+
+            const matching =
+                matchingRecords(category, scope).length;
+
+            const row = element(
+                "div",
+                undefined,
+                "source-row"
+            );
+
+            const title = element(
+
+                "a",
+
+                source.icon + " " + source.name
+
+            );
+
+            title.href = source.file;
+            title.style.color = "#cbd5e1";
+            title.style.textDecoration = "none";
+
+            const count = element(
+
+                "span",
+
+                scope.mode === "all"
+
+                    ? total + " records"
+
+                    : matching + " / " + total + " matching",
+
+                "source-count"
+
+            );
+
+            row.append(title, count);
+
+            list.appendChild(row);
+
+        }
+    );
+
+}
+
+function renderMaintenanceOverview() {
+
+    const scope = currentScope();
+
+    const schedules = readArray(keys.schedules)
+
+        .filter(item =>
+
+            !item.completed &&
+            matchesScope(item, "watering", scope)
+
+        );
+
+    const tasks = readArray(keys.maintenance)
+
+        .filter(item =>
+
+            !item.completed &&
+            matchesScope(item, "watering", scope)
+
+        );
+
+    const overdue = [...schedules, ...tasks]
+
+        .filter(item =>
+
+            new Date(item.dueAt).getTime() < Date.now()
+
+        );
+
+    get("pendingWatering").textContent =
+        schedules.length;
+
+    get("pendingMaintenance").textContent =
+        tasks.length;
+
+    get("overdueActivities").textContent =
+        overdue.length;
+
+}
+
+// RECOMMENDATION ENGINE
+
+function riskPriority(value) {
+
+    const risk = normalize(value);
+
+    if (risk.includes("high")) return "high";
+
+    if (/medium|moderate/.test(risk)) return "medium";
+
+    if (risk.includes("low")) return "low";
+
+    return "info";
+
+}
+
+function addRecommendation(
+    category,
+    priority,
+    title,
+    message,
+    action,
+    record,
+    scope
+) {
+
+    recommendations.push({
+
+        id: uniqueId(),
+
+        category,
+        priority,
+        title,
+        message,
+        action,
+
+        sourceDate: record
+
+            ? textValue(recordDate(record))
+
+            : "No matching assessment saved",
+
+        sourceRecordId: record?.id ?? null,
+
+        area: record
+
+            ? displayArea(record, category)
+
+            : textValue(scope.area),
+
+        planId: scope.plan?.id ||
+
+            (record
+                ? recordPlanId(record, category)
+                : null) ||
+
+            null,
+
+        planContext: scope.plan
+            ? {...scope.plan}
+            : null
+
+    });
+
+}
+
+function analyzeCategory(category, scope) {
+
+    const record = latestRecord(category, scope);
+
+    const add = (
+        priority,
+        title,
+        message,
+        action
+    ) => addRecommendation(
+
+        category,
+        priority,
+        title,
+        message,
+        action,
+        record,
+        scope
+
+    );
+
+    if (!record) {
+
+        add(
+
+            "info",
+
+            "Assessment Required",
+
+            "No matching saved record is available for " +
+            sources[category].name + ".",
+
+            "Complete and save a relevant assessment " +
+            "in the connected module."
+
+        );
+
+        return;
+
+    }
+
+    const risk = normalize(
+        record.risk || record.status
+    );
+
+    switch (category) {
+
+        case "seed": {
+
+            const score =
+                numericValue(record.score);
+
+            if (
+                !Number.isFinite(score) ||
+                score < 0 ||
+                score > 100
+            ) {
+
+                add(
+
+                    "info",
+
+                    "Verify Seed Selection",
+
+                    "A valid seed suitability score is unavailable.",
+
+                    "Review the selected variety and complete a new seed assessment."
+
+                );
+
+                break;
+
+            }
+
+            const priority =
+                score < 50 ? "high" :
+                score < 75 ? "medium" : "low";
+
+            add(
+
+                priority,
+
+                score < 75
+
+                    ? "Review Seed Suitability"
+
+                    : "Maintain Suitable Seed Selection",
+
+                "Recommended variety: " +
+                textValue(record.variety || record.name) +
+                ". Suitability score: " +
+                score + "%.",
+
+                score < 75
+
+                    ? "Review available space, sunlight, cultivation purpose and seed supplier instructions."
+
+                    : "Confirm seed availability and supplier planting instructions before cultivation."
+
+            );
+
+            break;
+
+        }
+
+        case "planting": {
+
+            const capacity =
+                numericValue(record.capacity);
+
+            const seeds =
+                numericValue(record.seedsNeeded);
+
+            if (
+                !Number.isFinite(capacity) ||
+                capacity < 1 ||
+                !Number.isFinite(seeds) ||
+                seeds < 1
+            ) {
+
+                add(
+
+                    "info",
+
+                    "Review Planting Calculation",
+
+                    "The saved planting capacity or seed requirement is incomplete.",
+
+                    "Review planting area, spacing and germination assumptions."
+
+                );
+
+                break;
+
+            }
+
+            const compatibility =
+                numericValue(record.compatibilityScore);
+
+            const priority =
+                Number.isFinite(compatibility) &&
+                compatibility < 60
+
+                    ? "medium"
+
+                    : "low";
+
+            add(
+
+                priority,
+
+                "Review Planting Preparation",
+
+                "Planned variety: " +
+                textValue(record.variety) +
+                ". Estimated capacity: " +
+                formatNumber(capacity) +
+                " plants. Estimated seeds required: " +
+                formatNumber(seeds) + ".",
+
+                "Confirm actual planting space, seed supply, " +
+                "row spacing and cultivation resources. " +
+                "Planned capacity is not an actual plant count."
+
+            );
+
+            break;
+
+        }
+
+        case "sunlight": {
+
+            const hours =
+                numericValue(record.hours);
+
+            if (
+                !Number.isFinite(hours) ||
+                hours < 0 ||
+                hours > 24
+            ) {
+
+                add(
+
+                    "info",
+
+                    "Verify Sunlight Record",
+
+                    "The saved sunlight duration is invalid.",
+
+                    "Complete a new sunlight assessment."
+
+                );
+
+            } else if (
+                hours < 4 ||
+                risk.includes("high")
+            ) {
+
+                add(
+
+                    "high",
+
+                    "Improve Sunlight Exposure",
+
+                    "Recorded direct sunlight: " +
+                    hours + " hours daily.",
+
+                    "Inspect shading and identify a more suitable planting area."
+
+                );
+
+            } else if (
+                hours < 6 ||
+                /medium|moderate/.test(risk)
+            ) {
+
+                add(
+
+                    "medium",
+
+                    "Review Sunlight Availability",
+
+                    "Recorded sunlight may be below the preferred range.",
+
+                    "Observe direct sunlight throughout the day and reduce avoidable shading."
+
+                );
+
+            } else {
+
+                add(
+
+                    "low",
+
+                    "Maintain Sunlight Conditions",
+
+                    "Recorded sunlight is within the general suitable range.",
+
+                    "Continue checking sunlight as seasonal conditions change."
+
+                );
+
+            }
+
+            break;
+
+        }
+
+        case "disease": {
+
+            add(
+
+                riskPriority(risk),
+
+                "Review Plant Health Assessment",
+
+                "Possible condition: " +
+                textValue(record.diagnosis) +
+                ". Recorded risk: " +
+                textValue(record.risk) + ".",
+
+                textValue(
+
+                    record.treatment,
+
+                    "Inspect affected plants and verify symptoms before treatment."
+
+                ) +
+
+                " Confirm the cause before selecting treatment."
+
+            );
+
+            break;
+
+        }
+
+        case "soil": {
+
+            const score =
+                numericValue(record.score);
+
+            if (
+                !Number.isFinite(score) ||
+                score < 0 ||
+                score > 100
+            ) {
+
+                add(
+
+                    "info",
+
+                    "Soil Assessment Incomplete",
+
+                    "A valid soil suitability score is unavailable.",
+
+                    "Complete a new soil assessment."
+
+                );
+
+                break;
+
+            }
+
+            add(
+
+                score < 60 ? "high" :
+                score < 80 ? "medium" : "low",
+
+                score < 80
+
+                    ? "Improve Soil Conditions"
+
+                    : "Maintain Soil Quality",
+
+                "Saved suitability score: " +
+                score + "%. Soil pH: " +
+                textValue(record.ph) +
+                ". Drainage: " +
+                textValue(record.drainage) + ".",
+
+                textValue(
+
+                    record.advice,
+
+                    "Review drainage and measured soil conditions."
+
+                )
+
+            );
+
+            break;
+
+        }
+
+        case "fertilizer": {
+
+            const planned =
+                numericValue(record.plannedRate);
+
+            const label =
+                numericValue(record.labelRate);
+
+            if (
+                !Number.isFinite(planned) ||
+                !Number.isFinite(label) ||
+                planned < 0 ||
+                label <= 0
+            ) {
+
+                add(
+
+                    "info",
+
+                    "Verify Fertilizer Rates",
+
+                    "Saved fertilizer rates are incomplete.",
+
+                    "Check the product label and repeat the calculation."
+
+                );
+
+                break;
+
+            }
+
+            const excessive = planned > label;
+
+            add(
+
+                excessive ? "high" : "low",
+
+                excessive
+
+                    ? "Reduce Excessive Fertilizer Application"
+
+                    : "Review Fertilizer Application",
+
+                "Planned rate: " +
+                planned + " g/m². Entered label rate: " +
+                label + " g/m².",
+
+                excessive
+
+                    ? "Do not apply the excessive planned quantity. Recalculate using verified product instructions."
+
+                    : "Confirm product instructions and actual soil nutrient requirements before application."
+
+            );
+
+            break;
+
+        }
+
+        case "weather": {
+
+            add(
+
+                riskPriority(record.status),
+
+                "Review Current Weather Conditions",
+
+                "Saved weather risk: " +
+                textValue(record.status) +
+                ". Forecast location: " +
+                textValue(record.location) +
+                ". Weather valid at: " +
+                textValue(record.weatherTime) + ".",
+
+                textValue(
+
+                    record.protectionAdvice,
+
+                    "Review weather protection requirements."
+
+                ) +
+
+                " Refresh the forecast, verify its location " +
+                "and check official weather warnings."
+
+            );
+
+            break;
+
+        }
+
+        case "watering": {
+
+            const priority =
+                riskPriority(record.risk);
+
+            add(
+
+                priority,
+
+                priority === "high"
+
+                    ? "Inspect Watering and Drainage Risks"
+
+                    : "Review Irrigation Requirements",
+
+                "Saved soil condition: " +
+                textValue(record.soil) +
+                ". Watering status: " +
+                textValue(record.status) +
+                ". Recorded risk: " +
+                textValue(record.risk) + ".",
+
+                textValue(
+
+                    record.advice,
+
+                    "Inspect current root-zone moisture before irrigation."
+
+                ) +
+
+                " Verify current soil conditions before acting."
+
+            );
+
+            break;
+
+        }
+
+        case "harvest": {
+
+            const status =
+                normalize(record.status);
+
+            let priority = "info";
+
+            let title =
+                "Review Harvest Readiness";
+
+            if (status.includes("warning")) {
+
+                priority = "high";
+
+                title = "Inspect Harvest Quality";
+
+            } else if (
+
+                status.includes("inspection") ||
+                status.includes("approaching") ||
+                status === "likely ready for harvest"
+
+            ) {
+
+                priority = "medium";
+
+                title = "Prepare Harvest Activities";
+
+            } else if (
+
+                status === "not ready for harvest"
+
+            ) {
+
+                priority = "low";
+
+                title = "Continue Maturity Assessment";
+
+            }
+
+            add(
+
+                priority,
+
+                title,
+
+                "Saved harvest status: " +
+                textValue(record.status) +
+                ". Readiness score: " +
+                textValue(record.score) + "%.",
+
+                textValue(
+
+                    record.advice,
+
+                    "Inspect representative flower heads and verify seed maturity."
+
+                )
+
+            );
+
+            break;
+
+        }
+
+    }
+
+}
+
+// ANALYSIS GENERATION
+
+get("analysisForm").addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        const name = field("careName");
+
+        const scope = currentScope();
+
+        const focus = field("focus");
+
+        if (!name) {
+
+            return notify(
+
+                "Care Plan Required",
+
+                "Enter a care plan name.",
+
+                "warning"
+
+            );
+
+        }
+
+        if (
+            scope.mode === "area" &&
+            !scope.area
+        ) {
+
+            return notify(
+
+                "Planting Area Required",
+
+                "Enter the planting area name.",
+
+                "warning"
+
+            );
+
+        }
+
+        if (
+            scope.mode === "plan" &&
+            !scope.plan
+        ) {
+
+            return notify(
+
+                "Planting Plan Required",
+
+                "Import a saved planting plan first.",
+
+                "warning"
+
+            );
+
+        }
+
+        if (scope.plan) {
+
+            const currentPlan =
+                availablePlans().find(plan =>
+
+                    String(plan.id) === scope.plan.id
+
+                );
+
+            if (
+                !currentPlan ||
+                planArea(currentPlan) !== scope.plan.areaName ||
+                currentPlan.variety !== scope.plan.variety ||
+                currentPlan.usableArea !== scope.plan.usableArea ||
+                currentPlan.capacity !== scope.plan.capacity
+            ) {
+
+                return notify(
+
+                    "Plan Updated",
+
+                    "Import the latest planting plan again before analysis.",
+
+                    "warning"
+
+                );
+
+            }
+
+        }
+
+        recommendations = [];
+
+        const categories = focus === "all"
+
+            ? Object.keys(sources)
+
+            : [focus];
+
+        categories.forEach(category =>
+
+            analyzeCategory(category, scope)
+
+        );
+
+        const priorityOrder = {
+
+            high: 0,
+            medium: 1,
+            info: 2,
+            low: 3
+
+        };
+
+        recommendations.sort((a, b) =>
+
+            priorityOrder[a.priority] -
+            priorityOrder[b.priority]
+
+        );
+
+        currentAnalysis = {
+
+            id: uniqueId(),
+
+            name,
+            focus,
+
+            notes: field("careNotes"),
+
+            mode: scope.mode,
+
+            areaName: scope.area,
+
+            planId: scope.plan?.id || null,
+
+            planContext: scope.plan,
+
+            recommendations: recommendations.slice(),
+
+            date: new Date().toLocaleString(),
+
+            createdAt: new Date().toISOString()
+
+        };
+
+        get("priorityFilter").value = "all";
+        get("categoryFilter").value = "all";
+        get("recommendationSearch").value = "";
+
+        get("analysisStatus").textContent =
+
+            name + " — " +
+            recommendations.length +
+            " recommendations generated." +
+
+            (scope.area
+                ? " Area: " + scope.area + "."
+                : " General system overview.") +
+
+            " Verify source dates and current conditions.";
+
+        get("saveAnalysis").disabled = false;
+
+        get("exportAnalysis").disabled = false;
+
+        get("addPriorityTasks").disabled =
+
+            !recommendations.some(item =>
+
+                item.priority === "high" ||
+                item.priority === "medium"
+
+            );
+
+        renderRecommendations();
+        renderSources();
+        renderMaintenanceOverview();
+        updateStats();
+
+        notify(
+
+            "Analysis Completed",
+
+            "Your connected care recommendations are ready."
+
+        );
+
+    }
+);
+
+function resetAnalysis() {
+
+    currentAnalysis = null;
+
+    recommendations = [];
+
+    get("analysisStatus").textContent =
+        "Generate an analysis to view your care recommendations.";
+
+    get("saveAnalysis").disabled = true;
+
+    get("exportAnalysis").disabled = true;
+
+    get("addPriorityTasks").disabled = true;
+
+    get("priorityFilter").value = "all";
+
+    get("categoryFilter").value = "all";
+
+    renderRecommendations();
+
+    updateStats();
+
+}
+
+get("resetAnalysis").addEventListener(
+    "click",
+    function () {
+
+        get("analysisForm").reset();
+
+        if (importedPlan) {
+
+            get("analysisMode").value = "plan";
+
+            get("careArea").value =
+                importedPlan.areaName;
+
+        }
+
+        updateAnalysisMode();
+        resetAnalysis();
+        renderSources();
+        renderMaintenanceOverview();
+
+    }
+);
+
+get("analysisForm").addEventListener(
+    "input",
+    function () {
+
+        if (currentAnalysis) {
+
+            resetAnalysis();
+
+        }
+
+        updateAnalysisMode();
+        renderSources();
+        renderMaintenanceOverview();
+
+    }
+);
+
+// RECOMMENDATION DISPLAY
+
+function taskSource(item) {
+
+    return [
+
+        item.category,
+        item.title,
+        item.area,
+        item.sourceDate,
+        item.action
+
+    ].join("|");
+
+}
+
+function renderRecommendations() {
+
+    const list = get("recommendationList");
+
+    list.replaceChildren();
+
+    const priority = field("priorityFilter");
+
+    const category = field("categoryFilter");
+
+    const query = field("recommendationSearch");
+
+    const filtered = recommendations.filter(item =>
+
+        (
+            priority === "all" ||
+            item.priority === priority
+        ) &&
+
+        (
+            category === "all" ||
+            item.category === category
+        ) &&
+
+        matchesSearch(item, query)
+
+    );
+
+    if (!filtered.length) {
+
+        list.appendChild(
+
+            createEmpty(
+                "No recommendations to display."
+            )
+
+        );
+
+        return;
+
+    }
+
+    filtered.forEach(item => {
+
+        const source = sources[item.category];
+
+        const card = element(
+
+            "article",
+
+            undefined,
+
+            "recommendation " + item.priority
+
+        );
+
+        const badge = element(
+
+            "span",
+
+            item.priority === "info"
+
+                ? "INFORMATION REQUIRED"
+
+                : item.priority.toUpperCase() +
+                    " PRIORITY",
+
+            "priority " + item.priority
+
+        );
+
+        const title = element(
+
+            "h3",
+
+            source.icon + " " + item.title
+
+        );
+
+        const message = element(
+            "p",
+            item.message
+        );
+
+        const action = element(
+
+            "div",
+
+            "Recommended Action: " + item.action,
+
+            "info-box"
+
+        );
+
+        const details = element(
+
+            "p",
+
+            "Source: " + source.name +
+            " | Area / Record: " + item.area +
+            " | Recorded: " + item.sourceDate,
+
+            "small"
+
+        );
+
+        const buttons = element(
+            "div",
+            undefined,
+            "button-row"
+        );
+
+        buttons.appendChild(
+
+            makeLink(
+                "Open Module →",
+                source.file
+            )
+
+        );
+
+        buttons.appendChild(
+
+            makeButton(
+
+                "+ Add to Checklist",
+
+                "secondary",
+
+                () => {
+
+                    const result =
+                        addRecommendationTask(item);
+
+                    notify(
+
+                        result ? "Task Added" : "Task Not Added",
+
+                        result
+
+                            ? "The action has been added to your checklist."
+
+                            : "The action may already exist or could not be saved.",
+
+                        result ? "success" : "info"
+
+                    );
+
+                }
+
+            )
+
+        );
+
+        buttons.appendChild(
+
+            makeButton(
+
+                "Create Maintenance Task",
+
+                "success",
+
+                () => openMaintenanceDialog({
+
+                    title: item.title,
+                    action: item.action,
+                    area: item.area,
+                    category: item.category,
+                    priority: item.priority,
+                    planId: item.planId,
+                    planContext: item.planContext,
+                    sourceId: taskSource(item)
+
+                })
+
+            )
+
+        );
+
+        card.append(
+            badge,
+            title,
+            message,
+            action,
+            details,
+            buttons
+        );
+
+        list.appendChild(card);
+
+    });
+
+}
+
+[
+    "priorityFilter",
+    "categoryFilter",
+    "recommendationSearch"
+].forEach(id =>
+
+    get(id).addEventListener(
+        "input",
+        renderRecommendations
+    )
+
+);
+
+// SAVE CARE ANALYSIS
+
+get("saveAnalysis").addEventListener(
+    "click",
+    function () {
+
+        if (!currentAnalysis) return;
+
+        const history = readArray(keys.history);
+
+        if (history.some(item =>
+
+            item.id === currentAnalysis.id
+
+        )) {
+
+            return notify(
+
+                "Already Saved",
+
+                "This care plan is already saved.",
+
+                "info"
+
+            );
+
+        }
+
+        history.unshift(currentAnalysis);
+
+        if (!saveArray(keys.history, history)) return;
+
+        get("saveAnalysis").disabled = true;
+
+        renderHistory();
+
+        notify(
+
+            "Care Plan Saved",
+
+            "Your connected recommendations have been saved."
+
+        );
+
+    }
+);
+
+// CARE ACTION CHECKLIST
+
+function addTask(
+    title,
+    category,
+    sourceId,
+    metadata = {}
+) {
+
+    const tasks = readArray(keys.tasks);
+
+    if (
+        sourceId &&
+        tasks.some(task => task.sourceId === sourceId)
+    ) return false;
+
+    tasks.unshift({
+
+        id: uniqueId(),
+
+        title,
+        category,
+
+        sourceId: sourceId || null,
+
+        completed: false,
+
+        date: new Date().toLocaleString(),
+
+        createdAt: new Date().toISOString(),
+
+        ...metadata
+
+    });
+
+    if (!saveArray(keys.tasks, tasks)) return false;
+
+    renderTasks();
+
+    return true;
+
+}
+
+function addRecommendationTask(item) {
+
+    return addTask(
+
+        item.action,
+
+        item.category,
+
+        taskSource(item),
+
+        {
+
+            recommendationTitle: item.title,
+
+            priority: item.priority,
+
+            area: item.area,
+
+            planId: item.planId || null,
+
+            planContext: item.planContext || null,
+
+            sourceDate: item.sourceDate
+
+        }
+
+    );
+
+}
+
+get("addPriorityTasks").addEventListener(
+    "click",
+    function () {
+
+        let added = 0;
+
+        recommendations.filter(item =>
+
+            item.priority === "high" ||
+            item.priority === "medium"
+
+        ).forEach(item => {
+
+            if (addRecommendationTask(item)) {
+
+                added++;
+
+            }
+
+        });
+
+        notify(
+
+            "Checklist Updated",
+
+            added + " new priority care tasks added.",
+
+            added ? "success" : "info"
+
+        );
+
+    }
+);
+
+function updateStats() {
+
+    const tasks = readArray(keys.tasks);
+
+    const completed = tasks.filter(task =>
+
+        task.completed === true
+
+    ).length;
+
+    get("totalRecommendations").textContent =
+        recommendations.length;
+
+    get("highCount").textContent =
+
+        recommendations.filter(item =>
+
+            item.priority === "high"
+
+        ).length;
+
+    get("pendingCount").textContent =
+        tasks.length - completed;
+
+    get("completedCount").textContent =
+        completed;
+
+    const percentage = tasks.length
+
+        ? Math.round(
+            completed / tasks.length * 100
+        )
+
+        : 0;
+
+    get("progressText").textContent =
+        percentage + "% Completed";
+
+    get("taskProgress").style.width =
+        percentage + "%";
+
+}
+
+function renderTasks() {
+
+    const list = get("taskList");
+
+    const query = field("taskSearch");
+
+    const filter = field("taskFilter");
+
+    const tasks = readArray(keys.tasks)
+
+        .filter(task =>
+
+            (
+                filter === "all" ||
+
+                (
+                    filter === "pending" &&
+                    !task.completed
+                ) ||
+
+                (
+                    filter === "completed" &&
+                    task.completed
+                )
+            ) &&
+
+            matchesSearch(task, query)
+
+        );
+
+    list.replaceChildren();
+
+    if (!tasks.length) {
+
+        list.appendChild(
+
+            createEmpty(
+                "No matching care tasks."
+            )
+
+        );
+
+    }
+
+    const maintenance =
+        readArray(keys.maintenance);
+
+    tasks.forEach(task => {
+
+        const row = element(
+            "div",
+            undefined,
+            "task-item"
+        );
+
+        const checkbox =
+            document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.checked =
+            task.completed === true;
+
+        checkbox.setAttribute(
+
+            "aria-label",
+
+            "Mark care task completed"
+
+        );
+
+        const content = element(
+
+            "div",
+
+            undefined,
+
+            "task-content" +
+
+            (task.completed ? " completed" : "")
+
+        );
+
+        const title = element(
+            "strong",
+            task.title
+        );
+
+        const details = element(
+
+            "div",
+
+            "Category: " +
+            textValue(task.category, "Custom") +
+
+            " | Area: " +
+            textValue(task.area) +
+
+            " | Added: " +
+            textValue(task.date),
+
+            "small"
+
+        );
+
+        content.append(title, details);
+
+        const linked = maintenance.find(item =>
+
+            item.id === task.maintenanceTaskId ||
+
+            item.careTaskId === task.id ||
+
+            (
+                task.sourceId &&
+                item.careSourceId === task.sourceId
+            )
+
+        );
+
+        if (linked) {
+
+            content.appendChild(
+
+                element(
+
+                    "p",
+
+                    "Maintenance task: " +
+
+                    (
+                        linked.completed
+                            ? "Completed"
+                            : "Scheduled"
+                    ),
+
+                    "small green"
+
+                )
+
+            );
+
+        }
+
+        checkbox.addEventListener(
+            "change",
+            function () {
+
+                const updated =
+                    readArray(keys.tasks);
+
+                const selected = updated.find(item =>
+
+                    item.id === task.id
+
+                );
+
+                if (selected) {
+
+                    selected.completed =
+                        checkbox.checked;
+
+                    selected.completedDate =
+                        checkbox.checked
+
+                            ? new Date().toLocaleString()
+
+                            : null;
+
+                    selected.completedAt =
+                        checkbox.checked
+
+                            ? new Date().toISOString()
+
+                            : null;
+
+                    saveArray(keys.tasks, updated);
+
+                }
+
+                renderTasks();
+
+            }
+        );
+
+        const actions = element(
+            "div",
+            undefined,
+            "button-row"
+        );
+
+        if (!task.completed && !linked) {
+
+            actions.appendChild(
+
+                makeButton(
+
+                    "Schedule Task",
+
+                    "success",
+
+                    () => openMaintenanceDialog({
+
+                        title:
+                            task.recommendationTitle ||
+                            task.title,
+
+                        action: task.title,
+
+                        area: task.area || "",
+
+                        category: task.category,
+
+                        priority:
+                            task.priority || "medium",
+
+                        planId: task.planId || null,
+
+                        planContext:
+                            task.planContext || null,
+
+                        sourceId: task.sourceId,
+
+                        careTaskId: task.id
+
+                    })
+
+                )
+
+            );
+
+        }
+
+        if (linked) {
+
+            actions.appendChild(
+
+                makeLink(
+
+                    "Open Maintenance",
+
+                    "watering.html",
+
+                    "secondary"
+
+                )
+
+            );
+
+        }
+
+        actions.appendChild(
+
+            makeButton(
+
+                "Delete",
+
+                "danger",
+
+                async () => {
+
+                    if (!await confirmAction(
+
+                        "Delete this checklist item? " +
+                        "Existing maintenance tasks will remain."
+
+                    )) return;
+
+                    if (saveArray(
+
+                        keys.tasks,
+
+                        readArray(keys.tasks).filter(item =>
+
+                            item.id !== task.id
+
+                        )
+
+                    )) {
+
+                        renderTasks();
+
+                    }
+
+                }
+
+            )
+
+        );
+
+        content.appendChild(actions);
+
+        row.append(checkbox, content);
+
+        list.appendChild(row);
+
+    });
+
+    updateStats();
+
+}
+
+get("taskForm").addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        const title = field("taskName");
+
+        const area = field("customTaskArea");
+
+        if (!title) return;
+
+        const planContext =
+
+            importedPlan &&
+            normalize(area) ===
+                normalize(importedPlan.areaName)
+
+                ? {...importedPlan}
+
+                : null;
+
+        if (addTask(
+
+            title,
+
+            "Custom",
+
+            null,
+
+            {
+
+                area,
+
+                priority: "medium",
+
+                planId: planContext?.id || null,
+
+                planContext
+
+            }
+
+        )) {
+
+            get("taskName").value = "";
+
+            notify(
+
+                "Task Added",
+
+                "Your custom care task has been saved."
+
+            );
+
+        }
+
+    }
+);
+
+get("clearCompleted").addEventListener(
+    "click",
+    async function () {
+
+        if (!await confirmAction(
+
+            "Remove all completed care checklist items?"
+
+        )) return;
+
+        if (saveArray(
+
+            keys.tasks,
+
+            readArray(keys.tasks).filter(task =>
+
+                !task.completed
+
+            )
+
+        )) {
+
+            renderTasks();
+
+        }
+
+    }
+);
+
+get("taskSearch").addEventListener(
+    "input",
+    renderTasks
+);
+
+get("taskFilter").addEventListener(
+    "change",
+    renderTasks
+);
+
+// MAINTENANCE TASK INTEGRATION
+
+function openMaintenanceDialog(data) {
+
+    const existing = readArray(keys.maintenance)
+
+        .find(item =>
+
+            (
+                data.sourceId &&
+                item.careSourceId === data.sourceId
+            ) ||
+
+            (
+                data.careTaskId &&
+                item.careTaskId === data.careTaskId
+            )
+
+        );
+
+    if (existing) {
+
+        return notify(
+
+            "Task Already Scheduled",
+
+            "This care action already has a maintenance task.",
+
+            "info"
+
+        );
+
+    }
+
+    maintenanceTransfer = {...data};
+
+    get("maintenanceForm").reset();
+
+    get("maintenanceName").value =
+
+        String(data.title || "Care Maintenance")
+            .slice(0, 100);
+
+    get("maintenanceArea").value =
+
+        data.planContext?.areaName ||
+
+        (
+            data.area &&
+            data.area !== "Not recorded"
+
+                ? String(data.area).slice(0, 100)
+
+                : ""
+        );
+
+    get("maintenancePriority").value =
+
+        ["high", "medium", "low"]
+            .includes(data.priority)
+
+            ? data.priority
+
+            : "medium";
+
+    get("maintenanceNotes").value =
+
+        String(data.action || "")
+            .slice(0, 500);
+
+    const future = new Date(
+        Date.now() + 3600000
+    );
+
+    get("maintenanceDate").min =
+        localDate();
+
+    get("maintenanceDate").value =
+        localDate(future);
+
+    get("maintenanceTime").value =
+        localTime(future);
+
+    const enabled =
+        readObject(keys.settings).reminders !== false;
+
+    get("maintenanceReminder").disabled =
+        !enabled;
+
+    get("maintenanceReminder").checked =
+        enabled;
+
+    get("maintenanceDialog").showModal();
+
+}
+
+get("cancelMaintenance").addEventListener(
+    "click",
+    function () {
+
+        get("maintenanceDialog").close();
+
+        maintenanceTransfer = null;
+
+    }
+);
+
+get("maintenanceDialog").addEventListener(
+    "close",
+    function () {
+
+        maintenanceTransfer = null;
+
+    }
+);
+
+get("maintenanceForm").addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        if (!maintenanceTransfer) return;
+
+        const transfer = {...maintenanceTransfer};
+
+        const name = field("maintenanceName");
+
+        const area = field("maintenanceArea");
+
+        const priority =
+            field("maintenancePriority");
+
+        const notes =
+            field("maintenanceNotes");
+
+        const due = new Date(
+
+            field("maintenanceDate") + "T" +
+            field("maintenanceTime")
+
+        );
+
+        if (
+
+            !name ||
+            !area ||
+            Number.isNaN(due.getTime()) ||
+            due.getTime() <= Date.now()
+
+        ) {
+
+            alert(
+                "Enter a valid task, planting area and future due time."
+            );
+
+            return;
+
+        }
+
+        const tasks = readArray(keys.maintenance);
+
+        if (tasks.some(item =>
+
+            (
+                transfer.sourceId &&
+                item.careSourceId === transfer.sourceId
+            ) ||
+
+            (
+                transfer.careTaskId &&
+                item.careTaskId === transfer.careTaskId
+            )
+
+        )) {
+
+            get("maintenanceDialog").close();
+
+            return notify(
+
+                "Already Scheduled",
+
+                "A linked maintenance task already exists.",
+
+                "info"
+
+            );
+
+        }
+
+        const planContext =
+
+            transfer.planContext &&
+
+            normalize(area) ===
+
+                normalize(transfer.planContext.areaName)
+
+                ? transfer.planContext
+
+                : null;
+
+        const reminderEnabled =
+
+            get("maintenanceReminder").checked &&
+
+            readObject(keys.settings).reminders !== false;
+
+        const task = {
+
+            id: uniqueId(),
+
+            name,
+
+            area,
+
+            category: "General Maintenance",
+
+            priority,
+
+            dueAt: due.toISOString(),
+
+            notes,
+
+            completed: false,
+
+            reminderId: null,
+
+            reminderEnabled,
+
+            planId: planContext?.id || null,
+
+            planContext,
+
+            careTaskId: transfer.careTaskId || null,
+
+            careSourceId: transfer.sourceId || null,
+
+            sourceModule: "recommendations.html",
+
+            createdAt: new Date().toISOString()
+
+        };
+
+        tasks.unshift(task);
+
+        if (!saveArray(keys.maintenance, tasks)) return;
+
+        let reminderSaved = true;
+
+        if (reminderEnabled) {
+
+            const reminders =
+                readArray(keys.reminders);
+
+            const reminder = {
+
+                id: uniqueId(),
+
+                title: "Maintenance: " + name,
+
+                category: "maintenance",
+
+                priority,
+
+                repeat: "none",
+
+                message:
+                    "Area: " + area + ". " + notes,
+
+                dueAt: task.dueAt,
+
+                completed: false,
+
+                sourceId: task.id,
+
+                createdAt: new Date().toISOString()
+
+            };
+
+            reminders.unshift(reminder);
+
+            reminderSaved =
+                saveArray(keys.reminders, reminders);
+
+            if (reminderSaved) {
+
+                task.reminderId = reminder.id;
+
+                if (!saveArray(keys.maintenance, tasks)) {
+
+                    reminder.completed = true;
+
+                    saveArray(keys.reminders, reminders);
+
+                    reminderSaved = false;
+
+                }
+
+            }
+
+        }
+
+        const checklist = readArray(keys.tasks);
+
+        const linkedTasks = checklist.filter(item =>
+
+            item.id === transfer.careTaskId ||
+
+            (
+                transfer.sourceId &&
+                item.sourceId === transfer.sourceId
+            )
+
+        );
+
+        linkedTasks.forEach(item => {
+
+            item.maintenanceTaskId = task.id;
+
+        });
+
+        const checklistSaved =
+
+            !linkedTasks.length ||
+
+            saveArray(keys.tasks, checklist);
+
+        get("maintenanceDialog").close();
+
+        renderTasks();
+
+        renderMaintenanceOverview();
+
+        notify(
+
+            "Maintenance Task Created",
+
+            reminderSaved && checklistSaved
+
+                ? "Your care action is now available in Watering & Maintenance."
+
+                : "The task was saved, but some linked information could not be saved.",
+
+            reminderSaved && checklistSaved
+
+                ? "success"
+
+                : "warning"
+
+        );
+
+    }
+);
+
+// CARE RECOMMENDATION HISTORY
+
+function renderHistory() {
+
+    const list = get("historyList");
+
+    const query = field("historySearch");
+
+    const history = readArray(keys.history)
+
+        .filter(record =>
+            matchesSearch(record, query));
+
+    list.replaceChildren();
+
+    if (!history.length) {
+
+        list.appendChild(
+
+            createEmpty(
+                "No matching saved care recommendations."
+            )
+
+        );
+
+        return;
+
+    }
+
+    history.forEach(record => {
+
+        const card = element(
+            "details",
+            undefined,
+            "history-item"
+        );
+
+        const summary = element(
+
+            "summary",
+
+            textValue(record.name) +
+            " — " + textValue(record.date)
+
+        );
+
+        card.appendChild(summary);
+
+        card.appendChild(
+
+            element(
+
+                "p",
+
+                "Analysis mode: " +
+                textValue(record.mode, "General overview") +
+
+                " | Area: " +
+                textValue(record.areaName) +
+
+                " | Focus: " +
+                textValue(record.focus),
+
+                "small"
+
+            )
+
+        );
+
+        if (record.planContext) {
+
+            card.appendChild(
+
+                element(
+
+                    "p",
+
+                    "Connected plan: " +
+                    textValue(record.planContext.planName) +
+
+                    " | Variety: " +
+                    textValue(record.planContext.variety),
+
+                    "small"
+
+                )
+
+            );
+
+        }
+
+        card.appendChild(
+
+            element(
+
+                "p",
+
+                "Notes: " +
+                textValue(record.notes, "None"),
+
+                "small"
+
+            )
+
+        );
+
+        const items = Array.isArray(
+            record.recommendations
+        )
+
+            ? record.recommendations
+
+            : [];
+
+        items.filter(item => item).forEach(item => {
+
+            const detail = element(
+
+                "div",
+
+                undefined,
+
+                "info-box"
+
+            );
+
+            detail.append(
+
+                element(
+
+                    "strong",
+
+                    "[" +
+                    textValue(item.priority)
+                        .toUpperCase() +
+
+                    "] " +
+
+                    textValue(item.title)
+
+                ),
+
+                element(
+                    "p",
+                    textValue(item.message)
+                ),
+
+                element(
+
+                    "p",
+
+                    "Action: " +
+                    textValue(item.action)
+
+                ),
+
+                element(
+
+                    "p",
+
+                    "Area: " +
+                    textValue(item.area) +
+
+                    " | Recorded: " +
+                    textValue(item.sourceDate),
+
+                    "small"
+
+                )
+
+            );
+
+            card.appendChild(detail);
+
+        });
+
+        const buttons = element(
+            "div",
+            undefined,
+            "button-row"
+        );
+
+        buttons.appendChild(
+
+            makeButton(
+
+                "Download Report",
+
+                "secondary",
+
+                () => downloadReport(record)
+
+            )
+
+        );
+
+        buttons.appendChild(
+
+            makeButton(
+
+                "Delete Care Plan",
+
+                "danger",
+
+                async () => {
+
+                    if (!await confirmAction(
+
+                        "Delete this saved care plan?"
+
+                    )) return;
+
+                    if (saveArray(
+
+                        keys.history,
+
+                        readArray(keys.history).filter(item =>
+
+                            item.id !== record.id
+
+                        )
+
+                    )) {
+
+                        renderHistory();
+
+                    }
+
+                }
+
+            )
+
+        );
+
+        card.appendChild(buttons);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+get("historySearch").addEventListener(
+    "input",
+    renderHistory
+);
+
+get("clearHistory").addEventListener(
+    "click",
+    async function () {
+
+        if (!await confirmAction(
+
+            "Delete all saved recommendation history? " +
+            "Checklist and maintenance tasks will remain."
+
+        )) return;
+
+        if (saveArray(keys.history, [])) {
+
+            renderHistory();
+
+            notify(
+
+                "History Cleared",
+
+                "Saved recommendation history has been removed."
+
+            );
+
+        }
+
+    }
+);
+
+// EXPORT CARE REPORT
+
+function downloadReport(record) {
+
+    if (!record) return;
+
+    const items = Array.isArray(
+        record.recommendations
+    )
+
+        ? record.recommendations.filter(item => item)
+
+        : [];
+
+    const content = [
+
+        "SMART SUNFLOWER CARE SYSTEM",
+
+        "SMART CARE RECOMMENDATION REPORT",
+
+        "========================================",
+
+        "Care Plan: " + textValue(record.name),
+
+        "Date: " + textValue(record.date),
+
+        "Analysis Mode: " +
+            textValue(record.mode, "General overview"),
+
+        "Planting Area: " +
+            textValue(record.areaName),
+
+        "Connected Plan: " +
+            textValue(record.planContext?.planName),
+
+        "Focus: " + textValue(record.focus),
+
+        "Notes: " + textValue(record.notes, "None"),
+
+        "",
+
+        ...items.map((item, index) => [
+
+            (index + 1) + ". " + item.title,
+
+            "Priority: " + item.priority,
+
+            "Category: " + item.category,
+
+            "Area: " + item.area,
+
+            "Source Date: " + item.sourceDate,
+
+            "Assessment: " + item.message,
+
+            "Recommended Action: " + item.action,
+
+            "----------------------------------------",
+
+            ""
+
+        ].join("\n")),
+
+        "Recommendations are based on saved records " +
+        "and predefined rules.",
+
+        "Verify current cultivation conditions before acting."
+
+    ].join("\n");
+
+    const blob = new Blob(
+
+        [content],
+
+        {type: "text/plain;charset=utf-8"}
+
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+
+        "sunflower-care-report-" +
+
+        localDate() + ".txt";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() =>
+
+        URL.revokeObjectURL(url),
+
+        1000
+
+    );
+
+}
+
+get("exportAnalysis").addEventListener(
+    "click",
+    function () {
+
+        downloadReport(currentAnalysis);
+
+    }
+);
+
+// ESSENTIAL CARE GUIDE
+
+const guides = [
+
+    {
+
+        category: "seed",
+
+        title: "Seed Selection",
+
+        description:
+            "Choose sunflower varieties according to available space, cultivation purpose and sunlight conditions."
+
+    },
+
+    {
+
+        category: "planting",
+
+        title: "Planting Preparation",
+
+        description:
+            "Plan row spacing, seed requirements and usable planting area before cultivation."
+
+    },
+
+    {
+
+        category: "sunlight",
+
+        title: "Sunlight Management",
+
+        description:
+            "Most sunflowers benefit from at least six hours of direct sunlight daily."
+
+    },
+
+    {
+
+        category: "disease",
+
+        title: "Disease Prevention",
+
+        description:
+            "Inspect plants regularly, maintain suitable spacing and verify symptoms before treatment."
+
+    },
+
+    {
+
+        category: "soil",
+
+        title: "Soil Improvement",
+
+        description:
+            "Review measured soil pH, drainage and organic matter before selecting soil improvements."
+
+    },
+
+    {
+
+        category: "fertilizer",
+
+        title: "Fertilizer Management",
+
+        description:
+            "Follow verified product label rates and avoid unnecessary nutrient applications."
+
+    },
+
+    {
+
+        category: "weather",
+
+        title: "Weather Protection",
+
+        description:
+            "Review current forecasts and official warnings before outdoor cultivation activities."
+
+    },
+
+    {
+
+        category: "watering",
+
+        title: "Watering Management",
+
+        description:
+            "Inspect root-zone moisture, avoid waterlogging and adjust irrigation according to actual rainfall."
+
+    },
+
+    {
+
+        category: "harvest",
+
+        title: "Harvest Preparation",
+
+        description:
+            "Inspect seed maturity, separate damaged seeds and confirm suitable storage moisture."
+
+    }
+
+];
+
+function renderGuides() {
+
+    const list = get("guideList");
+
+    list.replaceChildren();
+
+    guides.forEach(guide => {
+
+        const source =
+            sources[guide.category];
+
+        const card = element(
+
+            "article",
+
+            undefined,
+
+            "guide-item"
+
+        );
+
+        card.append(
+
+            element(
+                "div",
+                source.icon,
+                "guide-icon"
+            ),
+
+            element(
+                "h3",
+                guide.title
+            ),
+
+            element(
+                "p",
+                guide.description,
+                "small"
+            ),
+
+            makeLink(
+                "Open Module →",
+                source.file
+            )
+
+        );
+
+        list.appendChild(card);
+
+    });
+
+}
+
+// REFRESH AND SYNCHRONIZATION
+
+get("refreshData").addEventListener(
+    "click",
+    function () {
+
+        refreshPlans();
+
+        updateAnalysisMode();
+
+        renderSources();
+
+        renderMaintenanceOverview();
+
+        renderTasks();
+
+        renderHistory();
+
+        resetAnalysis();
+
+        notify(
+
+            "System Data Refreshed",
+
+            "Generate a new analysis using the latest available records."
+
+        );
+
+    }
+);
+
+window.addEventListener(
+    "storage",
+    function (event) {
+
+        const sourceKeys = Object.values(sources)
+
+            .map(source => source.key);
+
+        if (
+
+            sourceKeys.includes(event.key) ||
+
+            event.key === keys.activePlan ||
+
+            event.key === null
+
+        ) {
+
+            refreshPlans();
+
+            updateAnalysisMode();
+
+            renderSources();
+
+            resetAnalysis();
+
+        }
+
+        if (
+
+            event.key === keys.tasks ||
+
+            event.key === keys.maintenance ||
+
+            event.key === null
+
+        ) {
+
+            renderTasks();
+
+        }
+
+        if (
+
+            event.key === keys.history ||
+
+            event.key === null
+
+        ) {
+
+            renderHistory();
+
+        }
+
+        renderMaintenanceOverview();
+
+    }
+);
+
+window.addEventListener(
+    "pageshow",
+    function () {
+
+        refreshPlans();
+
+        updateAnalysisMode();
+
+        renderSources();
+
+        renderTasks();
+
+        renderHistory();
+
+        renderMaintenanceOverview();
+
+    }
+);
+
+document.addEventListener(
+    "visibilitychange",
+    function () {
+
+        if (!document.hidden) {
+
+            refreshPlans();
+
+            updateAnalysisMode();
+
+            renderSources();
+
+            renderTasks();
+
+            renderHistory();
+
+            renderMaintenanceOverview();
+
+        }
+
+    }
+);
+
+// INITIALIZATION
+
+refreshPlans();
+
+updateAnalysisMode();
+
+renderSources();
+
+renderMaintenanceOverview();
+
+renderRecommendations();
+
+renderTasks();
+
+renderHistory();
+
+renderGuides();
+
+updateStats();
+
+})();
+
 </script>
+
+<script src="navigation.js"></script>
+
 </body>
 </html>

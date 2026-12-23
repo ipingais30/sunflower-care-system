@@ -1,157 +1,3543 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings | Smart Sunflower Care</title>
-    <link rel="stylesheet" href="style.css">
+<script src="account-storage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            padding: 30px 15px;
-            min-height: 100vh;
-            background: #101827;
-            color: white;
-            font-family: Arial, sans-serif;
+<title>System Settings | Smart Sunflower Care</title>
+
+<script>
+(function () {
+
+    try {
+
+        const accountStorage =
+            window.SunflowerAccountStorage;
+
+        if (
+            !accountStorage ||
+            typeof accountStorage.hasValidSession !== "function" ||
+            !accountStorage.hasValidSession()
+        ) {
+
+            document.documentElement.style.visibility = "hidden";
+
+            window.location.replace("login.html");
         }
 
-        .settings-container {
-            max-width: 650px;
-            margin: 30px auto;
-            padding: 30px;
-            background: #1c293b;
-            border-radius: 16px;
-        }
+    } catch {
 
-        h1, h2 {
-            color: #f5c542;
-        }
+        document.documentElement.style.visibility = "hidden";
 
-        .setting-item {
-            padding: 18px 0;
-            border-bottom: 1px solid #475569;
-        }
+        window.location.replace("login.html");
+    }
 
-        label {
-            display: block;
-            margin-bottom: 10px;
-        }
+})();
+</script>
 
-        input, select {
-            padding: 11px;
-            width: 100%;
-            box-sizing: border-box;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background: #101827;
-            color: white;
-        }
+<style>
 
-        input[type="checkbox"] {
-            width: auto;
-            margin-right: 10px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        button {
-            margin-top: 20px;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 8px;
-            background: #f5c542;
-            color: #101827;
-            font-weight: bold;
-            cursor: pointer;
-        }
+body {
+    margin: 0;
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        .back-link {
-            display: block;
-            margin-top: 25px;
-            color: #f5c542;
-            text-decoration: none;
-        }
+header {
+    background: #1e293b;
+    padding: 20px;
+    border-bottom: 2px solid #facc15;
+}
 
-        #message {
-            color: #f5c542;
-            margin-top: 15px;
-        }
-    </style>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="popup.js"></script>
+header a {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+.hero-banner {
+    background: linear-gradient(120deg,#1e293b,#164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.hero-icon {
+    font-size: 48px;
+}
+
+.page-label {
+    color: #facc15;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-banner h1 {
+    color: #facc15;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.small {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+h2, h3 {
+    color: #facc15;
+}
+
+.settings-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.settings-stat {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.stat-icon {
+    font-size: 32px;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: bold;
+    color: #facc15;
+    margin: 15px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.stat-label {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.settings-panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.settings-panel h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.settings-panel h3 {
+    font-size: 17px;
+}
+
+.settings-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.settings-btn {
+    display: inline-block;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.settings-btn:hover {
+    background: #eab308;
+}
+
+.settings-btn.secondary {
+    background: #334155;
+    color: white;
+}
+
+.settings-btn.secondary:hover {
+    background: #475569;
+}
+
+.settings-btn.danger {
+    background: #991b1b;
+    color: white;
+}
+
+.settings-btn.danger:hover {
+    background: #b91c1c;
+}
+
+.settings-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.form-group {
+    margin: 20px 0;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 1px solid #facc15;
+}
+
+.form-group input[readonly] {
+    opacity: .75;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.setting-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.setting-description {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.toggle input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.toggle-track {
+    position: absolute;
+    inset: 0;
+    background: #475569;
+    border-radius: 30px;
+    transition: .2s;
+}
+
+.toggle-track::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 4px;
+    top: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: .2s;
+}
+
+.toggle input:checked + .toggle-track {
+    background: #ca8a04;
+}
+
+.toggle input:checked + .toggle-track::before {
+    transform: translateX(22px);
+}
+
+.toggle input:focus-visible + .toggle-track {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.toggle input:disabled + .toggle-track {
+    opacity: .4;
+}
+
+.info-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 18px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.warning-box {
+    background: #422006;
+    border: 1px solid #a16207;
+    border-radius: 12px;
+    color: #fde68a;
+    padding: 18px;
+    margin-top: 18px;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.account-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.account-avatar {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 26px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.account-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.account-info h3 {
+    margin: 0 0 8px;
+}
+
+.account-role {
+    color: #facc15;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.storage-row {
+    margin: 20px 0;
+}
+
+.storage-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.storage-track {
+    background: #0f172a;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.storage-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#ca8a04,#facc15);
+    border-radius: 20px;
+}
+
+.storage-table-wrap {
+    overflow-x: auto;
+}
+
+.storage-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.storage-table th {
+    color: #facc15;
+    background: #0f172a;
+    text-align: left;
+    padding: 14px;
+}
+
+.storage-table td {
+    color: #cbd5e1;
+    padding: 14px;
+    border-bottom: 1px solid #334155;
+}
+
+.save-panel {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.save-status {
+    color: #86efac;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.save-status.unsaved {
+    color: #fde047;
+}
+
+.save-status.error {
+    color: #fca5a5;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 25px;
+}
+
+@media(max-width:1100px) {
+
+    .settings-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .settings-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .hero-banner {
+        padding: 24px;
+    }
+
+    .hero-banner h1 {
+        font-size: 27px;
+    }
+
+    .settings-panel {
+        padding: 18px;
+    }
+
+    .settings-stat {
+        padding: 18px;
+    }
+
+    .stat-value {
+        font-size: 26px;
+    }
+
+    .settings-toolbar .settings-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .setting-row {
+        gap: 12px;
+    }
+
+    .account-card {
+        padding: 15px;
+    }
+
+    .account-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+}
+
+@media(max-width:380px) {
+
+    .settings-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .toggle-track,
+    .toggle-track::before {
+        transition: none;
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
 </head>
 
 <body>
 
-<div class="settings-container">
+<header>
+    <a href="index.html">← Back to Dashboard</a>
+</header>
 
-    <h1>⚙️ System Settings</h1>
-    <p>Manage your sunflower care system preferences.</p>
+<main class="container" id="settingsMain">
 
-    <h2>General Settings</h2>
+    <!-- HERO BANNER -->
 
-    <div class="setting-item">
-        <label for="username">Display Name</label>
-        <input type="text" id="username"
-               placeholder="Enter your name">
+    <section class="hero-banner">
+
+        <div class="hero-icon">⚙️🌻</div>
+
+        <p class="page-label">
+            SYSTEM CONFIGURATION & PERSONALIZATION
+        </p>
+
+        <h1>Smart System Settings</h1>
+
+        <p class="subtitle">
+    Monitor the estimated storage usage, saved activity
+    records and data distribution associated with your
+    current user account. Account data is separated
+    through the Account Storage Integration within
+    the current browser.
+</p>
+
+        <div class="settings-toolbar">
+
+            <button class="settings-btn"
+                id="heroSave">
+                💾 Save All Settings
+            </button>
+
+            <button class="settings-btn secondary"
+                id="heroReset">
+                ↻ Restore Defaults
+            </button>
+
+            <a href="index.html"
+                class="settings-btn secondary">
+                ← Dashboard
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="settings-stats">
+
+        <div class="settings-stat">
+
+            <div class="stat-icon">🔔</div>
+
+            <div class="stat-value"
+                id="enabledModules">0 / 7</div>
+
+            <div class="stat-label">
+                Enabled Module Alerts
+            </div>
+
+        </div>
+
+        <div class="settings-stat">
+
+            <div class="stat-icon">🌡️</div>
+
+            <div class="stat-value"
+                id="temperatureStat"
+                style="color:#38bdf8;">°C</div>
+
+            <div class="stat-label">
+                Preferred Temperature Unit
+            </div>
+
+        </div>
+
+        <div class="settings-stat">
+
+            <div class="stat-icon">💾</div>
+
+            <div class="stat-value"
+                id="storageStat"
+                style="color:#22c55e;">0 KB</div>
+
+            <div class="stat-label">
+                Estimated Account Storage
+            </div>
+
+        </div>
+
+        <div class="settings-stat">
+
+            <div class="stat-icon">🤖</div>
+
+            <div class="stat-value"
+                id="chatStat"
+                style="color:#c084fc;">ON</div>
+
+            <div class="stat-label">
+                Smart Chat Context
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="settings-grid">
+
+        <!-- GENERAL SETTINGS -->
+
+        <section class="settings-panel">
+
+            <p class="page-label">
+                PERSONALIZATION
+            </p>
+
+            <h2>👤 General Settings</h2>
+
+            <p class="subtitle">
+                Manage your preferred display information
+                and measurement settings.
+            </p>
+
+            <div class="form-group">
+
+                <label for="username">
+                    Preferred Display Name
+                </label>
+
+                <input type="text"
+    id="username"
+   autocomplete="off"
+    maxlength="80"
+    placeholder="Enter your preferred name">
+
+                <p class="small">
+                    This is a display preference.
+                    To change your registered account name,
+                    use My Profile.
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="accountEmail">
+                    Registered Email
+                </label>
+
+                <input type="email"
+                    id="accountEmail"
+                    readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="temperature">
+                    Preferred Temperature Unit
+                </label>
+
+                <select id="temperature">
+
+                    <option value="Celsius">
+                        Celsius (°C)
+                    </option>
+
+                    <option value="Fahrenheit">
+                        Fahrenheit (°F)
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Temperature Preview</strong>
+
+                <h2 id="temperaturePreview"
+                    style="margin:12px 0;">
+                    30°C
+                </h2>
+
+                <p class="small">
+                    Example temperature conversion only.
+                    Weather forecasts may continue to use
+                    Celsius until unit integration is enabled
+                    in the weather module.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ACCOUNT SETTINGS -->
+
+        <section class="settings-panel">
+
+            <p class="page-label">
+                ACCOUNT MANAGEMENT
+            </p>
+
+            <h2>🔐 Account Settings</h2>
+
+            <p class="subtitle">
+                Review your signed-in account and
+                access account management tools.
+            </p>
+
+            <div class="account-card">
+
+                <div class="account-avatar"
+                    id="accountAvatar">U</div>
+
+                <div class="account-info">
+
+                    <h3 id="accountName">
+                        Sunflower User
+                    </h3>
+
+                    <p class="small"
+                        id="accountEmailText"></p>
+
+                    <p class="account-role"
+                        id="accountRole">
+                        Regular User
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="settings-toolbar">
+
+                <a href="profile.html"
+                    class="settings-btn">
+                    👤 Edit Profile
+                </a>
+
+                <a href="change-password.html"
+                    class="settings-btn secondary">
+                    🔑 Change Password
+                </a>
+
+                <a href="admin.html"
+                    id="adminLink"
+                    class="settings-btn secondary"
+                    hidden>
+                    🛡️ Admin Dashboard
+                </a>
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Account Security</strong>
+
+                <p class="small">
+                    Use demonstration credentials only.
+                    This prototype stores account information
+                    in browser LocalStorage and does not
+                    provide secure server-side authentication.
+                </p>
+
+            </div>
+
+        </section>
+
     </div>
 
-    <div class="setting-item">
-        <label for="temperature">Temperature Unit</label>
-        <select id="temperature">
-            <option value="Celsius">Celsius (°C)</option>
-            <option value="Fahrenheit">Fahrenheit (°F)</option>
-        </select>
+    <!-- NOTIFICATION PREFERENCES -->
+
+    <section class="settings-panel">
+
+        <p class="page-label">
+            SMART NOTIFICATION MANAGEMENT
+        </p>
+
+        <h2>🔔 Notification Preferences</h2>
+
+        <p class="subtitle">
+            Choose which cultivation modules can
+            generate automatic care notifications.
+        </p>
+
+        <div class="setting-row">
+
+            <div class="setting-content">
+
+                <div class="setting-title">
+                    Enable Automatic Care Notifications
+                </div>
+
+                <div class="setting-description">
+                    Master preference for automatic
+                    cultivation alerts from the seven
+                    supported notification categories.
+                </div>
+
+            </div>
+
+            <label class="toggle">
+
+                <input type="checkbox"
+                    id="notifications"
+                    aria-label="Enable automatic care notifications">
+
+                <span class="toggle-track"></span>
+
+            </label>
+
+        </div>
+
+        <div id="notificationOptions">
+<div class="setting-row">
+
+    <div class="setting-content">
+
+        <div class="setting-title">
+            💧 Watering & Maintenance Alerts
+        </div>
+
+        <div class="setting-description">
+            Notifications based on saved watering assessments.
+        </div>
+
     </div>
 
-    <div class="setting-item">
-        <label for="notifications">
-            <input type="checkbox" id="notifications">
-            Enable Care Notifications
-        </label>
-    </div>
+    <label class="toggle">
 
-    <div class="setting-item">
-        <label for="reminders">
-            <input type="checkbox" id="reminders">
-            Enable Watering Reminders
-        </label>
-    </div>
+        <input type="checkbox"
+            id="maintenanceAlerts"
+            aria-label="Watering and maintenance alerts">
 
-    <button onclick="saveSettings()">Save Settings</button>
+        <span class="toggle-track"></span>
 
-    <p id="message"></p>
-
-    <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </label>
 
 </div>
+            <div class="setting-row">
+
+                <div class="setting-content">
+
+                    <div class="setting-title">
+                        ☀️ Sunlight Alerts
+                    </div>
+
+                    <div class="setting-description">
+                        Notifications about unsuitable
+                        sunlight exposure and sunlight risks.
+                    </div>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                        id="sunlightAlerts"
+                        aria-label="Sunlight alerts">
+
+                    <span class="toggle-track"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-content">
+
+                    <div class="setting-title">
+                        🐛 Pest & Disease Alerts
+                    </div>
+
+                    <div class="setting-description">
+                        Notifications about recorded
+                        pest and disease risk assessments.
+                    </div>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                        id="diseaseAlerts"
+                        aria-label="Pest and disease alerts">
+
+                    <span class="toggle-track"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-content">
+
+                    <div class="setting-title">
+                        🪴 Soil Condition Alerts
+                    </div>
+
+                    <div class="setting-description">
+                        Notifications about unsuitable
+                        soil conditions and soil improvement.
+                    </div>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                        id="soilAlerts"
+                        aria-label="Soil condition alerts">
+
+                    <span class="toggle-track"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-content">
+
+                    <div class="setting-title">
+                        🧪 Fertilizer Risk Alerts
+                    </div>
+
+                    <div class="setting-description">
+                        Warnings when saved fertilizer
+                        calculations exceed the entered
+                        product label rate.
+                    </div>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                        id="fertilizerAlerts"
+                        aria-label="Fertilizer risk alerts">
+
+                    <span class="toggle-track"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-content">
+
+                    <div class="setting-title">
+                        🌦️ Weather Risk Alerts
+                    </div>
+
+                    <div class="setting-description">
+                        Notifications based on saved
+                        weather risk assessments.
+                    </div>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                        id="weatherAlerts"
+                        aria-label="Weather risk alerts">
+
+                    <span class="toggle-track"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-content">
+
+                    <div class="setting-title">
+                        🌻 Harvest Alerts
+                    </div>
+
+                    <div class="setting-description">
+                        Notifications about harvest
+                        readiness and recorded quality risks.
+                    </div>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                        id="harvestAlerts"
+                        aria-label="Harvest alerts">
+
+                    <span class="toggle-track"></span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="settings-toolbar">
+
+            <button class="settings-btn secondary"
+                id="enableAllAlerts">
+                Enable All Categories
+            </button>
+
+            <button class="settings-btn secondary"
+                id="disableAllAlerts">
+                Disable All Categories
+            </button>
+
+            <a href="notifications.html"
+                class="settings-btn">
+                Open Notification Centre →
+            </a>
+
+        </div>
+
+        <div class="info-box">
+
+            <strong>Notification Behaviour</strong>
+
+            <p class="small">
+                Saving these preferences updates the
+                Notification Centre category settings.
+                Disabling a category does not delete
+                existing notifications.
+            </p>
+
+            <p class="small">
+                These are in-app notifications, not
+                background mobile push notifications.
+                Automatic reminders require the relevant
+                website functionality to be running.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="settings-grid">
+
+        <!-- WATERING PREFERENCES -->
+
+        <section class="settings-panel">
+
+            <p class="page-label">
+                CULTIVATION PREFERENCES
+            </p>
+
+            <h2>💧 Watering & Maintenance</h2>
+
+            <div class="setting-row">
+
+                <div class="setting-content">
+
+                    <div class="setting-title">
+                        Watering Reminder Preference
+                    </div>
+
+                    <div class="setting-description">
+                        Save your preferred reminder
+                        setting for watering activities.
+                    </div>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                        id="reminders"
+                        aria-label="Watering reminder preference">
+
+                    <span class="toggle-track"></span>
+
+                </label>
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Saved Watering Schedules</strong>
+
+                <h2 id="wateringScheduleCount"
+                    style="margin:12px 0;">0</h2>
+
+                <p class="small">
+                    Pending watering schedules
+                </p>
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Maintenance Tasks</strong>
+
+                <h2 id="maintenanceTaskCount"
+                    style="margin:12px 0;">0</h2>
+
+                <p class="small">
+                    Pending maintenance tasks
+                </p>
+
+            </div>
+
+            <p class="small">
+                The reminder preference is saved here.
+                Existing scheduled reminders are not
+                cancelled by this switch. Manage individual
+                reminders in the Notification Centre.
+            </p>
+
+            <div class="settings-toolbar">
+
+                <a href="watering.html"
+                    class="settings-btn">
+                    Manage Watering →
+                </a>
+
+                <a href="notifications.html"
+                    class="settings-btn secondary">
+                    Manage Reminders
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CHAT ASSISTANT PREFERENCES -->
+
+        <section class="settings-panel">
+
+            <p class="page-label">
+                INTELLIGENT ASSISTANCE
+            </p>
+
+            <h2>🤖 Smart Chat Assistant</h2>
+
+            <div class="setting-row">
+
+                <div class="setting-content">
+
+                    <div class="setting-title">
+                        Enable Saved Record Context
+                    </div>
+
+                    <div class="setting-description">
+                        Allow the rule-based assistant
+                        to use relevant saved cultivation
+                        records when generating responses.
+                    </div>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                        id="chatContext"
+                        aria-label="Enable saved record context">
+
+                    <span class="toggle-track"></span>
+
+                </label>
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Saved Chat Messages</strong>
+
+                <h2 id="chatMessageCount"
+                    style="margin:12px 0;">0</h2>
+
+                <p class="small">
+                    Messages stored in this browser
+                </p>
+
+            </div>
+
+            <p class="small">
+                Disabling record context does not delete
+                previous chat messages. The assistant
+                can continue providing general
+                rule-based cultivation guidance.
+            </p>
+
+            <div class="settings-toolbar">
+
+                <a href="chatbox.html"
+                    class="settings-btn">
+                    Open Smart Assistant →
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- STORAGE MANAGEMENT -->
+
+    <section class="settings-panel">
+
+        <p class="page-label">
+            ACCOUNT DATA MANAGEMENT
+        </p>
+
+        <h2>💾 Account Storage Overview</h2>
+
+        <p class="subtitle">
+            Review the estimated storage occupied by
+            sunflower system records in this browser.
+        </p>
+
+        <div class="settings-stats">
+
+            <div class="settings-stat">
+
+                <div class="stat-icon">📂</div>
+
+                <div class="stat-value"
+                    id="storageKeys">0</div>
+
+                <div class="stat-label">
+                    Account Storage Keys
+                </div>
+
+            </div>
+
+            <div class="settings-stat">
+
+                <div class="stat-icon">📊</div>
+
+                <div class="stat-value"
+                    id="storedRecords">0</div>
+
+                <div class="stat-label">
+                    Saved Activity Records
+                </div>
+
+            </div>
+
+            <div class="settings-stat">
+
+                <div class="stat-icon">📦</div>
+
+                <div class="stat-value"
+                    id="dataSize">0 KB</div>
+
+                <div class="stat-label">
+                    Estimated Account Data Size
+                </div>
+
+            </div>
+
+            <div class="settings-stat">
+
+                <div class="stat-icon">🌐</div>
+
+                <div class="stat-value"
+                    style="font-size:24px;">
+                    Local
+                </div>
+
+                <div class="stat-label">
+                    Storage Environment
+                </div>
+
+            </div>
+
+        </div>
+
+        <h3>Account Account Storage Distribution</h3>
+
+        <div id="storageChart"></div>
+
+        <p class="small">
+            Chart percentages represent the estimated
+            share of sunflower system data, not the
+            percentage of browser storage capacity used.
+            Actual browser storage limits may vary.
+        </p>
+
+        <div class="storage-table-wrap">
+
+            <table class="storage-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Data Category</th>
+
+                        <th>Storage Keys</th>
+
+                        <th>Estimated Size</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="storageTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="settings-toolbar">
+
+            <button class="settings-btn secondary"
+                id="refreshStorage">
+                🔄 Refresh Storage
+            </button>
+
+            <a href="history.html"
+                class="settings-btn">
+                View Activity History →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- BACKUP MANAGEMENT -->
+
+    <section class="settings-panel">
+
+        <p class="page-label">
+            DATA BACKUP & EXPORT
+        </p>
+
+        <h2>📥 Account Data Backup</h2>
+
+        <p class="subtitle">
+            Download a structured JSON copy of saved
+            cultivation records and system preferences.
+        </p>
+
+        <div class="info-box">
+
+            <h3>Included in Backup</h3>
+
+            <p class="small">
+
+                ✓ Sunlight assessments<br>
+                ✓ Pest and disease assessments<br>
+                ✓ Watering and maintenance records<br>
+                ✓ Care recommendations and checklists<br>
+                ✓ Seed selection and planting plans<br>
+                ✓ Soil and fertilizer records<br>
+                ✓ Saved weather assessments<br>
+                ✓ Harvest and seed inventory records<br>
+                ✓ Notifications and reminders<br>
+                ✓ System preferences and chat history
+
+            </p>
+
+        </div>
+
+        <div class="warning-box">
+
+            <strong>Privacy & Backup Information</strong>
+
+            <p>
+    Account passwords, registered user lists,
+    login sessions and profile pictures are
+    excluded from the backup. Only records
+    and preferences associated with your
+    current account are exported.
+</p>
+
+<p>
+    The backup includes your saved chat history
+    and account identification information.
+    Keep the exported JSON file private.
+</p>
+        </div>
+
+        <div class="settings-toolbar">
+
+            <button class="settings-btn"
+                id="downloadBackup">
+                📥 Download Account Backup
+            </button>
+
+            <button class="settings-btn secondary"
+                id="downloadSummary">
+                📄 Download Storage Summary
+            </button>
+
+        </div>
+
+        <p class="small" id="lastBackup">
+            No backup download recorded.
+        </p>
+
+    </section>
+
+<section class="settings-panel">
+
+    <h2>📤 Restore Account Data</h2>
+
+    <p class="subtitle">
+        Restore saved cultivation records and preferences
+        from your account backup file.
+    </p>
+
+    <div class="warning-box">
+
+        <strong>Restore Warning</strong>
+
+        <p>
+            Records included in the backup will replace
+            matching records in your current account.
+            Download a fresh backup before proceeding.
+        </p>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="restoreFile">
+            Select Account Backup (JSON)
+        </label>
+
+        <input type="file"
+            id="restoreFile"
+            accept=".json,application/json">
+
+    </div>
+
+    <div class="settings-toolbar">
+
+        <button class="settings-btn"
+            id="restoreBackup">
+
+            📤 Restore Account Data
+
+        </button>
+
+    </div>
+
+</section>
+    <!-- SAVE AND RESET SETTINGS -->
+<section class="settings-panel">
+
+    <h2>⚙️ Save & Reset Settings</h2>
+
+    <p id="saveStatus" class="save-status">
+        All settings are up to date.
+    </p>
+
+    <div class="settings-toolbar">
+
+        <button class="settings-btn" id="saveButton">
+            💾 Save Settings
+        </button>
+
+        <button class="settings-btn secondary" id="resetButton">
+            Restore Defaults
+        </button>
+
+        <button class="settings-btn secondary" id="discardButton">
+            Discard Changes
+        </button>
+
+    </div>
+
+</section>
+
+    <section class="settings-panel">
+
+    <p class="page-label">
+        ACCOUNT DATA CONTROL
+    </p>
+
+    <h2>🗑️ Clear Account Data</h2>
+
+    <p class="subtitle">
+        Permanently remove saved records and preferences
+        associated with your current user account.
+    </p>
+
+    <div class="warning-box">
+
+        <strong>Permanent Data Deletion</strong>
+
+        <p>
+            This action removes cultivation records,
+            planting plans, notifications, reminders,
+            chat history and saved account preferences.
+        </p>
+
+        <p>
+            Your registered account, password and
+            other users' records will remain unchanged.
+        </p>
+
+        <p>
+            Download an account backup before proceeding.
+            Deleted records cannot be automatically restored.
+        </p>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="clearAccountEmail">
+            Enter your registered email to confirm
+        </label>
+
+        <input type="email"
+            id="clearAccountEmail"
+            autocomplete="off"
+            placeholder="Enter your registered email">
+
+    </div>
+
+    <div class="settings-toolbar">
+
+        <button class="settings-btn danger"
+            id="clearAccountData">
+            🗑️ Clear My Account Data
+        </button>
+
+    </div>
+
+</section>
+</main>
+
+<footer>
+    Smart Sunflower Care System | System Settings
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-    function saveSettings() {
-        const settings = {
-            username: document.getElementById("username").value,
-            temperature: document.getElementById("temperature").value,
-            notifications: document.getElementById("notifications").checked,
-            reminders: document.getElementById("reminders").checked
-        };
 
-        localStorage.setItem("sunflowerSettings", JSON.stringify(settings));
+(function () {
 
-        showSuccess("Settings saved successfully!");   
+"use strict";
+
+const get = id => document.getElementById(id);
+
+const SETTINGS_KEY = "sunflowerSettings";
+
+const NOTIFICATION_KEY =
+    "sunflowerNotificationSettings";
+
+const CHAT_KEY =
+    "sunflowerChatContextEnabled";
+
+const BACKUP_KEY =
+    "sunflowerLastBackup:" +
+    encodeURIComponent(
+        window.SunflowerAccountStorage
+            .getCurrentAccount()?.email || ""
+    );
+
+const categories = {
+    sunlight: "sunlightAlerts",
+    disease: "diseaseAlerts",
+    soil: "soilAlerts",
+    fertilizer: "fertilizerAlerts",
+    weather: "weatherAlerts",
+    harvest: "harvestAlerts",
+    maintenance: "maintenanceAlerts"
+};
+
+const cultivationKeys = [
+
+    "sunflowerSunlightHistory",
+
+    "sunflowerDiseaseHistory",
+
+    "sunflowerWateringAssessments",
+
+    "sunflowerWateringHistory",
+
+    "sunflowerWateringSchedules",
+
+    "sunflowerMaintenanceTasks",
+
+    "sunflowerCareHistory",
+
+    "sunflowerCareTasks",
+
+    "sunflowerSeedHistory",
+
+    "sunflowerFavouriteSeeds",
+
+    "sunflowerPlantingPlans",
+
+    "sunflowerSoilHistory",
+
+    "sunflowerFertilizerHistory",
+
+    "sunflowerWeatherHistory",
+
+    "sunflowerHarvestHistory",
+
+    "sunflowerYieldHistory",
+
+    "sunflowerSeedInventory",
+
+    "sunflowerNotifications",
+
+    "sunflowerReminders",
+
+    "sunflowerProcessedNotifications"
+
+];
+
+const activityKeys = cultivationKeys.filter(
+
+    key => key !== "sunflowerFavouriteSeeds" &&
+
+        key !== "sunflowerProcessedNotifications"
+
+).concat("sunflowerChatHistory");
+
+const backupKeys = [
+
+    ...cultivationKeys,
+
+    SETTINGS_KEY,
+
+    NOTIFICATION_KEY,
+
+    CHAT_KEY
+
+];
+
+let baseline = "";
+
+let dirty = false;
+
+// STORAGE HELPERS
+
+function readStorage(key,fallback) {
+
+    try {
+
+        const raw = localStorage.getItem(key);
+
+        return raw === null
+            ? fallback
+            : JSON.parse(raw);
+
+    } catch {
+
+        return fallback;
+
+    }
+
 }
 
-    window.onload = function() {
-        const settings = JSON.parse(
-            localStorage.getItem("sunflowerSettings")
+function readObject(key) {
+
+    const data = readStorage(key,{});
+
+    return data &&
+        typeof data === "object" &&
+        !Array.isArray(data)
+        ? data
+        : {};
+
+}
+
+function readArray(key) {
+
+    const data = readStorage(key,[]);
+
+    return Array.isArray(data)
+        ? data
+        : [];
+
+}
+
+function getSession() {
+
+    try {
+
+        const accountStorage =
+            window.SunflowerAccountStorage;
+
+        if (
+            !accountStorage ||
+            typeof accountStorage.hasValidSession !== "function" ||
+            !accountStorage.hasValidSession()
+        ) {
+
+            get("settingsMain").hidden = true;
+
+            document.documentElement.style.visibility = "hidden";
+
+            window.location.replace("login.html");
+
+            return null;
+        }
+
+        return accountStorage.getCurrentAccount();
+
+    } catch {
+
+        get("settingsMain").hidden = true;
+
+        document.documentElement.style.visibility = "hidden";
+
+        window.location.replace("login.html");
+
+        return null;
+    }
+}
+if (!getSession()) return;
+
+// POPUP HELPERS
+
+function notify(title,message,icon = "success") {
+
+    if (typeof Swal !== "undefined") {
+
+        Swal.fire({
+
+            titleText: title,
+
+            text: message,
+
+            icon: icon,
+
+            background: "#1e293b",
+
+            color: "#ffffff",
+
+            confirmButtonColor: "#ca8a04"
+
+        });
+
+    } else {
+
+        alert(title + "\n" + message);
+
+    }
+
+}
+
+async function confirmAction(title,message,buttonText) {
+
+    if (typeof Swal !== "undefined") {
+
+        const result = await Swal.fire({
+
+            titleText: title,
+
+            text: message,
+
+            icon: "warning",
+
+            showCancelButton: true,
+
+            confirmButtonText: buttonText,
+
+            confirmButtonColor: "#ca8a04",
+
+            background: "#1e293b",
+
+            color: "#ffffff"
+
+        });
+
+        return result.isConfirmed;
+
+    }
+
+    return confirm(message);
+
+}
+
+// DEFAULT SETTINGS
+
+function defaultSettings() {
+
+    const session = getSession();
+
+    return {
+
+        username: session
+            ? session.name || ""
+            : "",
+
+        temperature: "Celsius",
+
+        notifications: true,
+
+        reminders: true,
+
+        chatContext: true,
+
+        modulePreferences: {
+
+            sunlight: true,
+
+            disease: true,
+
+            soil: true,
+
+            fertilizer: true,
+
+            weather: true,
+
+           harvest: true,
+maintenance: true
+
+        }
+
+    };
+
+}
+
+// LOAD ACCOUNT INFORMATION
+
+function renderAccount() {
+
+    const session = getSession();
+
+    if (!session) return;
+
+    const name = session.name || "Sunflower User";
+
+    get("accountName").textContent = name;
+
+    get("accountEmail").value = session.email;
+
+    get("accountEmailText").textContent =
+        session.email;
+
+    get("accountRole").textContent =
+
+        session.role === "admin"
+
+            ? "Administrator"
+
+            : "Regular User";
+
+    get("adminLink").hidden =
+        session.role !== "admin";
+
+    const initials = String(name)
+
+        .trim()
+
+        .split(/\s+/)
+
+        .slice(0,2)
+
+        .map(word => word.charAt(0))
+
+        .join("")
+
+        .toUpperCase();
+
+    get("accountAvatar").textContent =
+        initials || "U";
+
+}
+
+// FORM VALUES
+
+function getFormSettings() {
+
+    const modulePreferences = {};
+
+    Object.entries(categories).forEach(
+
+        ([category,id]) => {
+
+            modulePreferences[category] =
+                get(id).checked;
+
+        }
+
+    );
+
+    return {
+
+        username: get("username").value.trim(),
+
+        temperature:
+
+            get("temperature").value === "Fahrenheit"
+
+                ? "Fahrenheit"
+
+                : "Celsius",
+
+        notifications:
+            get("notifications").checked,
+
+        reminders:
+            get("reminders").checked,
+
+        chatContext:
+            get("chatContext").checked,
+
+        modulePreferences
+
+    };
+
+}
+
+function applySettings(settings) {
+
+    get("username").value =
+        settings.username || "";
+
+    get("temperature").value =
+
+        settings.temperature === "Fahrenheit"
+
+            ? "Fahrenheit"
+
+            : "Celsius";
+
+    get("notifications").checked =
+        settings.notifications !== false;
+
+    get("reminders").checked =
+        settings.reminders !== false;
+
+    get("chatContext").checked =
+        settings.chatContext !== false;
+
+    Object.entries(categories).forEach(
+
+        ([category,id]) => {
+
+            get(id).checked =
+
+                settings.modulePreferences[category]
+
+                    !== false;
+
+        }
+
+    );
+
+    updatePreview();
+
+}
+
+// LOAD SAVED SETTINGS
+
+function loadSettings() {
+
+    const defaults = defaultSettings();
+
+    const saved = readObject(SETTINGS_KEY);
+
+    const notificationSettings =
+        readObject(NOTIFICATION_KEY);
+
+    const masterEnabled =
+        saved.notifications !== false;
+
+    const modulePreferences = {};
+
+    Object.keys(categories).forEach(category => {
+
+        if (!masterEnabled &&
+            saved.modulePreferences &&
+            typeof saved.modulePreferences[category]
+                === "boolean") {
+
+            modulePreferences[category] =
+                saved.modulePreferences[category];
+
+        } else {
+
+            modulePreferences[category] =
+
+                typeof notificationSettings[category]
+                    === "boolean"
+
+                    ? notificationSettings[category]
+
+                    : true;
+
+        }
+
+    });
+
+    const settings = {
+
+        ...defaults,
+
+        username:
+
+            typeof saved.username === "string"
+
+                ? saved.username
+
+                : defaults.username,
+
+        temperature:
+
+            saved.temperature === "Fahrenheit"
+
+                ? "Fahrenheit"
+
+                : "Celsius",
+
+        notifications: masterEnabled,
+
+        reminders: saved.reminders !== false,
+
+        chatContext:
+
+            saved.chatContext !== false,
+
+        modulePreferences
+
+    };
+
+    applySettings(settings);
+
+    baseline = JSON.stringify(getFormSettings());
+
+    dirty = false;
+
+    setStatus("All settings are up to date.");
+
+}
+
+// LIVE PREVIEW
+
+function updatePreview() {
+
+    const settings = getFormSettings();
+
+    const enabled = settings.notifications
+
+        ? Object.values(
+            settings.modulePreferences
+        ).filter(Boolean).length
+
+        : 0;
+
+    get("enabledModules").textContent =
+        enabled + " / " + Object.keys(categories).length;
+
+    const fahrenheit =
+        settings.temperature === "Fahrenheit";
+
+    get("temperatureStat").textContent =
+
+        fahrenheit ? "°F" : "°C";
+
+    get("temperaturePreview").textContent =
+
+        fahrenheit ? "86°F" : "30°C";
+
+    get("chatStat").textContent =
+
+        settings.chatContext ? "ON" : "OFF";
+
+    Object.values(categories).forEach(id => {
+
+        get(id).disabled =
+            !settings.notifications;
+
+    });
+
+    get("enableAllAlerts").disabled =
+        !settings.notifications;
+
+    get("disableAllAlerts").disabled =
+        !settings.notifications;
+
+}
+
+function setStatus(message,type = "") {
+
+    const status = get("saveStatus");
+
+    status.textContent = message;
+
+    status.className =
+
+        "save-status" +
+
+        (type ? " " + type : "");
+
+}
+
+function checkChanges() {
+
+    updatePreview();
+
+    dirty =
+
+        JSON.stringify(getFormSettings()) !== baseline;
+
+    setStatus(
+
+        dirty
+
+            ? "⚠ You have unsaved changes."
+
+            : "All settings are up to date.",
+
+        dirty ? "unsaved" : ""
+
+    );
+
+}
+
+// SAVE ALL SETTINGS
+
+function saveSettings(showPopup = true) {
+
+    if (!getSession()) return false;
+
+    const settings = getFormSettings();
+
+    if (settings.username.length > 80) {
+
+        notify(
+
+            "Invalid Display Name",
+
+            "Display name must not exceed 80 characters.",
+
+            "warning"
+
         );
 
-        if (settings) {
-            document.getElementById("username").value = settings.username || "";
-            document.getElementById("temperature").value = settings.temperature || "Celsius";
-            document.getElementById("notifications").checked = settings.notifications;
-            document.getElementById("reminders").checked = settings.reminders;
-        }
+        return false;
+
+    }
+
+    const notificationSettings = {
+
+        ...readObject(NOTIFICATION_KEY)
+
     };
+
+    Object.keys(categories).forEach(category => {
+
+        notificationSettings[category] =
+
+            settings.notifications &&
+
+            settings.modulePreferences[category];
+
+    });
+
+    const savedSettings = {
+
+        ...readObject(SETTINGS_KEY),
+
+        username: settings.username,
+
+        temperature: settings.temperature,
+
+        notifications: settings.notifications,
+
+        reminders: settings.reminders,
+chatContext: settings.chatContext,
+        modulePreferences:
+            settings.modulePreferences,
+
+        updatedAt: new Date().toISOString()
+
+    };
+
+    const writes = [
+
+    [
+        SETTINGS_KEY,
+        JSON.stringify(savedSettings)
+    ],
+
+    [
+        NOTIFICATION_KEY,
+        JSON.stringify(notificationSettings)
+    ]
+
+];
+
+    const previousValues = [];
+
+    try {
+
+        writes.forEach(([key]) => {
+
+            previousValues.push([
+
+                key,
+
+                localStorage.getItem(key)
+
+            ]);
+
+        });
+
+        writes.forEach(([key,value]) => {
+
+            localStorage.setItem(key,value);
+
+        });
+
+    } catch {
+
+        let rollbackFailed = false;
+
+        previousValues.forEach(([key,value]) => {
+
+            try {
+
+                if (value === null) {
+
+                    localStorage.removeItem(key);
+
+                } else {
+
+                    localStorage.setItem(key,value);
+
+                }
+
+            } catch {
+
+                rollbackFailed = true;
+
+            }
+
+        });
+
+        setStatus(
+
+            rollbackFailed
+
+                ? "Save failed. Some preferences may have changed."
+
+                : "Unable to save settings.",
+
+            "error"
+
+        );
+
+        notify(
+
+            "Storage Error",
+
+            "Unable to save all preferences. Please reload and check your settings.",
+
+            "error"
+
+        );
+
+        return false;
+
+    }
+
+    baseline = JSON.stringify(getFormSettings());
+
+    dirty = false;
+
+    setStatus(
+
+        "✓ Settings saved successfully at " +
+
+        new Date().toLocaleString()
+
+    );
+
+    renderStorage();
+
+    if (showPopup) {
+
+        notify(
+
+            "Settings Saved",
+
+            "Your system preferences have been updated successfully."
+
+        );
+
+    }
+
+    return true;
+
+}
+
+// RESTORE DEFAULT SETTINGS
+
+async function restoreDefaults() {
+
+    if (!getSession()) return;
+
+    const confirmed = await confirmAction(
+
+        "Restore Default Settings?",
+
+        "This will reset system preferences without deleting accounts or cultivation records.",
+
+        "Restore Defaults"
+
+    );
+
+    if (!confirmed || !getSession()) return;
+
+    applySettings(defaultSettings());
+
+    checkChanges();
+
+    if (saveSettings(false)) {
+
+        notify(
+
+            "Default Settings Restored",
+
+            "System preferences have been reset. Your saved records remain unchanged."
+
+        );
+
+    }
+
+}
+
+// DISCARD UNSAVED CHANGES
+
+async function discardChanges() {
+
+    if (!dirty) {
+
+        notify(
+
+            "No Unsaved Changes",
+
+            "Your current settings are already saved.",
+
+            "info"
+
+        );
+
+        return;
+
+    }
+
+    const confirmed = await confirmAction(
+
+        "Discard Changes?",
+
+        "Unsaved preferences will be replaced by the last saved settings.",
+
+        "Discard Changes"
+
+    );
+
+    if (!confirmed) return;
+
+    loadSettings();
+
+}
+
+// STORAGE SIZE HELPERS
+
+function formatSize(bytes) {
+
+    if (bytes < 1024) {
+
+        return bytes + " B";
+
+    }
+
+    if (bytes < 1024 * 1024) {
+
+        return (bytes / 1024).toFixed(2) + " KB";
+
+    }
+
+    return (
+
+        bytes / (1024 * 1024)
+
+    ).toFixed(2) + " MB";
+
+}
+
+function storageCategory(key) {
+
+    if (
+
+        key === "sunflowerUsers" ||
+
+        key === "sunflowerCurrentUser" ||
+
+        key.startsWith("sunflowerPicture_") ||
+
+        /profile|avatar|account/i.test(key)
+
+    ) {
+
+        return "Account & Profile Data";
+
+    }
+
+    if (
+
+        key === SETTINGS_KEY ||
+
+        key === NOTIFICATION_KEY ||
+
+        key === CHAT_KEY ||
+
+        key === BACKUP_KEY
+
+    ) {
+
+        return "System Preferences";
+
+    }
+
+    if (key === "sunflowerChatHistory") {
+
+        return "Chat Conversations";
+
+    }
+
+    if (
+
+        key === "sunflowerNotifications" ||
+
+        key === "sunflowerReminders" ||
+
+        key === "sunflowerProcessedNotifications"
+
+    ) {
+
+        return "Notifications & Reminders";
+
+    }
+
+    if (cultivationKeys.includes(key)) {
+
+        return "Cultivation Records";
+
+    }
+
+    return "Other System Data";
+
+}
+function collectStorage() {
+
+    const accountStorage =
+        window.SunflowerAccountStorage;
+
+    if (!getSession()) {
+        throw new Error("Invalid account session.");
+    }
+
+    const groups = {};
+
+    let totalBytes = 0;
+    let totalKeys = 0;
+
+    const supportedKeys =
+        accountStorage.getSupportedKeys();
+
+    supportedKeys.forEach(key => {
+
+        const value = accountStorage.getItem(key);
+
+        if (value === null) return;
+
+        const scopedKey =
+            accountStorage.getScopedKey(key);
+
+        const bytes =
+            (scopedKey.length + value.length) * 2;
+
+        const category = storageCategory(key);
+
+        if (!groups[category]) {
+
+            groups[category] = {
+                keys: 0,
+                bytes: 0
+            };
+        }
+
+        groups[category].keys++;
+
+        groups[category].bytes += bytes;
+
+        totalKeys++;
+
+        totalBytes += bytes;
+
+    });
+
+    const totalRecords = activityKeys.reduce(
+
+        (sum,key) =>
+            sum + readArray(key).length,
+
+        0
+    );
+
+    return {
+        groups,
+        totalBytes,
+        totalKeys,
+        totalRecords
+    };
+}
+
+function element(tag,className,text) {
+
+    const node = document.createElement(tag);
+
+    if (className) node.className = className;
+
+    if (text !== undefined) {
+
+        node.textContent = text;
+
+    }
+
+    return node;
+
+}
+
+// RENDER STORAGE OVERVIEW
+
+function renderStorage() {
+
+    let data;
+
+    try {
+
+        data = collectStorage();
+
+    } catch {
+
+        get("storageStat").textContent =
+
+            "Unavailable";
+
+        return;
+
+    }
+
+    get("storageStat").textContent =
+
+        formatSize(data.totalBytes);
+
+    get("dataSize").textContent =
+
+        formatSize(data.totalBytes);
+
+    get("storageKeys").textContent =
+
+        data.totalKeys;
+
+    get("storedRecords").textContent =
+
+        data.totalRecords;
+
+    const chart = get("storageChart");
+
+    const table = get("storageTable");
+
+    chart.replaceChildren();
+
+    table.replaceChildren();
+
+    const entries = Object.entries(data.groups)
+
+        .sort((a,b) => b[1].bytes - a[1].bytes);
+
+    if (!entries.length) {
+
+        chart.appendChild(element(
+
+            "p",
+
+            "small",
+
+            "No account data available."
+
+        ));
+
+    }
+
+    entries.forEach(([name,group]) => {
+
+        const percentage = data.totalBytes
+
+            ? group.bytes / data.totalBytes * 100
+
+            : 0;
+
+        const row = element(
+
+            "div",
+
+            "storage-row"
+
+        );
+
+        const label = element(
+
+            "div",
+
+            "storage-label"
+
+        );
+
+        label.append(
+
+            element("span","",name),
+
+            element(
+
+                "strong",
+
+                "",
+
+                formatSize(group.bytes) +
+
+                " (" + percentage.toFixed(1) + "%)"
+
+            )
+
+        );
+
+        const track = element(
+
+            "div",
+
+            "storage-track"
+
+        );
+
+        const fill = element(
+
+            "div",
+
+            "storage-fill"
+
+        );
+
+        fill.style.width = percentage + "%";
+
+        track.appendChild(fill);
+
+        row.append(label,track);
+
+        chart.appendChild(row);
+
+        const tableRow = element("tr");
+
+        tableRow.append(
+
+            element("td","",name),
+
+            element("td","",group.keys),
+
+            element(
+
+                "td",
+
+                "",
+
+                formatSize(group.bytes)
+
+            )
+
+        );
+
+        table.appendChild(tableRow);
+
+    });
+
+    get("wateringScheduleCount").textContent =
+
+        readArray("sunflowerWateringSchedules")
+
+            .filter(item => item && !item.completed)
+
+            .length;
+
+    get("maintenanceTaskCount").textContent =
+
+        readArray("sunflowerMaintenanceTasks")
+
+            .filter(item => item && !item.completed)
+
+            .length;
+
+    get("chatMessageCount").textContent =
+
+        readArray("sunflowerChatHistory").length;
+
+    const lastBackup = readStorage(
+
+        BACKUP_KEY,
+
+        null
+
+    );
+
+    const backupDate = new Date(lastBackup);
+
+    get("lastBackup").textContent =
+
+        lastBackup &&
+
+        Number.isFinite(backupDate.getTime())
+
+            ? "Last backup requested: " +
+
+                backupDate.toLocaleString()
+
+            : "No backup download recorded.";
+
+}
+
+// DOWNLOAD HELPER
+async function clearMyAccountData() {
+
+    const account = getSession();
+
+    if (!account) return;
+
+    const email = get("clearAccountEmail")
+        .value.trim().toLowerCase();
+
+    if (email !== account.email.toLowerCase()) {
+
+        notify(
+            "Confirmation Required",
+            "Please enter your registered email correctly.",
+            "warning"
+        );
+
+        return;
+    }
+
+    const confirmed = await confirmAction(
+
+        "Permanently Clear Account Data?",
+
+        "All supported records and preferences belonging to your account will be deleted. This action cannot be undone.",
+
+        "Permanently Delete"
+    );
+
+    if (!confirmed) return;
+
+    const currentAccount = getSession();
+
+    if (
+        !currentAccount ||
+        currentAccount.email !== account.email
+    ) {
+        return;
+    }
+
+    const button = get("clearAccountData");
+
+    button.disabled = true;
+
+    try {
+
+        const accountStorage =
+            window.SunflowerAccountStorage;
+
+        const engine =
+            window.SunflowerNotificationEngine;
+
+        if (engine && typeof engine.stop === "function") {
+            engine.stop();
+        }
+
+        accountStorage.clearAccountData({
+
+            confirmed: true,
+
+            email: currentAccount.email,
+
+            keys: accountStorage.getSupportedKeys()
+
+        });
+
+        localStorage.removeItem(BACKUP_KEY);
+
+        get("clearAccountEmail").value = "";
+
+        loadSettings();
+
+        renderStorage();
+
+        notify(
+
+            "Account Data Cleared",
+
+            "Your supported account records and preferences have been removed.",
+
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        notify(
+
+            "Data Deletion Error",
+
+            "Unable to complete data deletion. Refresh the page and check your remaining records.",
+
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+}
+
+get("clearAccountData").addEventListener(
+    "click",
+    clearMyAccountData
+);
+// DOWNLOAD Account Data Backup
+async function downloadBackup() {
+
+    const account = getSession();
+
+    if (!account) return;
+
+    if (dirty) {
+
+        notify(
+            "Unsaved Settings",
+            "Please save or discard your changes before exporting.",
+            "warning"
+        );
+
+        return;
+    }
+
+    const confirmed = await confirmAction(
+
+        "Download Account Backup?",
+
+        "This backup contains your account records, preferences and chat history. Keep the exported file private.",
+
+        "Download Backup"
+    );
+
+    if (!confirmed) return;
+
+    const currentAccount = getSession();
+
+    if (
+        !currentAccount ||
+        currentAccount.email !== account.email ||
+        dirty
+    ) {
+        return;
+    }
+
+    try {
+
+        const accountStorage =
+            window.SunflowerAccountStorage;
+
+        accountStorage.downloadBackup();
+
+try {
+
+    localStorage.setItem(
+        BACKUP_KEY,
+        JSON.stringify(
+            new Date().toISOString()
+        )
+    );
+
+} catch (error) {
+
+    console.warn(
+        "Unable to save backup timestamp.",
+        error
+    );
+}
+        renderStorage();
+
+        notify(
+            "Backup Download Requested",
+            "Your account backup has been prepared."
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        notify(
+            "Backup Error",
+            "Unable to download your account backup.",
+            "error"
+        );
+
+    }
+
+}
+function dateFilename() {
+
+    return new Date().toISOString().slice(0, 10);
+
+}
+
+function downloadFile(content, filename, type) {
+
+    const blob = new Blob([content], { type });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = filename;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+}
+async function restoreAccountBackup() {
+
+    const account = getSession();
+
+    if (!account) return;
+
+    if (dirty) {
+
+        notify(
+            "Unsaved Settings",
+            "Save or discard your changes before restoring.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+    const input = get("restoreFile");
+    const file = input.files[0];
+    const button = get("restoreBackup");
+
+    if (!file) {
+
+        notify(
+            "Backup Required",
+            "Please select a JSON backup file.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+    if (
+        !file.name.toLowerCase().endsWith(".json") ||
+        file.size > 20 * 1024 * 1024
+    ) {
+
+        notify(
+            "Invalid Backup",
+            "Select a JSON backup smaller than 20 MB.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+    button.disabled = true;
+
+    let restored = false;
+
+    try {
+
+        const backup = JSON.parse(await file.text());
+
+        const accountStorage =
+            window.SunflowerAccountStorage;
+
+        const entries =
+            accountStorage.validateAccountBackup(backup);
+
+        const confirmed = await confirmAction(
+
+            "Restore Account Backup?",
+
+            "This will replace " + entries.length +
+            " matching storage groups in your current account. " +
+            "Close other system tabs before continuing.",
+
+            "Restore Data"
+
+        );
+
+        if (!confirmed) return;
+
+        const currentAccount = getSession();
+
+        if (
+            !currentAccount ||
+            currentAccount.email !== account.email ||
+            dirty
+        ) {
+
+            return;
+
+        }
+
+        const result = accountStorage.restoreAccountData(
+
+            backup,
+
+            { confirmed: true }
+
+        );
+
+        restored = true;
+
+        input.value = "";
+
+        loadSettings();
+
+        renderStorage();
+
+        notify(
+
+            "Backup Restored",
+
+            result.restored +
+            " storage groups restored successfully."
+
+        );
+
+    } catch (error) {
+
+        notify(
+
+            restored
+                ? "Refresh Required"
+                : "Restore Error",
+
+            restored
+                ? "Data was restored. Reload the page to refresh the display."
+                : error.message || "Unable to restore backup.",
+
+            restored ? "warning" : "error"
+
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+get("restoreBackup").addEventListener(
+
+    "click",
+
+    restoreAccountBackup
+
+);
+// DOWNLOAD STORAGE SUMMARY
+
+function downloadStorageSummary() {
+
+    if (!getSession()) return;
+
+    try {
+
+        const data = collectStorage();
+
+        const lines = [
+
+            "SMART SUNFLOWER CARE SYSTEM",
+
+            "LOCAL STORAGE SUMMARY",
+
+            "====================================",
+
+            "",
+
+            "Generated: " +
+
+                new Date().toLocaleString(),
+
+            "",
+
+            "Account Storage Keys: " +
+
+                data.totalKeys,
+
+            "Saved activity records: " +
+
+                data.totalRecords,
+
+            "Estimated Account Data Size: " +
+
+                formatSize(data.totalBytes),
+
+            "",
+
+            "Account Storage Distribution",
+
+            ""
+
+        ];
+
+        Object.entries(data.groups).forEach(
+
+            ([name,group]) => {
+
+                lines.push(
+
+                    name + ": " +
+
+                    group.keys + " keys | " +
+
+                    formatSize(group.bytes)
+
+                );
+
+            }
+
+        );
+
+        lines.push(
+
+            "",
+
+            "Storage values are approximate.",
+
+            "This summary does not contain account",
+
+            "passwords or individual record contents.",
+
+            "Data is stored in the current browser."
+
+        );
+
+        downloadFile(
+
+            lines.join("\n"),
+
+            "sunflower-storage-summary-" +
+
+                dateFilename() + ".txt",
+
+            "text/plain;charset=utf-8"
+
+        );
+
+    } catch {
+
+        notify(
+
+            "Export Error",
+
+            "Unable to prepare the storage summary.",
+
+            "error"
+
+        );
+
+    }
+
+}
+
+// EVENT LISTENERS
+
+const preferenceInputs = [
+
+    "username",
+
+    "temperature",
+
+    "notifications",
+
+    "reminders",
+
+    "chatContext",
+
+    ...Object.values(categories)
+
+];
+
+preferenceInputs.forEach(id => {
+
+    get(id).addEventListener(
+
+        "input",
+
+        checkChanges
+
+    );
+
+    get(id).addEventListener(
+
+        "change",
+
+        checkChanges
+
+    );
+
+});
+
+get("enableAllAlerts").addEventListener(
+
+    "click",
+
+    function() {
+
+        Object.values(categories).forEach(id => {
+
+            get(id).checked = true;
+
+        });
+
+        checkChanges();
+
+    }
+
+);
+
+get("disableAllAlerts").addEventListener(
+
+    "click",
+
+    function() {
+
+        Object.values(categories).forEach(id => {
+
+            get(id).checked = false;
+
+        });
+
+        checkChanges();
+
+    }
+
+);
+
+get("saveButton").addEventListener(
+
+    "click",
+
+    () => saveSettings()
+
+);
+
+get("heroSave").addEventListener(
+
+    "click",
+
+    () => saveSettings()
+
+);
+
+get("resetButton").addEventListener(
+
+    "click",
+
+    restoreDefaults
+
+);
+
+get("heroReset").addEventListener(
+
+    "click",
+
+    restoreDefaults
+
+);
+
+get("discardButton").addEventListener(
+
+    "click",
+
+    discardChanges
+
+);
+
+get("refreshStorage").addEventListener(
+
+    "click",
+
+    function() {
+
+        if (!getSession()) return;
+
+        renderStorage();
+
+        notify(
+
+            "Storage Overview Updated",
+
+            "The estimated local storage statistics have been refreshed."
+
+        );
+
+    }
+
+);
+
+get("downloadBackup").addEventListener(
+
+    "click",
+
+    downloadBackup
+
+);
+
+get("downloadSummary").addEventListener(
+
+    "click",
+
+    downloadStorageSummary
+
+);
+
+window.addEventListener(
+
+    "beforeunload",
+
+    function(event) {
+
+        if (!dirty) return;
+
+        event.preventDefault();
+
+        event.returnValue = "";
+
+    }
+
+);
+
+window.addEventListener("storage",event => {
+
+    if (!getSession()) return;
+
+    renderAccount();
+
+    renderStorage();
+
+    if (
+
+        event.key === null ||
+
+        event.key === SETTINGS_KEY ||
+
+        event.key === NOTIFICATION_KEY ||
+
+        event.key === CHAT_KEY
+
+    ) {
+
+        if (!dirty) {
+
+            loadSettings();
+
+        } else {
+
+            setStatus(
+
+                "Settings changed in another tab. Saving here may overwrite those preferences.",
+
+                "unsaved"
+
+            );
+
+        }
+
+    }
+
+});
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    function() {
+
+        if (!document.hidden && getSession()) {
+
+            renderAccount();
+
+            renderStorage();
+
+            if (!dirty) {
+
+                loadSettings();
+
+            }
+
+        }
+
+    }
+
+);
+// AUTOMATIC ACCOUNT DATA REFRESH
+
+function refreshAccountData() {
+
+    if (document.hidden) return;
+
+    if (!getSession()) return;
+
+    renderAccount();
+
+    renderStorage();
+}
+
+window.addEventListener(
+    "sunflowerAccountDataUpdated",
+    refreshAccountData
+);
+
+window.addEventListener(
+    "sunflowerAccountSessionUpdated",
+    refreshAccountData
+);
+
+window.addEventListener(
+    "pageshow",
+    refreshAccountData
+);
+
+setInterval(
+    refreshAccountData,
+    3000
+);
+// INITIALIZE SETTINGS PAGE
+
+renderAccount();
+
+loadSettings();
+
+renderStorage();
+
+})();
+
 </script>
+
+<script src="navigation.js"></script>
 
 </body>
 </html>

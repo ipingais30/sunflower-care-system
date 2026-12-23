@@ -1,157 +1,2397 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Smart Sunflower Care</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #101827;
-            font-family: Arial, sans-serif;
-            color: white;
-        }
 
-        .login-container {
-            width: 90%;
-            max-width: 400px;
-            padding: 35px;
-            background: #1c293b;
-            border-radius: 18px;
-            box-sizing: border-box;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .login-container h1 {
-            color: #f5c542;
-            text-align: center;
-            margin-bottom: 10px;
-        }
+<title>Login | Smart Sunflower Care</title>
 
-        .login-container p {
-            text-align: center;
-            color: #cbd5e1;
-            margin-bottom: 25px;
-        }
+<style>
 
-        .login-container label {
-            display: block;
-            margin: 15px 0 8px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .login-container input {
-            width: 100%;
-            padding: 12px;
-            box-sizing: border-box;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            background: #101827;
-            color: white;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        .login-container button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 22px;
-            border: none;
-            border-radius: 8px;
-            background: #f5c542;
-            color: #101827;
-            font-weight: bold;
-            cursor: pointer;
-        }
+[hidden] {
+    display: none !important;
+}
 
-        .login-container button:hover {
-            background: #ffd95c;
-        }
+.login-header {
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        .login-container a {
-            color: #f5c542;
-            text-decoration: none;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
 
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-        }
-    </style>
+.brand-icon {
+    font-size: 40px;
+}
+
+.brand-title {
+    color: #facc15;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.brand-label {
+    color: #94a3b8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+.header-link {
+    color: #facc15;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+.login-hero {
+    background: linear-gradient(120deg,#1e293b,#164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.hero-icon {
+    font-size: 48px;
+}
+
+.page-label {
+    color: #facc15;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.login-hero h1 {
+    color: #facc15;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.login-hero p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    max-width: 800px;
+}
+
+.login-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.panel h2 {
+    color: #facc15;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.description {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.muted {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.welcome-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+.form-field {
+    margin-top: 25px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.form-input {
+    width: 100%;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 15px;
+}
+
+.form-input:focus {
+    outline: 1px solid #facc15;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper .form-input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #334155;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #facc15;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 22px 0;
+    font-size: 13px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.remember-option input {
+    accent-color: #facc15;
+    width: 16px;
+    height: 16px;
+}
+
+.text-link {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.action-btn {
+    display: inline-block;
+    width: 100%;
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.action-btn:hover {
+    background: #eab308;
+}
+
+.action-btn.secondary {
+    background: #334155;
+    color: white;
+}
+
+.action-btn.secondary:hover {
+    background: #475569;
+}
+
+.action-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.signup-section {
+    text-align: center;
+    border-top: 1px solid #334155;
+    margin-top: 25px;
+    padding-top: 22px;
+}
+
+.signup-section p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.status-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 22px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 13px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #334155;
+}
+
+.status-row:first-child {
+    padding-top: 0;
+}
+
+.status-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.status-row span:first-child {
+    color: #94a3b8;
+}
+
+.status-row span:last-child {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.warning-notice {
+    background: #422006;
+    border: 1px solid #a16207;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.error-notice {
+    background: #450a0a;
+    border: 1px solid #991b1b;
+    color: #fecaca;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.success-notice {
+    background: #052e16;
+    border: 1px solid #166534;
+    color: #bbf7d0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.session-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.system-intro {
+    background: linear-gradient(145deg,#1e293b,#164e63);
+}
+
+.system-intro h2 {
+    font-size: 28px;
+    line-height: 1.4;
+}
+
+.sunflower-art {
+    position: relative;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 15px;
+    background: radial-gradient(circle,#365314,#0f172a 75%);
+    margin: 25px 0;
+}
+
+.sunflower-art span {
+    font-size: 115px;
+}
+
+.sunflower-art::before,
+.sunflower-art::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(250,204,21,.15);
+    border-radius: 50%;
+}
+
+.sunflower-art::after {
+    width: 230px;
+    height: 230px;
+}
+
+.system-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.system-stat {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.system-stat strong {
+    display: block;
+    color: #facc15;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.system-stat span {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.feature-item:last-child {
+    border-bottom: none;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: #0f172a;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.feature-content h3 {
+    color: #facc15;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.feature-content p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.role-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.role-card h3 {
+    color: #facc15;
+    font-size: 16px;
+}
+
+.role-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.role-icon {
+    font-size: 30px;
+}
+
+details {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+summary {
+    color: #facc15;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+details p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.login-footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+.swal2-popup {
+    background: #1e293b !important;
+    color: white !important;
+}
+
+.swal2-container {
+    z-index: 99999 !important;
+}
+
+@media(max-width:900px) {
+
+    .login-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .login-main {
+        padding: 15px;
+    }
+
+    .login-header {
+        padding: 18px;
+    }
+
+    .login-hero {
+        padding: 24px;
+    }
+
+    .login-hero h1 {
+        font-size: 28px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+}
+
+@media(max-width:400px) {
+
+    .role-grid,
+    .session-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .system-stat strong {
+        font-size: 22px;
+    }
+
+    .system-stat {
+        padding: 15px 6px;
+    }
+
+}
+
+</style>
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="popup.js"></script>
+
 </head>
 
 <body>
 
-    <div class="login-container">
-        <h1>🌻 Welcome Back</h1>
-        <p>Smart Sunflower Care and Seed Monitoring System</p>
+<header class="login-header">
 
-        <form id="loginForm">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="Enter your email" required>
+    <div class="brand">
 
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Enter your password" required>
+        <div class="brand-icon">🌻</div>
 
-            <button type="submit">Login</button>
-        </form>
-<a href="forgot-password.html"
-   style="display: block; text-align: center;
-   margin-top: 15px; color: #f5c542;
-   text-decoration: none;">
-    Forgot Password?
-</a>
-        <p>Don't have an account?
-            <a href="signup.html">Sign Up</a>
-        </p>
+        <div>
 
-        <a href="index.html" class="back-link">← Back to Home</a>
+            <div class="brand-title">
+                Smart Sunflower Care
+            </div>
+
+            <div class="brand-label">
+                GARDEN INTELLIGENCE
+            </div>
+
+        </div>
+
     </div>
 
+    <a href="signup.html" class="header-link">
+
+        Create Account →
+
+    </a>
+
+</header>
+
+<main class="login-main">
+
+    <!-- HERO BANNER -->
+
+    <section class="login-hero">
+
+        <div class="hero-icon">🌻🔐</div>
+
+        <div class="page-label">
+            INTELLIGENT CULTIVATION & ACCOUNT ACCESS
+        </div>
+
+        <h1>Welcome to Smart Sunflower Care</h1>
+
+        <p>
+
+            Your intelligent cultivation companion for
+            sunflower planting, maintenance, environmental
+            risk advisory, seed management and harvesting.
+
+            Sign in to access your cultivation dashboard.
+
+        </p>
+
+    </section>
+
+    <div class="login-layout">
+
+        <!-- LOGIN COLUMN -->
+
+        <div>
+
+            <section class="panel">
+
+                <div class="welcome-icon">🔐</div>
+
+                <div class="page-label">
+                    ACCOUNT AUTHENTICATION
+                </div>
+
+                <h2>Welcome Back!</h2>
+
+                <p class="description">
+
+                    Enter your registered email address
+                    and password to access the system.
+
+                </p>
+
+                <!-- EXISTING SESSION -->
+
+                <div id="existingSession"
+                    class="success-notice"
+                    hidden>
+
+                    <strong>
+                        ✓ Existing Login Session
+                    </strong>
+
+                    <p id="sessionMessage"></p>
+
+                    <div class="session-buttons">
+
+                        <a href="index.html"
+                            class="action-btn">
+
+                            Continue
+
+                        </a>
+
+                        <button type="button"
+                            id="switchAccount"
+                            class="action-btn secondary">
+
+                            Switch Account
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- LOGIN FORM -->
+
+                <form id="loginForm">
+
+                    <div class="form-field">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                            id="email"
+                            class="form-input"
+                            autocomplete="username"
+                            placeholder="Enter your email address"
+                            maxlength="254"
+                            required>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input type="password"
+                                id="password"
+                                class="form-input"
+                                autocomplete="current-password"
+                                placeholder="Enter your password"
+                                required>
+
+                            <button type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="login-options">
+
+                        <label class="remember-option">
+
+                            <input type="checkbox"
+                                id="rememberEmail">
+
+                            Remember email
+
+                        </label>
+
+                        <a href="forgot-password.html"
+                            class="text-link">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
+                    <button type="submit"
+                        id="loginButton"
+                        class="action-btn">
+
+                        🔑 Sign In
+
+                    </button>
+
+                    <div id="loginError"
+                        class="error-notice"
+                        role="alert"
+                        hidden></div>
+
+                </form>
+
+                <div class="signup-section">
+
+                    <p>
+
+                        New to Smart Sunflower Care?
+
+                    </p>
+
+                    <a href="signup.html"
+                        class="action-btn secondary">
+
+                        👤 Create New Account
+
+                    </a>
+
+                </div>
+
+                <p class="muted">
+
+                    Remember email saves your email address
+                    on this browser only. Your password
+                    is not saved by this preference.
+
+                </p>
+
+            </section>
+
+            <!-- LOGIN STATUS -->
+
+            <section class="panel">
+
+                <div class="page-label">
+                    AUTHENTICATION STATUS
+                </div>
+
+                <h2>📋 Login Information</h2>
+
+                <div class="status-box">
+
+                    <div class="status-row">
+
+                        <span>Login Status</span>
+
+                        <span id="loginStatus"
+                            style="color:#38bdf8;">
+
+                            Ready
+
+                        </span>
+
+                    </div>
+
+                    <div class="status-row">
+
+                        <span>Failed Attempts</span>
+
+                        <span id="attemptStatus">
+                            0 / 5
+                        </span>
+
+                    </div>
+
+                    <div class="status-row">
+
+                        <span>Temporary Cooldown</span>
+
+                        <span id="cooldownStatus">
+                            Not Active
+                        </span>
+
+                    </div>
+
+                    <div class="status-row">
+
+                        <span>Browser Storage</span>
+
+                        <span id="storageStatus">
+                            Checking
+                        </span>
+
+                    </div>
+
+                    <div class="status-row">
+
+                        <span>Authentication Mode</span>
+
+                        <span>
+                            Client-Side Prototype
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p class="muted">
+
+                    After five unsuccessful attempts,
+                    the demonstration login form pauses
+                    for 30 seconds.
+
+                    This is a browser-side demonstration
+                    and not a secure server-side rate limit.
+
+                </p>
+
+            </section>
+
+            <!-- ACCOUNT TYPES -->
+
+            <section class="panel">
+
+                <h2>👥 Account Access Types</h2>
+
+                <div class="role-grid">
+
+                    <div class="role-card">
+
+                        <div class="role-icon">👤</div>
+
+                        <h3>Regular User</h3>
+
+                        <p>
+
+                            Access cultivation tools,
+                            planting plans, weather advisory,
+                            notifications and personal settings.
+
+                        </p>
+
+                    </div>
+
+                    <div class="role-card">
+
+                        <div class="role-icon">🛡️</div>
+
+                        <h3>Administrator</h3>
+
+                        <p>
+
+                            Access cultivation modules,
+                            administrative dashboard
+                            and registered user management.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="muted">
+
+                    Account roles are determined by
+                    registered account information,
+                    not by a selection on the login form.
+
+                </p>
+
+            </section>
+
+        </div>
+
+        <!-- SYSTEM INFORMATION COLUMN -->
+
+        <div>
+
+            <section class="panel system-intro">
+
+                <div class="page-label">
+                    SMART CULTIVATION PLATFORM
+                </div>
+
+                <h2>
+
+                    Plan Better.<br>
+                    Grow Smarter.
+
+                </h2>
+
+                <p class="description">
+
+                    Manage the sunflower cultivation
+                    lifecycle through a single integrated
+                    web-based management platform.
+
+                </p>
+
+                <div class="sunflower-art"
+                    aria-label="Decorative sunflower">
+
+                    <span>🌻</span>
+
+                </div>
+
+                <div class="system-stats">
+
+                    <div class="system-stat">
+
+                        <strong>14</strong>
+
+                        <span>System Modules</span>
+
+                    </div>
+
+                    <div class="system-stat">
+
+                        <strong>2</strong>
+
+                        <span>Account Roles</span>
+
+                    </div>
+
+                    <div class="system-stat">
+
+                        <strong>Web</strong>
+
+                        <span>Based Platform</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SYSTEM FEATURES -->
+
+            <section class="panel">
+
+                <div class="page-label">
+                    CULTIVATION INTELLIGENCE
+                </div>
+
+                <h2>🌱 Explore System Capabilities</h2>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">☀️</div>
+
+                    <div class="feature-content">
+
+                        <h3>Smart Sunlight Advisor</h3>
+
+                        <p>
+
+                            Evaluate sunlight exposure
+                            and receive cultivation guidance.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🛡️</div>
+
+                    <div class="feature-content">
+
+                        <h3>Pest & Disease Control</h3>
+
+                        <p>
+
+                            Assess reported plant symptoms
+                            and identify possible problems
+                            using rule-based recommendations.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🌱</div>
+
+                    <div class="feature-content">
+
+                        <h3>Smart Planting Management</h3>
+
+                        <p>
+
+                            Select suitable seed varieties,
+                            estimate planting capacity
+                            and calculate cultivation costs.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🌦️</div>
+
+                    <div class="feature-content">
+
+                        <h3>Live Weather & Risk Advisory</h3>
+
+                        <p>
+
+                            Access online weather estimates
+                            and weather-based cultivation
+                            recommendations.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🌻</div>
+
+                    <div class="feature-content">
+
+                        <h3>Harvest & Seed Collection</h3>
+
+                        <p>
+
+                            Evaluate harvest readiness,
+                            estimate seed yield
+                            and manage seed inventory.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">💬</div>
+
+                    <div class="feature-content">
+
+                        <h3>Smart Chat Assistant</h3>
+
+                        <p>
+
+                            Receive rule-based sunflower
+                            care guidance and access
+                            relevant cultivation tools.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🔔</div>
+
+                    <div class="feature-content">
+
+                        <h3>Smart Notification Centre</h3>
+
+                        <p>
+
+                            Review cultivation alerts
+                            and manage in-app reminders
+                            while the relevant page is active.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- LOGIN HELP -->
+
+            <section class="panel">
+
+                <h2>❓ Need Help Signing In?</h2>
+
+                <details>
+
+                    <summary>
+                        I forgot my password
+                    </summary>
+
+                    <p>
+
+                        Use the Forgot Password page
+                        for the designated demonstration
+                        account.
+
+                        Other local accounts may request
+                        a reset from the demonstration
+                        administrator.
+
+                    </p>
+
+                    <a href="forgot-password.html"
+                        class="text-link">
+
+                        Account Recovery →
+
+                    </a>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        I do not have an account
+                    </summary>
+
+                    <p>
+
+                        Create a new demonstration account
+                        using the registration page.
+
+                    </p>
+
+                    <a href="signup.html"
+                        class="text-link">
+
+                        Create Account →
+
+                    </a>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Why is my account unavailable?
+                    </summary>
+
+                    <p>
+
+                        Accounts are stored locally
+                        in the current browser and
+                        website origin.
+
+                        Accounts created on another
+                        device or website address
+                        may not be available here.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Can I use this on my mobile phone?
+                    </summary>
+
+                    <p>
+
+                        The interface supports desktop,
+                        tablet and mobile screen sizes.
+
+                        Local account information does not
+                        automatically synchronize between devices.
+
+                    </p>
+
+                </details>
+
+            </section>
+
+            <!-- SECURITY NOTICE -->
+
+            <section class="panel">
+
+                <h2>🛡️ System Security Information</h2>
+
+                <div class="warning-notice">
+
+                    <strong>
+                        Academic Demonstration System
+                    </strong>
+
+                    <p>
+
+                        This application uses browser
+                        LocalStorage for demonstration
+                        accounts and login sessions.
+
+                    </p>
+
+                    <p>
+
+                        Passwords are currently stored
+                        without secure server-side hashing.
+
+                        Account roles and login restrictions
+                        are client-side demonstrations.
+
+                    </p>
+
+                    <p>
+
+                        Do not use real personal passwords
+                        or store sensitive information
+                        in this prototype.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <footer class="login-footer">
+
+        🌻 Smart Sunflower Care and Seed Monitoring System
+
+        <p>
+
+            Intelligent Cultivation Management |
+            Academic Web-Based Prototype
+
+        </p>
+
+    </footer>
+
+</main>
+
 <script>
-    document.getElementById("loginForm").addEventListener("submit", function(event) {
-        event.preventDefault();
 
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        const password = document.getElementById("password").value;
+(function () {
 
-        const users = JSON.parse(localStorage.getItem("sunflowerUsers")) || [];
+"use strict";
 
-        if (!users.some(account => account.email === "admin@sunflower.com")) {
-            users.push({
-                name: "System Admin",
-                email: "admin@sunflower.com",
-                password: "Admin123456",
-                role: "admin"
-            });
+const get = id => document.getElementById(id);
 
-            localStorage.setItem("sunflowerUsers", JSON.stringify(users));
-        }
+const USERS_KEY = "sunflowerUsers";
 
-        const user = users.find(function(account) {
-            return account.email.toLowerCase() === email &&
-                   account.password === password;
+const SESSION_KEY = "sunflowerCurrentUser";
+
+const ADMIN_INIT_KEY = "sunflowerAdminInitialized";
+
+const REMEMBER_KEY = "sunflowerRememberedEmail";
+
+const ATTEMPTS_KEY = "sunflowerLoginAttempts";
+
+const MAX_ATTEMPTS = 5;
+
+const COOLDOWN_DURATION = 30 * 1000;
+
+let busy = false;
+
+let storageReady = false;
+
+// NORMALIZE EMAIL
+
+function normalizeEmail(email) {
+
+    return String(email || "")
+        .trim()
+        .toLowerCase();
+
+}
+
+// READ REGISTERED USERS
+
+function readUsers() {
+
+    const raw = localStorage.getItem(USERS_KEY);
+
+    const users = JSON.parse(raw || "[]");
+
+    if (!Array.isArray(users)) {
+
+        throw new Error("Invalid account storage.");
+
+    }
+
+    return users;
+
+}
+
+// POPUP NOTIFICATIONS
+
+function notify(type,message) {
+
+    if (window.Swal) {
+
+        return Swal.fire({
+
+            icon: type,
+
+            title: type === "success"
+
+                ? "Success"
+
+                : type === "error"
+
+                ? "Error"
+
+                : "Notice",
+
+            text: message,
+
+            confirmButtonColor: "#ca8a04",
+
+            allowOutsideClick: false
+
         });
 
-        if (user) {
-            localStorage.setItem("sunflowerCurrentUser", JSON.stringify({
-                name: user.name,
-                email: user.email,
-                role: user.role || "user"
-            }));
-showSuccess("Login successful! Welcome, " + user.name)
-    .then(() => {
-        window.location.href = "index.html";
-    });
-} else {
-    showError("Invalid email or password. Please try again.");
+    }
+
+    window.alert(message);
+
+    return Promise.resolve();
+
 }
-                });
+
+// INITIALIZE DEMONSTRATION ADMIN
+
+function initializeAdmin() {
+
+    const users = readUsers();
+
+    const initialized = localStorage.getItem(
+
+        ADMIN_INIT_KEY
+
+    );
+
+    if (initialized === "true") {
+
+        return;
+
+    }
+
+    const existingAdmin = users.some(user =>
+
+        user && user.role === "admin"
+
+    );
+
+    const reservedEmailExists = users.some(user =>
+
+        user &&
+
+        normalizeEmail(user.email) ===
+
+        "admin@sunflower.com"
+
+    );
+
+    // Create the default demonstration administrator
+    // only during the first initialization.
+
+    if (!existingAdmin && !reservedEmailExists) {
+
+        users.push({
+
+            name: "System Admin",
+
+            email: "admin@sunflower.com",
+
+            password: "Admin123456",
+
+            role: "admin",
+
+            createdAt: new Date().toISOString()
+
+        });
+
+        localStorage.setItem(
+
+            USERS_KEY,
+
+            JSON.stringify(users)
+
+        );
+
+    }
+
+    localStorage.setItem(
+
+        ADMIN_INIT_KEY,
+
+        "true"
+
+    );
+
+}
+
+// READ FAILED LOGIN ATTEMPTS
+
+function readAttempts() {
+
+    try {
+
+        const data = JSON.parse(
+
+            localStorage.getItem(ATTEMPTS_KEY) || "{}"
+
+        );
+
+        const count = Math.min(
+
+            MAX_ATTEMPTS,
+
+            Math.max(0,Math.floor(Number(data.count) || 0))
+
+        );
+
+        const lockedUntil = Number(data.lockedUntil) || 0;
+
+        if (lockedUntil && lockedUntil <= Date.now()) {
+
+            localStorage.removeItem(ATTEMPTS_KEY);
+
+            return {
+
+                count: 0,
+
+                lockedUntil: 0
+
+            };
+
+        }
+
+        return {
+
+            count,
+
+            lockedUntil
+
+        };
+
+    } catch {
+
+        return {
+
+            count: 0,
+
+            lockedUntil: 0
+
+        };
+
+    }
+
+}
+
+// SAVE FAILED LOGIN ATTEMPT
+
+function recordFailedAttempt() {
+
+    const attempts = readAttempts();
+
+    attempts.count = Math.min(
+
+        MAX_ATTEMPTS,
+
+        attempts.count + 1
+
+    );
+
+    if (attempts.count >= MAX_ATTEMPTS) {
+
+        attempts.lockedUntil =
+
+            Date.now() + COOLDOWN_DURATION;
+
+    }
+
+    localStorage.setItem(
+
+        ATTEMPTS_KEY,
+
+        JSON.stringify(attempts)
+
+    );
+
+    return attempts;
+
+}
+
+// UPDATE LOGIN STATUS
+
+function setStatus(message,color) {
+
+    get("loginStatus").textContent = message;
+
+    get("loginStatus").style.color = color;
+
+}
+
+// SHOW INLINE ERROR
+
+function showInlineError(message) {
+
+    get("loginError").textContent = message;
+
+    get("loginError").hidden = false;
+
+}
+
+// CLEAR INLINE ERROR
+
+function clearInlineError() {
+
+    get("loginError").textContent = "";
+
+    get("loginError").hidden = true;
+
+}
+
+// UPDATE COOLDOWN
+
+function updateCooldown() {
+
+    const attempts = readAttempts();
+
+    const remaining = Math.max(
+
+        0,
+
+        Math.ceil(
+
+            (attempts.lockedUntil - Date.now()) / 1000
+
+        )
+
+    );
+
+    get("attemptStatus").textContent =
+
+        attempts.count + " / " + MAX_ATTEMPTS;
+
+    get("cooldownStatus").textContent =
+
+        remaining > 0
+
+            ? remaining + " seconds"
+
+            : "Not Active";
+
+    get("cooldownStatus").style.color =
+
+        remaining > 0
+
+            ? "#f87171"
+
+            : "#cbd5e1";
+
+    get("loginButton").disabled =
+
+        busy || remaining > 0 || !storageReady;
+
+    if (remaining > 0) {
+
+        get("loginButton").textContent =
+
+            "Try Again in " + remaining + "s";
+
+        setStatus(
+
+            "Temporarily Paused",
+
+            "#f87171"
+
+        );
+
+    } else if (!busy) {
+
+        get("loginButton").textContent =
+
+            "🔑 Sign In";
+
+        if (
+
+            get("loginStatus").textContent ===
+
+            "Temporarily Paused"
+
+        ) {
+
+            setStatus("Ready","#38bdf8");
+
+            clearInlineError();
+
+        }
+
+    }
+
+}
+
+// REMEMBER EMAIL
+
+function loadRememberedEmail() {
+
+    const remembered = localStorage.getItem(
+
+        REMEMBER_KEY
+
+    );
+
+    if (remembered) {
+
+        get("email").value = remembered;
+
+        get("rememberEmail").checked = true;
+
+    }
+
+}
+
+get("rememberEmail").addEventListener(
+
+    "change",
+
+    function () {
+
+        if (!this.checked) {
+
+            try {
+
+                localStorage.removeItem(REMEMBER_KEY);
+
+            } catch {
+
+                // Preference could not be removed.
+
+            }
+
+        }
+
+    }
+
+);
+
+// CHECK EXISTING LOGIN SESSION
+
+function checkExistingSession() {
+
+    try {
+
+        const session = JSON.parse(
+
+            localStorage.getItem(SESSION_KEY) || "null"
+
+        );
+
+        if (!session || !session.email) {
+
+            get("existingSession").hidden = true;
+
+            get("loginForm").hidden = false;
+
+            return;
+
+        }
+
+        const users = readUsers();
+
+        const account = users.find(user =>
+
+            user &&
+
+            normalizeEmail(user.email) ===
+
+            normalizeEmail(session.email)
+
+        );
+
+        if (!account || account.status === "inactive") {
+
+            localStorage.removeItem(SESSION_KEY);
+
+            get("existingSession").hidden = true;
+
+            get("loginForm").hidden = false;
+
+            return;
+
+        }
+
+        const refreshedSession = {
+
+            ...session,
+
+            name: account.name,
+
+            email: account.email,
+
+            role: account.role === "admin"
+
+                ? "admin"
+
+                : "user"
+
+        };
+
+        if (
+
+            JSON.stringify(session) !==
+
+            JSON.stringify(refreshedSession)
+
+        ) {
+
+            localStorage.setItem(
+
+                SESSION_KEY,
+
+                JSON.stringify(refreshedSession)
+
+            );
+
+        }
+
+        get("sessionMessage").textContent =
+
+            "You are currently signed in as " +
+
+            (account.name || account.email) +
+
+            ". Continue to your dashboard or switch accounts.";
+
+        get("existingSession").hidden = false;
+
+        get("loginForm").hidden = true;
+
+        setStatus("Signed In","#22c55e");
+
+    } catch {
+
+        get("existingSession").hidden = true;
+
+        get("loginForm").hidden = false;
+
+    }
+
+}
+
+// SWITCH ACCOUNT
+
+get("switchAccount").addEventListener(
+
+    "click",
+
+    function () {
+
+        try {
+
+            localStorage.removeItem(SESSION_KEY);
+
+            get("existingSession").hidden = true;
+
+            get("loginForm").hidden = false;
+
+            get("password").value = "";
+
+            get("password").type = "password";
+
+            get("togglePassword").textContent = "Show";
+
+            get("togglePassword").setAttribute(
+
+                "aria-pressed",
+
+                "false"
+
+            );
+
+            get("togglePassword").setAttribute(
+
+                "aria-label",
+
+                "Show password"
+
+            );
+
+            clearInlineError();
+
+            setStatus("Ready","#38bdf8");
+
+            updateCooldown();
+
+            get("email").focus();
+
+        } catch {
+
+            notify(
+
+                "error",
+
+                "Unable to clear the existing session."
+
+            );
+
+        }
+
+    }
+
+);
+
+// SHOW OR HIDE PASSWORD
+
+get("togglePassword").addEventListener(
+
+    "click",
+
+    function () {
+
+        const input = get("password");
+
+        const visible = input.type === "password";
+
+        input.type = visible ? "text" : "password";
+
+        this.textContent = visible ? "Hide" : "Show";
+
+        this.setAttribute(
+
+            "aria-pressed",
+
+            String(visible)
+
+        );
+
+        this.setAttribute(
+
+            "aria-label",
+
+            visible ? "Hide password" : "Show password"
+
+        );
+
+    }
+
+);
+
+// CLEAR ERROR WHILE TYPING
+
+["email","password"].forEach(id => {
+
+    get(id).addEventListener(
+
+        "input",
+
+        function () {
+
+            if (
+
+                readAttempts().lockedUntil <= Date.now()
+
+            ) {
+
+                clearInlineError();
+
+                setStatus("Ready","#38bdf8");
+
+            }
+
+        }
+
+    );
+
+});
+
+// LOGIN AUTHENTICATION
+
+get("loginForm").addEventListener(
+
+    "submit",
+
+    async function (event) {
+
+        event.preventDefault();
+
+        if (busy || !storageReady) return;
+
+        const attempts = readAttempts();
+
+        if (attempts.lockedUntil > Date.now()) {
+
+            updateCooldown();
+
+            return;
+
+        }
+
+        const email = normalizeEmail(
+
+            get("email").value
+
+        );
+
+        const password = get("password").value;
+
+        if (!email || !password) {
+
+            showInlineError(
+
+                "Please enter your email address and password."
+
+            );
+
+            return;
+
+        }
+
+        busy = true;
+
+        let sessionSaved = false;
+
+        clearInlineError();
+
+        updateCooldown();
+
+        get("loginButton").textContent =
+
+            "Signing In...";
+
+        setStatus(
+
+            "Checking Account",
+
+            "#facc15"
+
+        );
+
+        try {
+
+            const users = readUsers();
+
+            const matches = users.filter(account =>
+
+                account &&
+
+                normalizeEmail(account.email) === email
+
+            );
+
+            const user = matches.length === 1
+
+                ? matches[0]
+
+                : null;
+
+            if (!user || user.password !== password) {
+
+                const failed = recordFailedAttempt();
+
+                const remainingAttempts = Math.max(
+
+                    0,
+
+                    MAX_ATTEMPTS - failed.count
+
+                );
+
+                const message = remainingAttempts > 0
+
+                    ? "Invalid email or password. " +
+
+                        remainingAttempts +
+
+                        " attempt(s) remaining before the temporary cooldown."
+
+                    : "Too many unsuccessful attempts. Please wait 30 seconds.";
+
+                get("password").value = "";
+
+                showInlineError(message);
+
+                setStatus(
+
+                    "Login Unsuccessful",
+
+                    "#f87171"
+
+                );
+
+                updateCooldown();
+
+                await notify("error",message);
+
+                return;
+
+            }
+
+            if (user.status === "inactive") {
+
+    const message =
+        "Your account has been deactivated. Please contact the system administrator to reactivate your account.";
+
+    get("password").value = "";
+
+    showInlineError(message);
+
+    setStatus(
+        "Account Deactivated",
+        "#f87171"
+    );
+
+    await notify("error", message);
+
+    return;
+
+}
+
+const loginTime = new Date().toISOString();
+
+            const userIndex = users.indexOf(user);
+
+            // Preserve all existing account fields.
+
+            users[userIndex] = {
+
+                ...user,
+
+                lastLoginAt: loginTime
+
+            };
+
+            localStorage.setItem(
+
+                USERS_KEY,
+
+                JSON.stringify(users)
+
+            );
+
+            // Store session information without password.
+
+            localStorage.setItem(
+
+                SESSION_KEY,
+
+                JSON.stringify({
+
+                    name: user.name,
+
+                    email: user.email,
+
+                    role: user.role === "admin"
+
+                        ? "admin"
+
+                        : "user",
+
+                    loginAt: loginTime
+
+                })
+
+            );
+
+            sessionSaved = true;
+
+            // Remember email only, never password.
+
+            try {
+
+                if (get("rememberEmail").checked) {
+
+                    localStorage.setItem(
+
+                        REMEMBER_KEY,
+
+                        email
+
+                    );
+
+                } else {
+
+                    localStorage.removeItem(
+
+                        REMEMBER_KEY
+
+                    );
+
+                }
+
+                localStorage.removeItem(
+
+                    ATTEMPTS_KEY
+
+                );
+
+            } catch {
+
+                // Optional preferences do not invalidate login.
+
+            }
+
+            get("password").value = "";
+
+            setStatus(
+
+                "Login Successful",
+
+                "#22c55e"
+
+            );
+
+            const roleLabel = user.role === "admin"
+
+                ? "Administrator"
+
+                : "Regular User";
+
+            await notify(
+
+                "success",
+
+                "Welcome back, " +
+
+                (user.name || "Sunflower User") +
+
+                "! You are signed in as " +
+
+                roleLabel + "."
+
+            );
+
+            window.location.replace("index.html");
+
+        } catch {
+
+            if (sessionSaved) {
+
+                window.location.replace("index.html");
+
+                return;
+
+            }
+
+            setStatus(
+
+                "Login Error",
+
+                "#f87171"
+
+            );
+
+            showInlineError(
+
+                "Unable to sign in. Please check your browser storage and try again."
+
+            );
+
+            await notify(
+
+                "error",
+
+                "Unable to complete the login process."
+
+            );
+
+        } finally {
+
+            busy = false;
+
+            updateCooldown();
+
+        }
+
+    }
+
+);
+
+// INITIALIZATION
+
+function initialize() {
+
+    try {
+
+        initializeAdmin();
+
+        loadRememberedEmail();
+
+        storageReady = true;
+
+        get("storageStatus").textContent =
+
+            "Available";
+
+        get("storageStatus").style.color =
+
+            "#22c55e";
+
+        checkExistingSession();
+
+    } catch {
+
+        storageReady = false;
+
+        get("storageStatus").textContent =
+
+            "Unavailable";
+
+        get("storageStatus").style.color =
+
+            "#f87171";
+
+        setStatus(
+
+            "Storage Error",
+
+            "#f87171"
+
+        );
+
+        showInlineError(
+
+            "Account storage is unavailable or invalid. Please check your browser settings."
+
+        );
+
+    }
+
+    updateCooldown();
+
+}
+
+// UPDATE WHEN OTHER TABS CHANGE ACCOUNT DATA
+
+window.addEventListener(
+
+    "storage",
+
+    function (event) {
+
+        if (
+
+            event.key === USERS_KEY ||
+
+            event.key === SESSION_KEY ||
+
+            event.key === null
+
+        ) {
+
+            if (!busy) {
+
+                checkExistingSession();
+
+            }
+
+        }
+
+        if (
+
+            event.key === ATTEMPTS_KEY ||
+
+            event.key === null
+
+        ) {
+
+            updateCooldown();
+
+        }
+
+    }
+
+);
+
+// REFRESH WHEN RETURNING TO THE PAGE
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    function () {
+
+        if (!document.hidden && !busy) {
+
+            checkExistingSession();
+
+            updateCooldown();
+
+        }
+
+    }
+
+);
+
+window.addEventListener(
+
+    "pageshow",
+
+    function (event) {
+
+        if (event.persisted && !busy) {
+
+            get("password").value = "";
+
+            checkExistingSession();
+
+            updateCooldown();
+
+        }
+
+    }
+
+);
+
+initialize();
+
+setInterval(updateCooldown,1000);
+
+})();
+
 </script>
+
 </body>
 </html>

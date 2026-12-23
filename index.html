@@ -1,415 +1,4807 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Sunflower Care</title>
+<script src="account-storage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Sunflower Care | Dashboard</title>
 
-    <link rel="stylesheet" href="style.css">
+<style>
+:root {
+    --background: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --yellow: #facc15;
+    --muted: #94a3b8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --blue: #38bdf8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 275px;
+    background: #111c30;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 22px 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 5px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+    font-size: 40px;
+}
+
+.brand small {
+    color: var(--yellow);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.brand h2 {
+    font-size: 17px;
+    margin: 7px 0 0;
+}
+
+.menu-label {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    padding: 20px 12px 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    margin: 4px 0;
+    border-radius: 9px;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: .2s;
+}
+
+.nav-link:hover {
+    background: var(--card);
+    color: var(--yellow);
+}
+
+.nav-link.active {
+    background: var(--yellow);
+    color: var(--background);
+    font-weight: bold;
+}
+
+.nav-icon {
+    width: 23px;
+    font-size: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    margin-top: 25px;
+    padding: 18px 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* MAIN LAYOUT */
+
+.main-wrapper {
+    margin-left: 275px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.topbar-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.mobile-menu-btn {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--yellow);
+    font-size: 25px;
+}
+
+.icon-button {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #475569;
+    background: var(--background);
+    color: white;
+    border-radius: 12px;
+    font-size: 21px;
+    position: relative;
+}
+
+.icon-button:hover {
+    border-color: var(--yellow);
+}
+
+.notification-badge {
+    position: absolute;
+    right: -6px;
+    top: -7px;
+    background: var(--red);
+    color: white;
+    border: 2px solid var(--card);
+    border-radius: 20px;
+    padding: 3px 6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.profile-menu {
+    position: relative;
+}
+
+.profile-btn {
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--background);
+    overflow: hidden;
+    padding: 0;
+}
+
+.profile-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: 57px;
+    width: 255px;
+    max-width: calc(100vw - 30px);
+    background: var(--card);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px #0005;
+    overflow: hidden;
+}
+
+.profile-info {
+    padding: 18px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.profile-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+.account-role {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--yellow);
+    font-size: 11px;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 14px;
+}
+
+.profile-dropdown a:hover {
+    background: var(--background);
+}
+
+.logout-link {
+    color: #f87171;
+}
+
+.container {
+    max-width: 1500px;
+    padding: 28px;
+    margin: auto;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #1e293b,
+        #263749,
+        #35412c
+    );
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 700px;
+    min-width: 0;
+}
+
+.page-label {
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.7;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 4vw, 43px);
+    line-height: 1.25;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero-text {
+    color: #cbd5e1;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.hero-illustration {
+    font-size: clamp(65px, 10vw, 150px);
+    flex-shrink: 0;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid transparent;
+}
+
+.primary-btn {
+    background: var(--yellow);
+    color: var(--background);
+}
+
+.primary-btn:hover {
+    background: #eab308;
+}
+
+.secondary-btn {
+    background: var(--card);
+    border-color: #64748b;
+    color: white;
+}
+
+.secondary-btn:hover {
+    border-color: var(--yellow);
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 35px 0 20px;
+}
+
+.section-heading h2 {
+    margin: 7px 0;
+    font-size: 24px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.small-link {
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    transition: .2s;
+    min-width: 0;
+}
+
+.stat-card:hover {
+    border-color: var(--yellow);
+    transform: translateY(-3px);
+}
+
+.stat-icon {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.stat-label {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.stat-value {
+    font-size: clamp(25px,3vw,34px);
+    font-weight: bold;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+    color: var(--yellow);
+}
+
+.stat-description {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* MODULE CARDS */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+}
+
+.module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 205px;
+    transition: .2s;
+}
+
+.module-card:hover {
+    border-color: var(--yellow);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #0003;
+}
+
+.module-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-size: 27px;
+}
+
+.module-card h3 {
+    font-size: 16px;
+    margin: 17px 0 10px;
+    line-height: 1.5;
+}
+
+.module-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 0 0 18px;
+}
+
+.module-open {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+/* ACTIVITY PANELS */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-heading h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.activity-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-row:hover .activity-title {
+    color: var(--yellow);
+}
+
+.activity-row:last-child {
+    border-bottom: 0;
+}
+
+.activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: var(--background);
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.activity-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.activity-title {
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.activity-detail {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 5px;
+}
+
+.activity-date {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 7px;
+}
+
+.empty-state {
+    padding: 30px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.priority {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 5px 9px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.priority.high {
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+.priority.medium {
+    background: #422006;
+    color: #fde047;
+}
+
+.priority.low {
+    background: #052e16;
+    color: #86efac;
+}
+
+.priority.unknown {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+.insight-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    padding: 12px;
+    background: var(--background);
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+/* NOTIFICATION ENGINE STATUS */
+
+.engine-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 22px;
+}
+
+.engine-panel h3 {
+    color: var(--yellow);
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.engine-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+
+.engine-status-item {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.engine-status-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.engine-status-item strong {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.engine-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.engine-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* SYSTEM INFORMATION */
+
+.system-note {
+    margin-top: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.overlay {
+    display: none;
+}
+
+.swal2-container {
+    z-index: 99999 !important;
+}
+
+.swal2-popup {
+    background: #1e293b !important;
+    color: white !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .module-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s;
+        width: 275px;
+        max-width: 85vw;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-wrapper {
+        margin-left: 0;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #0009;
+        z-index: 90;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+}
+
+@media(max-width:600px) {
+    .hero {
+        padding: 23px;
+    }
+
+    .hero-illustration {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .topbar h2 {
+        font-size: 17px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .topbar-date {
+        font-size: 10px;
+    }
+
+    .stats-grid,
+    .module-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .module-card {
+        padding: 15px;
+        min-height: 210px;
+    }
+
+    .module-card h3 {
+        font-size: 14px;
+    }
+
+    .module-card p {
+        font-size: 12px;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .engine-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+}
+
+@media(max-width:350px) {
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important;
+    }
+}
+</style>
 </head>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="popup.js"></script>
+
 <body>
 
-<header class="navbar">
-    <div class="logo">
-        🌻
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar" hidden>
+
+    <div class="brand">
+
+        <div class="brand-icon">🌻</div>
+
         <div>
-            <span>GARDEN INTELLIGENCE</span>
+            <small>GARDEN INTELLIGENCE</small>
             <h2>Smart Sunflower Care</h2>
         </div>
+
     </div>
-<button type="button" class="mobile-menu-btn"
-    onclick="toggleMobileMenu()"
-    aria-label="Navigation menu">
-    ☰
-</button>
-    <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="growth.html">Growth</a>
-        <a href="monitoring.html">Monitoring</a>
-        <a href="watering.html">Watering</a>
-        <a href="recommendations.html">Care</a>
-        <a href="history.html">History</a>
-             <a href="about.html">About</a>
-       <div class="profile-menu">
-    <button type="button" class="profile-btn" onclick="toggleProfile()" aria-label="Account menu">
-        👤
-    </button>
 
-    <div class="profile-dropdown" id="profileDropdown" style="display: none;">
-        <div class="profile-info">
-            <strong id="navUsername">Guest</strong>
-            <p id="profileEmail"></p>
-        </div>
-<a href="profile.html">👤 Edit Profile</a>
-        <a href="settings.html">⚙️ Settings</a>
-<a href="admin.html" id="adminLink" style="display: none;">
-    🛡️ Admin Dashboard
-</a>        <a href="login.html" id="navAuth">Login</a>
-    </div>
-</div>
-    </nav>
-</header>
+    <nav id="mainNavigation"
+        aria-label="Main navigation">
 
+        <div class="menu-label">OVERVIEW</div>
 
-<main class="container">
+        <a href="index.html"
+            class="nav-link active"
+            aria-current="page">
 
-    <section class="hero">
+            <span class="nav-icon">🏠</span>
+            Dashboard
 
-        <p class="page-label">SMART PLANT DASHBOARD</p>
-
-        <h1>
-            Grow a healthier sunflower,
-            <span>one day at a time.</span>
-        </h1>
-
-        <p class="hero-text">
-            Monitor your sunflower's growth, environmental conditions,
-            watering needs and personalised care recommendations from
-            one simple dashboard.
-        </p>
-
-<p id="userWelcome" class="hero-text"></p>
-
-<script>
-    const currentUser = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
-
-    if (currentUser) {
-        document.getElementById("userWelcome").textContent =
-            "Welcome back, " + currentUser.name + "! 🌻";
-    }
-</script>
-
-        <div class="hero-buttons">
-            <a href="monitoring.html" class="primary-btn">
-                Check Plant Status
-            </a>
-
-            <a href="growth.html" class="secondary-btn">
-                View Growth
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <section class="status-section">
-
-        <div class="section-title">
-            <div>
-                <p class="page-label">TODAY'S OVERVIEW</p>
-                <h2>Your Sunflower Status</h2>
-            </div>
-
-            <div class="health-status">
-                ● Plant Healthy
-            </div>
-        </div>
-
-
-        <div class="dashboard-grid">
-
-            <a href="growth.html" class="dashboard-card">
-
-                <div class="card-icon">🌱</div>
-
-                <p>Growth Progress</p>
-
-                <h2>68%</h2>
-
-                <div class="progress">
-                    <div class="progress-fill growth-progress"></div>
-                </div>
-
-                <span>Seedling developing well →</span>
-
-            </a>
-
-
-            <a href="monitoring.html" class="dashboard-card">
-
-                <div class="card-icon">🌡️</div>
-
-                <p>Temperature</p>
-
-                <h2>24°C</h2>
-
-                <small>Ideal sunflower climate</small>
-
-                <span>View monitoring →</span>
-
-            </a>
-
-
-            <a href="monitoring.html" class="dashboard-card">
-
-                <div class="card-icon">💧</div>
-
-                <p>Humidity</p>
-
-                <h2>55%</h2>
-
-                <small>Balanced air moisture</small>
-
-                <span>View monitoring →</span>
-
-            </a>
-
-
-            <a href="watering.html" class="dashboard-card warning-card">
-
-                <div class="card-icon">🪴</div>
-
-                <p>Soil Moisture</p>
-
-                <h2>42%</h2>
-
-                <small>Watering may be required</small>
-
-                <span>Check watering →</span>
-
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <section class="quick-actions">
-
-        <p class="page-label">QUICK ACTIONS</p>
-        <h2>What would you like to do?</h2>
-
-        <div class="action-grid">
-
-            <a href="watering.html" class="action-card">
-                <div>💦</div>
-                <h3>Watering & Maintenance</h3>
-                <p>Check watering alerts and plant maintenance tasks.</p>
-                <span>Open alerts →</span>
-            </a>
-
-
-            <a href="growth.html" class="action-card">
-                <div>🌻</div>
-                <h3>Track Seed Growth</h3>
-                <p>Update sunflower growth and plant condition.</p>
-                <span>Track growth →</span>
-            </a>
-
-
-            <a href="monitoring.html" class="action-card">
-                <div>🌡️</div>
-                <h3>Environment Monitor</h3>
-                <p>Monitor temperature, humidity and soil moisture.</p>
-                <span>View monitor →</span>
-            </a>
-
-
-            <a href="recommendations.html" class="action-card">
-                <div>✨</div>
-                <h3>Care Recommendations</h3>
-                <p>Receive recommendations based on plant conditions.</p>
-                <span>View recommendations →</span>
-            </a>
-<a href="settings.html" class="action-card">
-    <div>⚙️</div>
-    <h3>System Settings</h3>
-    <p>Manage your account and website preferences.</p>
-    <span>Open settings →</span>
-</a>
-
-<a href="about.html" class="action-card">
-    <div>🌻</div>
-    <h3>About System</h3>
-    <p>Learn more about the Smart Sunflower Care system.</p>
-    <span>Learn more →</span>
-</a>
-
-<a href="login.html" class="action-card" id="loginCard">
-    <div>👤</div>
-    <h3>User Login</h3>
-    <p>Access your user account.</p>
-    <span>Login →</span>
-</a>
-
-<a href="signup.html" class="action-card" id="signupCard">
-    <div>📝</div>
-    <h3>Create Account</h3>
-    <p>Register a new account to use the system.</p>
-    <span>Sign Up →</span>
-</a>
-
-<a href="admin.html" class="action-card" id="adminCard" style="display: none;">
-    <div>🛠️</div>
-    <h3>Admin Dashboard</h3>
-    <p>View registered users and manage the system prototype.</p>
-    <span>Open Admin →</span>
-</a>
-        </div>
-
-    </section>
-
-
-    <section class="alert-box">
-
-        <div>
-            <p class="page-label">CURRENT ALERT</p>
-
-            <h2>💧 Your sunflower may need water.</h2>
-
-            <p>
-                Current soil moisture is 42%. Check your watering
-                dashboard for recommended actions.
-            </p>
-        </div>
-
-        <a href="watering.html" class="primary-btn">
-            View Alert
         </a>
 
-    </section>
+        <div class="menu-label">
+            CULTIVATION MANAGEMENT
+        </div>
 
-</main>
+        <a href="sunlight.html" class="nav-link">
+            <span class="nav-icon">☀️</span>
+            Sunlight Advisor
+        </a>
 
+        <a href="pest-disease.html" class="nav-link">
+            <span class="nav-icon">🐛</span>
+            Pest & Disease Control
+        </a>
 
-<footer>
-    <p>🌻 Smart Sunflower Care and Seed Monitoring System</p>
-</footer>
+        <a href="watering.html" class="nav-link">
+            <span class="nav-icon">💧</span>
+            Watering & Maintenance
+        </a>
 
-<div id="toast" class="toast"></div>
-<script src="script.js"></script>
+        <a href="recommendations.html" class="nav-link">
+            <span class="nav-icon">✨</span>
+            Care Recommendations
+        </a>
+
+        <div class="menu-label">
+            PLANTING MANAGEMENT
+        </div>
+
+        <a href="seed-selection.html" class="nav-link">
+            <span class="nav-icon">🌱</span>
+            Smart Seed Selection
+        </a>
+
+        <a href="planting-planner.html" class="nav-link">
+            <span class="nav-icon">📐</span>
+            Planting Planner
+        </a>
+
+        <a href="fertilizer-soil.html" class="nav-link">
+            <span class="nav-icon">🧪</span>
+            Fertilizer & Soil
+        </a>
+
+        <a href="weather.html" class="nav-link">
+            <span class="nav-icon">🌦️</span>
+            Weather & Risk Advisory
+        </a>
+
+        <a href="harvest.html" class="nav-link">
+            <span class="nav-icon">🌻</span>
+            Harvest & Seed Collection
+        </a>
+
+        <div class="menu-label">
+            SMART ASSISTANCE
+        </div>
+
+        <a href="notifications.html" class="nav-link">
+            <span class="nav-icon">🔔</span>
+            Notification Centre
+        </a>
+
+        <a href="chatbox.html" class="nav-link">
+            <span class="nav-icon">🤖</span>
+            Smart Chat Assistant
+        </a>
+
+        <a href="history.html" class="nav-link">
+            <span class="nav-icon">📋</span>
+            Activity History
+        </a>
+
+        <div class="menu-label">
+            ACCOUNT & SYSTEM
+        </div>
+
+        <a href="profile.html" class="nav-link">
+            <span class="nav-icon">👤</span>
+            My Profile
+        </a>
+
+        <a href="settings.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            Settings
+        </a>
+
+        <a href="about.html" class="nav-link">
+            <span class="nav-icon">ℹ️</span>
+            About System
+        </a>
+
+        <div id="adminNavigation" hidden>
+
+            <div class="menu-label">
+                ADMINISTRATION
+            </div>
+
+            <a href="admin.html" class="nav-link">
+                <span class="nav-icon">🛡️</span>
+                Admin Dashboard
+            </a>
+
+            <a href="users.html" class="nav-link">
+                <span class="nav-icon">👥</span>
+                User Management
+            </a>
+
+        </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        Smart Cultivation Management<br>
+        Sunflower Care System
+    </div>
+
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-wrapper" id="mainWrapper" hidden>
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button type="button"
+                class="mobile-menu-btn"
+                id="menuButton"
+                aria-label="Open navigation"
+                aria-controls="sidebar"
+                aria-expanded="false">
+
+                ☰
+
+            </button>
+
+            <div>
+                <h2>Dashboard</h2>
+
+                <div class="topbar-date"
+                    id="currentDate"></div>
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <a href="notifications.html"
+                class="icon-button"
+                id="notificationLink"
+                aria-label="Notifications">
+
+                🔔
+
+                <span class="notification-badge"
+                    id="notificationBadge"
+                    hidden>0</span>
+
+            </a>
+
+            <div class="profile-menu">
+
+                <button type="button"
+                    class="icon-button profile-btn"
+                    id="profileButton"
+                    aria-label="Account menu"
+                    aria-controls="profileDropdown"
+                    aria-expanded="false">
+
+                    👤
+
+                </button>
+
+                <div class="profile-dropdown"
+                    id="profileDropdown"
+                    hidden>
+
+                    <div class="profile-info">
+
+                        <strong id="navUsername">
+                            User
+                        </strong>
+
+                        <p id="profileEmail"></p>
+
+                        <span class="account-role"
+                            id="accountRole">
+
+                            User Account
+
+                        </span>
+
+                    </div>
+
+                    <a href="profile.html">
+                        👤 Edit Profile
+                    </a>
+
+                    <a href="change-password.html">
+                        🔒 Change Password
+                    </a>
+
+                    <a href="settings.html">
+                        ⚙️ Settings
+                    </a>
+
+                    <a href="admin.html"
+                        id="adminLink" hidden>
+
+                        🛡️ Admin Dashboard
+
+                    </a>
+
+                    <a href="login.html"
+                        class="logout-link"
+                        id="logoutButton">
+
+                        ↪ Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="page-label">
+                    SMART CULTIVATION MANAGEMENT
+                </div>
+
+                <h1>
+                    Welcome back,
+                    <span id="welcomeName">User</span>!
+                </h1>
+
+                <p class="hero-text">
+
+                    Manage, analyze and optimize your sunflower
+                    cultivation through one intelligent management
+                    platform. Plan your planting activities,
+                    assess cultivation risks and manage your
+                    sunflower seed inventory.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="planting-planner.html"
+                        class="primary-btn">
+
+                        🌱 Plan Cultivation
+
+                    </a>
+
+                    <a href="chatbox.html"
+                        class="secondary-btn">
+
+                        🤖 Ask Smart Assistant
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-illustration"
+                aria-hidden="true">
+
+                🌻
+
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <div class="section-heading">
+
+            <div>
+
+                <div class="page-label">
+                    CULTIVATION OVERVIEW
+                </div>
+
+                <h2>System Overview</h2>
+
+                <div class="section-description">
+                    Statistics calculated from records saved under your current user account.
+                </div>
+
+            </div>
+
+            <button type="button"
+                class="secondary-btn"
+                id="refreshButton">
+
+                🔄 Refresh Data
+
+            </button>
+
+        </div>
+
+        <section class="stats-grid">
+
+            <a href="planting-planner.html"
+                class="stat-card">
+
+                <div class="stat-icon">🌱</div>
+
+                <div class="stat-label">
+                    Latest Planting Capacity
+                </div>
+
+                <div class="stat-value"
+                    id="plantingCapacity">—</div>
+
+                <div class="stat-description"
+                    id="plantingDescription">
+
+                    No planting plan saved
+
+                </div>
+
+            </a>
+
+            <a href="notifications.html"
+                class="stat-card">
+
+                <div class="stat-icon">⚠️</div>
+
+                <div class="stat-label">
+                    Unread High Priority Alerts
+                </div>
+
+                <div class="stat-value"
+                    id="riskCount"
+                    style="color:#ef4444;">0</div>
+
+                <div class="stat-description">
+                    Saved high priority notifications
+                </div>
+
+            </a>
+
+            <a href="harvest.html"
+                class="stat-card">
+
+                <div class="stat-icon">📦</div>
+
+                <div class="stat-label">
+                    Available Seed Stock
+                </div>
+
+                <div class="stat-value"
+                    id="seedStock"
+                    style="color:#22c55e;">
+
+                    0 kg
+
+                </div>
+
+                <div class="stat-description"
+                    id="stockDescription">
+
+                    Recorded seed inventory
+
+                </div>
+
+            </a>
+
+            <a href="notifications.html"
+                class="stat-card">
+
+                <div class="stat-icon">🔔</div>
+
+                <div class="stat-label">
+                    Unread Notifications
+                </div>
+
+                <div class="stat-value"
+                    id="unreadCount"
+                    style="color:#38bdf8;">0</div>
+
+                <div class="stat-description">
+                    Review your saved system alerts
+                </div>
+
+            </a>
+
+            <a href="watering.html"
+                class="stat-card">
+
+                <div class="stat-icon">💧</div>
+
+                <div class="stat-label">
+                    Pending Watering Schedules
+                </div>
+
+                <div class="stat-value"
+                    id="pendingWatering"
+                    style="color:#38bdf8;">0</div>
+
+                <div class="stat-description">
+                    Scheduled watering activities
+                </div>
+
+            </a>
+
+            <a href="watering.html"
+                class="stat-card">
+
+                <div class="stat-icon">🛠️</div>
+
+                <div class="stat-label">
+                    Pending Maintenance Tasks
+                </div>
+
+                <div class="stat-value"
+                    id="pendingMaintenance">0</div>
+
+                <div class="stat-description">
+                    Incomplete maintenance activities
+                </div>
+
+            </a>
+
+            <a href="watering.html"
+                class="stat-card">
+
+                <div class="stat-icon">⏰</div>
+
+                <div class="stat-label">
+                    Overdue Tasks
+                </div>
+
+                <div class="stat-value"
+                    id="overdueTasks"
+                    style="color:#ef4444;">0</div>
+
+                <div class="stat-description">
+                    Watering and maintenance tasks past due
+                </div>
+
+            </a>
+
+            <a href="history.html"
+                class="stat-card">
+
+                <div class="stat-icon">📋</div>
+
+                <div class="stat-label">
+                    Saved Activity Records
+                </div>
+
+                <div class="stat-value"
+                    id="totalRecords">0</div>
+
+                <div class="stat-description">
+                    Your account records across 19 activity categories
+                </div>
+
+            </a>
+
+        </section>
+
+        <!-- NOTIFICATION ENGINE -->
+
+        <section class="engine-panel">
+
+            <h3>🔗 Connected Notification System</h3>
+
+            <div class="engine-status-grid">
+
+                <div class="engine-status-item">
+
+                    <small>Notification Engine</small>
+
+                    <strong id="engineStatus">
+                        Checking...
+                    </strong>
+
+                </div>
+
+                <div class="engine-status-item">
+
+                    <small>Automatic Assessment Alerts</small>
+
+                    <strong id="automaticAlertStatus">
+                        Checking...
+                    </strong>
+
+                </div>
+
+                <div class="engine-status-item">
+
+                    <small>Scheduled Reminders</small>
+
+                    <strong id="reminderStatus">
+                        Checking...
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p class="engine-note"
+                id="engineMessage">
+
+                Checking notification system availability.
+
+            </p>
+
+            <div class="engine-actions">
+
+                <button type="button"
+                    class="secondary-btn"
+                    id="syncNotificationsButton">
+
+                    🔄 Synchronize Notifications
+
+                </button>
+
+                <a href="notifications.html"
+                    class="secondary-btn">
+
+                    🔔 Notification Centre
+
+                </a>
+
+                <a href="settings.html"
+                    class="secondary-btn">
+
+                    ⚙️ System Settings
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SMART CULTIVATION INSIGHTS -->
+
+        <div class="section-heading">
+
+            <div>
+
+                <div class="page-label">
+                    INTELLIGENT CULTIVATION INSIGHTS
+                </div>
+
+                <h2>Smart Risk & Task Overview</h2>
+
+                <div class="section-description"
+    id="intelligentCultivationSummary">
+
+    Analyzing your cultivation information...
+
+</div>
+            </div>
+
+        </div>
+
+        <div class="bottom-grid">
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>⚠️ Smart Risk Summary</h2>
+
+                    <a href="recommendations.html"
+                        class="small-link">
+
+                        Care Advice →
+
+                    </a>
+
+                </div>
+
+                <div class="insight-note" id="riskContextInfo">
+    Checking cultivation risk context...
+</div>
+                <div id="riskSummary"></div>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>📅 Upcoming & Overdue Tasks</h2>
+
+                    <a href="watering.html"
+                        class="small-link">
+
+                        Manage Tasks →
+
+                    </a>
+
+                </div>
+
+                <div class="insight-note" id="taskPrioritySummary">
+
+    Checking pending tasks...
+
+</div>
+                <div id="upcomingTasks"></div>
+
+            </section>
+
+        </div>
+<!-- PERSONALIZED CARE RECOMMENDATIONS -->
+
+<section class="panel" style="margin-top:30px;">
+
+    <div class="panel-heading">
+
+        <h2>💡 Personalized Care Recommendations</h2>
+
+        <a href="recommendations.html"
+            class="small-link">
+
+            Open Care Recommendations →
+
+        </a>
+
+    </div>
+
+    <div class="insight-note" id="personalizedContext">
+
+        Recommendations are based on saved
+        cultivation assessments.
+
+    </div>
+
+    <div id="personalizedRecommendations"></div>
+
+</section>
+        <!-- MODULES -->
+
+        <div class="section-heading">
+
+            <div>
+
+                <div class="page-label">
+                    SMART CULTIVATION TOOLS
+                </div>
+
+                <h2>Cultivation Management</h2>
+
+                <div class="section-description">
+                    Access your sunflower cultivation modules.
+                </div>
+
+            </div>
+
+        </div>
+
+        <section class="module-grid"
+            id="moduleGrid"></section>
+
+        <!-- ADMIN SECTION -->
+
+        <section id="adminSection" hidden>
+
+            <div class="section-heading">
+
+                <div>
+
+                    <div class="page-label">
+                        ADMINISTRATION
+                    </div>
+
+                    <h2>System Management</h2>
+
+                </div>
+
+            </div>
+
+            <div class="module-grid">
+
+                <a href="admin.html" class="module-card">
+
+                    <div class="module-icon">🛡️</div>
+
+                    <h3>Admin Dashboard</h3>
+
+                    <p>
+
+                        Review registered accounts and manage
+                        the system prototype.
+
+                    </p>
+
+                    <span class="module-open">
+                        Open Admin Dashboard →
+                    </span>
+
+                </a>
+
+                <a href="users.html" class="module-card">
+
+                    <div class="module-icon">👥</div>
+
+                    <h3>User Management</h3>
+
+                    <p>
+
+                        Review registered user accounts
+                        stored in this browser.
+
+                    </p>
+
+                    <span class="module-open">
+                        Manage Users →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ACTIVITY AND NOTIFICATIONS -->
+
+        <div class="bottom-grid">
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>📋 Latest Saved Records</h2>
+
+                    <a href="history.html"
+                        class="small-link">
+
+                        View History →
+
+                    </a>
+
+                </div>
+
+                <div id="activityList"></div>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>🔔 Recent Notifications</h2>
+
+                    <a href="notifications.html"
+                        class="small-link">
+
+                        View All →
+
+                    </a>
+
+                </div>
+
+                <div id="recentNotifications"></div>
+
+            </section>
+
+        </div>
+
+        <!-- SYSTEM INFORMATION -->
+
+        <div class="system-note">
+
+            <strong style="color:#facc15;">
+                ℹ️ System Information
+            </strong>
+
+            <p>
+
+                <p>
+    This dashboard displays cultivation records associated
+    with your current user account through Account Storage
+    Integration. Dashboard statistics, cultivation risks,
+    activity history and notifications are based on your
+    individual account records within the current browser.
+    Assessments use user-provided information and rule-based
+    recommendations, not physical sensor measurements.
+</p>
+            </p>
+
+            <p>
+
+                Dashboard statistics refresh automatically
+                every three seconds while the page is visible.
+                Weather information should be refreshed in
+                the Weather & Risk Advisory module.
+
+            </p>
+
+            <p>
+
+                Automatic assessment notifications and scheduled
+                reminders depend on the connected Notification
+                Engine and your system preferences. Notifications
+                are not delivered when the website is closed.
+
+            </p>
+
+            <p>
+
+                Cultivation records are separated by individual user
+accounts within this browser. Authentication and data
+isolation are implemented for prototype demonstration
+purposes and do not provide production-level security.
+            </p>
+
+            <span id="lastUpdated"></span>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        🌻 Smart Sunflower Care System<br>
+        Smart Cultivation Management Platform
+
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="popup.js"></script>
+
+<script src="notification-engine.js"></script>
+
 <script>
-async function logoutUser() {
 
-    const confirmed = await showConfirm(
-        "Are you sure you want to logout?",
-        "Yes, Logout"
-    );
+"use strict";
 
-    if (!confirmed) return;
+/* STORAGE CONFIGURATION */
 
-    localStorage.removeItem("sunflowerCurrentUser");
+const USERS_KEY = "sunflowerUsers";
 
-    showSuccess("Logged out successfully!")
-        .then(() => {
-            window.location.href = "login.html";
-        });
+const SESSION_KEY = "sunflowerCurrentUser";
+
+const NOTIFICATION_KEY = "sunflowerNotifications";
+
+const SETTINGS_KEY = "sunflowerSettings";
+
+const NOTIFICATION_SETTINGS_KEY =
+    "sunflowerNotificationSettings";
+
+let activeAccount = null;
+
+let pictureCache;
+
+let pictureEmail;
+
+let logoutPending = false;
+
+let redirecting = false;
+
+let engineStarted = false;
+
+let engineError = "";
+
+let syncPending = false;
+
+/* STORAGE HELPERS */
+
+function get(id) {
+    return document.getElementById(id);
 }
-</script>
+const dashboardStorageIssues = new Set();
 
-<script>
-    const navAuth = document.getElementById("navAuth");
+function readStorage(key, fallback) {
 
-    if (localStorage.getItem("sunflowerCurrentUser")) {
-        navAuth.textContent = "Logout";
-        navAuth.style.color = "#ef4444";
-        navAuth.href = "#";
+    try {
 
-        navAuth.onclick = function(event) {
-            event.preventDefault();
-            logoutUser();
-        };
-    }
-</script>
+        const value = localStorage.getItem(key);
 
-<script>
-    if (localStorage.getItem("sunflowerCurrentUser")) {
-        document.getElementById("loginCard").style.display = "none";
-        document.getElementById("signupCard").style.display = "none";
-    }
-</script>
+        if (value === null) return fallback;
 
-<script>
-    const loggedInUser = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
+        return JSON.parse(value);
 
-    if (loggedInUser) {
-        document.getElementById("navUsername").textContent =
-            "👤 " + loggedInUser.name;
-    }
-</script>
+    } catch (error) {
 
-<script>
-    function toggleProfile() {
-        const dropdown = document.getElementById("profileDropdown");
+        dashboardStorageIssues.add(key);
 
-        dropdown.style.display =
-            dropdown.style.display === "none" ? "block" : "none";
+        return fallback;
+
     }
 
-    const profileUser = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
+}
 
-    if (profileUser) {
-        document.getElementById("navUsername").textContent =
-            profileUser.name;
+function readArray(key) {
 
-        document.getElementById("profileEmail").textContent =
-            profileUser.email;
-    }
+    const data = readStorage(key, []);
 
-    document.addEventListener("click", function(event) {
-        if (!event.target.closest(".profile-menu")) {
-            document.getElementById("profileDropdown").style.display = "none";
+    if (!Array.isArray(data)) {
+
+    dashboardStorageIssues.add(key);
+
+    return [];
+
+}
+
+    const seen = new Set();
+
+    return data.filter(item => {
+
+        if (
+            !item ||
+            typeof item !== "object" ||
+            Array.isArray(item)
+        ) {
+            return false;
         }
+
+        const validId =
+            typeof item.id === "string" ||
+            typeof item.id === "number";
+
+        if (!validId || !String(item.id).trim()) {
+            return true;
+        }
+
+        const signature = JSON.stringify(item);
+
+        if (seen.has(signature)) {
+            return false;
+        }
+
+        seen.add(signature);
+
+        return true;
+
     });
-</script>
-<script>
-    const adminAccount = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
 
-    if (adminAccount && adminAccount.role === "admin") {
-        document.getElementById("adminLink").style.display = "block";
+}
+
+function normalizeEmail(email) {
+
+    return String(email || "")
+        .trim()
+        .toLowerCase();
+
+}
+function isValidNumeric(value) {
+
+    if (
+        typeof value !== "number" &&
+        typeof value !== "string"
+    ) {
+        return false;
     }
-</script>
 
-<script>
-    if (adminAccount && adminAccount.role === "admin") {
-        document.getElementById("adminCard").style.display = "";
+    if (
+        typeof value === "string" &&
+        !value.trim()
+    ) {
+        return false;
     }
-</script>
-<script>
-    const avatarAccount = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
 
-    const navProfileButton = document.querySelector(".profile-btn");
+    return Number.isFinite(Number(value));
 
-    if (avatarAccount && navProfileButton) {
+}
 
-        const savedPicture = localStorage.getItem(
-            "sunflowerPicture_" +
-            avatarAccount.email.toLowerCase()
+function getNumber(value) {
+
+    if (!isValidNumeric(value)) {
+        return 0;
+    }
+
+    return Math.max(0, Number(value));
+
+}
+
+
+function formatNumber(value, decimals = 0) {
+
+    return getNumber(value).toLocaleString("en-MY", {
+
+        maximumFractionDigits: decimals
+
+    });
+
+}
+
+function safeText(value, fallback = "Not recorded") {
+
+    if (
+        value === undefined ||
+        value === null ||
+        value === ""
+    ) {
+
+        return fallback;
+
+    }
+
+    return String(value);
+
+}
+function timestamp(value) {
+
+    if (
+        typeof value !== "string" &&
+        typeof value !== "number"
+    ) {
+        return -Infinity;
+    }
+
+    if (
+        typeof value === "string" &&
+        !value.trim()
+    ) {
+        return -Infinity;
+    }
+
+    if (
+        typeof value === "number" &&
+        !Number.isFinite(value)
+    ) {
+        return -Infinity;
+    }
+
+    const time = new Date(value).getTime();
+
+    return Number.isFinite(time)
+        ? time
+        : -Infinity;
+
+}
+function recordDate(record) {
+
+    if (
+        !record ||
+        typeof record !== "object" ||
+        Array.isArray(record)
+    ) {
+        return "";
+    }
+
+    const candidates = [
+
+        record.createdAt,
+        record.retrievedAt,
+        record.date,
+        record.time,
+        record.collectionDate,
+        record.updatedAt,
+        record.savedAt
+
+    ];
+
+    for (const value of candidates) {
+
+        if (Number.isFinite(timestamp(value))) {
+            return value;
+        }
+
+    }
+
+    return "";
+
+}
+function latest(key) {
+
+    const records = readArray(key);
+
+    let latestRecord = null;
+    let latestTime = -Infinity;
+
+    for (const record of records) {
+
+        const time = timestamp(recordDate(record));
+
+        if (latestRecord === null || time > latestTime) {
+
+            latestRecord = record;
+            latestTime = time;
+
+        }
+
+    }
+
+    return latestRecord;
+
+}
+
+
+function formatDate(value) {
+
+    const time = timestamp(value);
+
+    return Number.isFinite(time)
+
+        ? new Date(time).toLocaleString("en-MY")
+
+        : safeText(value, "Date unavailable");
+
+}
+
+/* ACCOUNT VALIDATION */
+function getCurrentUser() {
+
+    try {
+
+        const session = readStorage(
+            SESSION_KEY,
+            null
         );
 
-        if (savedPicture) {
+        if (
+            !session ||
+            typeof session.email !== "string" ||
+            !session.email.trim()
+        ) {
 
-            navProfileButton.textContent = "";
+            return null;
 
-            navProfileButton.style.padding = "0";
-            navProfileButton.style.overflow = "hidden";
-            navProfileButton.style.borderRadius = "50%";
+        }
 
-            const profileImage = document.createElement("img");
+        const email = normalizeEmail(session.email);
 
-            profileImage.src = savedPicture;
-            profileImage.alt = "Profile Picture";
-            profileImage.style.width = "100%";
-            profileImage.style.height = "100%";
-            profileImage.style.objectFit = "cover";
-            profileImage.style.borderRadius = "50%";
+        if (
+    activeAccount &&
+    (
+        activeAccount.email !== email ||
 
-            navProfileButton.appendChild(profileImage);
+        (session.loginAt || "") !== activeAccount.loginAt
+    )
+) {
+
+    redirecting = true;
+
+    get("mainWrapper").hidden = true;
+
+            get("sidebar").hidden = true;
+
+            const engine = getNotificationEngine();
+
+            if (
+                engine &&
+                typeof engine.stop === "function"
+            ) {
+
+                engine.stop();
+
+            }
+
+            window.location.reload();
+
+            return null;
+
+        }
+
+        const accountStorage =
+            window.SunflowerAccountStorage;
+
+        if (
+            !accountStorage ||
+            typeof accountStorage.hasValidSession !== "function" ||
+            !accountStorage.hasValidSession()
+        ) {
+
+            return null;
+
+        }
+
+        const account = readArray(USERS_KEY)
+
+            .find(user =>
+
+                normalizeEmail(user.email) === email &&
+                user.status !== "inactive"
+
+            );
+
+        if (!account) return null;
+
+        if (
+            activeAccount &&
+            (
+                activeAccount.password !== account.password ||
+
+                activeAccount.updated !==
+                    (account.passwordUpdatedAt || "")
+            )
+        ) {
+
+            return null;
+
+        }
+
+        activeAccount = {
+loginAt: session.loginAt || "",
+            email: email,
+
+            password: account.password,
+
+            updated: account.passwordUpdatedAt || ""
+
+        };
+
+        const updatedSession = {
+
+            ...session,
+
+            name: account.name || "User",
+
+            email: account.email,
+
+            role: account.role === "admin"
+                ? "admin"
+                : "user"
+
+        };
+
+        if (
+            JSON.stringify(session) !==
+            JSON.stringify(updatedSession)
+        ) {
+
+            localStorage.setItem(
+
+                SESSION_KEY,
+
+                JSON.stringify(updatedSession)
+
+            );
+
+        }
+
+        return updatedSession;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+function invalidSession() {
+    if (redirecting) return;
+
+    redirecting = true;
+
+    get("mainWrapper").hidden = true;
+    get("sidebar").hidden = true;
+
+    try {
+        const engine = window.SunflowerNotificationEngine;
+
+        if (engine && typeof engine.stop === "function") {
+            engine.stop();
+        }
+    } catch (error) {
+        console.error(error);
+    }
+
+    engineStarted = false;
+
+    try {
+        const session = readStorage(SESSION_KEY, null);
+
+        if (
+            activeAccount &&
+            session &&
+            normalizeEmail(session.email) === activeAccount.email &&
+
+(session.loginAt || "") === activeAccount.loginAt
+        ) {
+            localStorage.removeItem(SESSION_KEY);
+        }
+    } catch (error) {
+        console.error(error);
+    }
+
+    window.location.replace("login.html");
+}
+/* PROFILE PICTURE */
+
+function updateProfilePicture(user) {
+
+    const button = get("profileButton");
+
+    const email = normalizeEmail(user.email);
+
+    try {
+
+        const picture = localStorage.getItem(
+
+            "sunflowerPicture_" + email
+
+        );
+
+        if (
+            picture === pictureCache &&
+            email === pictureEmail
+        ) {
+
+            return;
+
+        }
+
+        pictureCache = picture;
+
+        pictureEmail = email;
+
+        button.textContent = "👤";
+
+        if (
+            picture &&
+            /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i
+                .test(picture)
+        ) {
+
+            const image = document.createElement("img");
+
+            image.alt = "Profile Picture";
+
+            image.onerror = function () {
+
+                if (button.contains(image)) {
+
+                    button.textContent = "👤";
+
+                }
+
+            };
+
+            image.src = picture;
+
+            button.replaceChildren(image);
+
+        }
+
+    } catch {
+
+        button.textContent = "👤";
+
+        pictureCache = undefined;
+
+    }
+
+}
+
+/* INITIALIZE ACCOUNT */
+
+function initializeAccount() {
+
+    if (logoutPending || redirecting) return false;
+
+    const user = getCurrentUser();
+
+    if (!user) {
+
+        invalidSession();
+
+        return false;
+
+    }
+
+    get("welcomeName").textContent =
+        safeText(user.name, "User");
+
+    get("navUsername").textContent =
+        safeText(user.name, "User");
+
+    get("profileEmail").textContent =
+        user.email;
+
+    const isAdmin = user.role === "admin";
+
+    get("accountRole").textContent = isAdmin
+
+        ? "Administrator"
+
+        : "User Account";
+
+    get("adminNavigation").hidden = !isAdmin;
+
+    get("adminLink").hidden = !isAdmin;
+
+    get("adminSection").hidden = !isAdmin;
+
+    updateProfilePicture(user);
+
+    get("sidebar").hidden = false;
+
+    get("mainWrapper").hidden = false;
+
+    return true;
+
+}
+
+/* NOTIFICATION ENGINE INTEGRATION */
+
+function getNotificationEngine() {
+
+    return window.SunflowerNotificationEngine || null;
+
+}
+
+async function initializeNotificationEngine() {
+
+    if (logoutPending || redirecting) return false;
+
+    if (!initializeAccount()) return false;
+
+    const engine = getNotificationEngine();
+
+    if (!engine) {
+        engineError = "Notification Engine is unavailable.";
+        updateEngineStatus();
+        return false;
+    }
+
+    if (engineStarted) return true;
+
+    try {
+
+        if (typeof engine.start === "function") {
+            await engine.start();
+        }
+
+        if (
+            logoutPending ||
+            redirecting ||
+            !initializeAccount()
+        ) {
+
+            if (typeof engine.stop === "function") {
+                engine.stop();
+            }
+
+            engineStarted = false;
+            return false;
+        }
+
+        engineStarted = true;
+        engineError = "";
+
+        updateEngineStatus();
+
+        return true;
+
+    } catch (error) {
+
+        engineStarted = false;
+
+        engineError =
+            "Unable to initialize Notification Engine.";
+
+        console.error(error);
+
+        if (!redirecting && !logoutPending) {
+            updateEngineStatus();
+        }
+
+        return false;
+    }
+}
+/* SYNCHRONIZE NOTIFICATIONS */
+
+async function synchronizeNotifications(showPopup = false) {
+
+    if (
+        syncPending ||
+        logoutPending ||
+        redirecting
+    ) {
+        return;
+    }
+
+    if (!initializeAccount()) return;
+
+    syncPending = true;
+
+    const button = get("syncNotificationsButton");
+
+    button.disabled = true;
+    button.textContent = "Synchronizing...";
+
+    try {
+
+        const ready =
+            await initializeNotificationEngine();
+
+        if (logoutPending || redirecting) return;
+
+        if (!initializeAccount()) return;
+
+        if (!ready) {
+            throw new Error(
+                "Notification Engine is unavailable."
+            );
+        }
+
+        const engine = getNotificationEngine();
+
+        if (
+            !engine ||
+            typeof engine.requestSync !== "function"
+        ) {
+            throw new Error(
+                "Manual synchronization is unavailable."
+            );
+        }
+
+        await engine.requestSync();
+
+        if (logoutPending || redirecting) return;
+
+        if (!initializeAccount()) return;
+
+        engineError = "";
+
+        refreshDashboard();
+
+        if (showPopup && !redirecting) {
+
+            await showMessage(
+                "Synchronization Requested",
+                "The dashboard has requested notification synchronization.",
+                "success"
+            );
+        }
+
+    } catch (error) {
+
+        if (logoutPending || redirecting) return;
+
+        if (!initializeAccount()) return;
+
+        engineError = safeText(
+            error.message,
+            "Notification synchronization failed."
+        );
+
+        console.error(error);
+
+        updateEngineStatus();
+
+        if (showPopup) {
+
+            await showMessage(
+                "Synchronization Unavailable",
+                engineError,
+                "warning"
+            );
+        }
+
+    } finally {
+
+        syncPending = false;
+
+        button.disabled = false;
+
+        button.textContent =
+            "🔄 Synchronize Notifications";
+    }
+}
+/* ENGINE STATUS */
+
+function updateEngineStatus() {
+
+    const engine = getNotificationEngine();
+
+    const settings =
+        readStorage(SETTINGS_KEY, {}) || {};
+
+    const moduleSettings =
+        readStorage(NOTIFICATION_SETTINGS_KEY, {}) || {};
+
+    const categories = [
+
+        "sunlight",
+        "disease",
+        "soil",
+        "fertilizer",
+        "weather",
+        "harvest"
+
+    ];
+
+    const enabledCategories = categories.filter(key =>
+
+        moduleSettings[key] !== false &&
+        settings.modulePreferences?.[key] !== false
+
+    ).length;
+
+    const notificationsEnabled =
+        settings.notifications !== false &&
+        enabledCategories > 0;
+
+    const remindersEnabled =
+        settings.reminders !== false;
+
+    const status = get("engineStatus");
+
+    if (!engine || engineError) {
+
+        status.textContent = "Check Connection";
+
+        status.style.color = "#f87171";
+
+    } else {
+
+        status.textContent = engineStarted
+
+            ? "Connected"
+
+            : "Loaded";
+
+        status.style.color = "#22c55e";
+
+    }
+
+    const alertStatus = get("automaticAlertStatus");
+
+    alertStatus.textContent = notificationsEnabled
+
+        ? enabledCategories + " of 6 modules enabled"
+
+        : "Disabled in Settings";
+
+    alertStatus.style.color = notificationsEnabled
+
+        ? "#22c55e"
+
+        : "#facc15";
+
+    const reminderStatus = get("reminderStatus");
+
+    reminderStatus.textContent = remindersEnabled
+
+        ? "Enabled in Settings"
+
+        : "Paused in Settings";
+
+    reminderStatus.style.color = remindersEnabled
+
+        ? "#22c55e"
+
+        : "#facc15";
+
+    if (engineError) {
+
+        get("engineMessage").textContent =
+            engineError;
+
+    } else if (!engine) {
+
+        get("engineMessage").textContent =
+
+            "The notification-engine.js connection could not be detected. Check the script file.";
+
+    } else if (
+        !notificationsEnabled &&
+        !remindersEnabled
+    ) {
+
+        get("engineMessage").textContent =
+
+            "Automatic assessment alerts and scheduled reminders are disabled in System Settings.";
+
+    } else {
+
+        get("engineMessage").textContent =
+
+            "The Notification Engine is connected. Alerts and reminders depend on saved records and enabled preferences while the website is running.";
+
+    }
+
+}
+
+/* MODULE CONFIGURATION */
+
+const modules = [
+
+    {
+        icon: "☀️",
+        name: "Smart Sunlight Advisor",
+        description:
+            "Analyze sunlight exposure and identify unsuitable planting conditions.",
+        file: "sunlight.html"
+    },
+
+    {
+        icon: "🐛",
+        name: "Smart Pest & Disease Control",
+        description:
+            "Assess plant symptoms and receive possible pest and disease recommendations.",
+        file: "pest-disease.html"
+    },
+
+    {
+        icon: "💧",
+        name: "Watering & Maintenance",
+        description:
+            "Manage watering requirements and routine cultivation maintenance activities.",
+        file: "watering.html"
+    },
+
+    {
+        icon: "✨",
+        name: "Care Recommendations",
+        description:
+            "Explore sunflower care guidance and improve cultivation practices.",
+        file: "recommendations.html"
+    },
+
+    {
+        icon: "🌱",
+        name: "Smart Seed Selection",
+        description:
+            "Discover suitable sunflower varieties based on planting space and purpose.",
+        file: "seed-selection.html"
+    },
+
+    {
+        icon: "📐",
+        name: "Smart Planting Planner",
+        description:
+            "Estimate planting capacity, seed requirements, land layout and cultivation costs.",
+        file: "planting-planner.html"
+    },
+
+    {
+        icon: "🧪",
+        name: "Smart Fertilizer & Soil Assistant",
+        description:
+            "Assess soil suitability, nutrient symptoms and fertilizer application quantities.",
+        file: "fertilizer-soil.html"
+    },
+
+    {
+        icon: "🌦️",
+        name: "Live Weather & Risk Advisory",
+        description:
+            "Access weather forecasts and review potential cultivation risks.",
+        file: "weather.html"
+    },
+
+    {
+        icon: "🌻",
+        name: "Smart Harvest & Seed Collection",
+        description:
+            "Assess harvest readiness, estimate seed yield and manage collected seed inventory.",
+        file: "harvest.html"
+    },
+
+    {
+        icon: "🔔",
+        name: "Smart Notification Centre",
+        description:
+            "Review cultivation alerts, scheduled reminders and notification preferences.",
+        file: "notifications.html"
+    },
+
+    {
+        icon: "🤖",
+        name: "Smart Sunflower Chat Assistant",
+        description:
+            "Ask cultivation questions and receive rule-based guidance using saved assessments.",
+        file: "chatbox.html"
+    },
+
+    {
+        icon: "📋",
+        name: "Activity History",
+        description:
+            "Access the system history page and review available saved records.",
+        file: "history.html"
+    }
+
+];
+
+/* CREATE MODULE CARDS */
+
+function renderModules() {
+
+    const grid = get("moduleGrid");
+
+    grid.replaceChildren();
+
+    modules.forEach(function (module) {
+
+        const card = document.createElement("a");
+
+        card.href = module.file;
+
+        card.className = "module-card";
+
+        const icon = document.createElement("div");
+
+        icon.className = "module-icon";
+
+        icon.textContent = module.icon;
+
+        const title = document.createElement("h3");
+
+        title.textContent = module.name;
+
+        const description = document.createElement("p");
+
+        description.textContent = module.description;
+
+        const open = document.createElement("span");
+
+        open.className = "module-open";
+
+        open.textContent = "Open Module →";
+
+        card.append(
+
+            icon,
+            title,
+            description,
+            open
+
+        );
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+/* ACTIVITY SOURCE CONFIGURATION */
+
+const activitySources = [
+
+    {
+        key: "sunflowerSunlightHistory",
+        icon: "☀️",
+        title: "Sunlight Assessment",
+        file: "sunlight.html",
+        detail: r =>
+            safeText(r.location || r.area) +
+            " · " +
+            safeText(r.hours) + " hours"
+    },
+
+    {
+        key: "sunflowerDiseaseHistory",
+        icon: "🐛",
+        title: "Pest & Disease Assessment",
+        file: "pest-disease.html",
+        detail: r =>
+            safeText(r.area) +
+            " · " +
+            safeText(r.diagnosis)
+    },
+
+    {
+        key: "sunflowerWateringAssessments",
+        icon: "💧",
+        title: "Watering Assessment",
+        file: "watering.html",
+        detail: r =>
+            safeText(r.area) +
+            " · " +
+            safeText(r.status)
+    },
+
+    {
+        key: "sunflowerWateringHistory",
+        icon: "🚿",
+        title: "Water Usage Record",
+        file: "watering.html",
+        detail: r =>
+            safeText(r.area) +
+            " · " +
+            formatNumber(r.volume, 2) + " L"
+    },
+
+    {
+        key: "sunflowerWateringSchedules",
+        icon: "📅",
+        title: "Watering Schedule",
+        file: "watering.html",
+        detail: r =>
+            safeText(r.area) +
+            " · " +
+            (r.completed ? "Completed" : "Pending")
+    },
+
+    {
+        key: "sunflowerMaintenanceTasks",
+        icon: "🛠️",
+        title: "Maintenance Task",
+        file: "watering.html",
+        detail: r =>
+            safeText(r.name) +
+            " · " +
+            (r.completed ? "Completed" : "Pending")
+    },
+
+    {
+        key: "sunflowerCareHistory",
+        icon: "✨",
+        title: "Care Recommendations",
+        file: "recommendations.html",
+        detail: r =>
+            safeText(r.name) +
+            " · " +
+            (
+                Array.isArray(r.recommendations)
+                    ? r.recommendations.length
+                    : 0
+            ) +
+            " recommendations"
+    },
+
+    {
+        key: "sunflowerCareTasks",
+        icon: "✅",
+        title: "Care Checklist Task",
+        file: "recommendations.html",
+        detail: r =>
+            safeText(r.title) +
+            " · " +
+            (r.completed ? "Completed" : "Pending")
+    },
+
+    {
+        key: "sunflowerSeedHistory",
+        icon: "🌱",
+        title: "Seed Selection",
+        file: "seed-selection.html",
+        detail: r =>
+            safeText(
+                r.name ||
+                (
+                    typeof r.variety === "object" &&
+                    r.variety !== null
+
+                        ? r.variety.name
+
+                        : r.variety
+                ),
+
+                "Seed recommendation"
+            ) +
+            " · Match: " +
+            safeText(r.score, "Unavailable") +
+            (r.score != null ? "%" : "")
+    },
+
+    {
+        key: "sunflowerPlantingPlans",
+        icon: "📐",
+        title: "Planting Plan",
+        file: "planting-planner.html",
+        detail: r =>
+            safeText(r.planName) +
+            " · " +
+            formatNumber(r.capacity) +
+            " estimated plants"
+    },
+
+    {
+        key: "sunflowerSoilHistory",
+        icon: "🧪",
+        title: "Soil Assessment",
+        file: "fertilizer-soil.html",
+        detail: r =>
+            safeText(r.areaName) +
+            " · " +
+            safeText(r.status)
+    },
+
+    {
+        key: "sunflowerFertilizerHistory",
+        icon: "🧪",
+        title: "Fertilizer Calculation",
+        file: "fertilizer-soil.html",
+        detail: r =>
+            safeText(r.name) +
+            " · " +
+            safeText(r.quantity) + " kg"
+    },
+
+    {
+        key: "sunflowerWeatherHistory",
+        icon: "🌦️",
+        title: "Saved Weather Assessment",
+        file: "weather.html",
+        detail: r =>
+            safeText(r.location) +
+            " · " +
+            safeText(r.status)
+    },
+
+    {
+        key: "sunflowerHarvestHistory",
+        icon: "🌻",
+        title: "Harvest Assessment",
+        file: "harvest.html",
+        detail: r =>
+            safeText(r.batchName) +
+            " · " +
+            safeText(r.status)
+    },
+
+    {
+        key: "sunflowerYieldHistory",
+        icon: "⚖️",
+        title: "Seed Yield Estimate",
+        file: "harvest.html",
+        detail: r =>
+            formatNumber(r.totalWeight, 3) +
+            " kg estimated yield"
+    },
+
+    {
+        key: "sunflowerSeedInventory",
+        icon: "📦",
+        title: "Seed Inventory",
+        file: "harvest.html",
+        detail: r =>
+            safeText(r.name) +
+            " · " +
+            formatNumber(r.remaining, 3) +
+            " kg remaining"
+    },
+
+    {
+        key: "sunflowerNotifications",
+        icon: "🔔",
+        title: "System Notification",
+        file: "notifications.html",
+        detail: r => safeText(r.title)
+    },
+
+    {
+        key: "sunflowerReminders",
+        icon: "⏰",
+        title: "Scheduled Reminder",
+        file: "notifications.html",
+        detail: r =>
+            safeText(r.title) +
+            " · " +
+            formatDate(r.dueAt)
+    },
+
+    {
+        key: "sunflowerChatHistory",
+        icon: "🤖",
+        title: "Smart Assistant Activity",
+        file: "chatbox.html",
+        detail: r =>
+            r.role === "user"
+
+                ? "User question recorded"
+
+                : "Assistant response recorded"
+    }
+
+];
+
+/* PRIORITY HELPERS */
+
+function normalizePriority(value) {
+
+    const text = String(value || "")
+        .toLowerCase()
+        .trim();
+
+    if (
+        text.includes("high") ||
+        text.includes("severe") ||
+        text.includes("critical")
+    ) {
+
+        return "high";
+
+    }
+
+    if (
+        text.includes("medium") ||
+        text.includes("moderate")
+    ) {
+
+        return "medium";
+
+    }
+
+    if (
+        text.includes("low") ||
+        text === "mild"
+    ) {
+
+        return "low";
+
+    }
+
+    return "unknown";
+
+}
+
+/* PENDING TASKS */
+
+function getPendingTasks() {
+
+    const watering = readArray(
+
+        "sunflowerWateringSchedules"
+
+    ).filter(item => item.completed === false);
+
+    const maintenance = readArray(
+
+        "sunflowerMaintenanceTasks"
+
+    ).filter(item => item.completed === false);
+
+    const tasks = [
+
+        ...watering.map(item => ({
+
+            icon: "💧",
+
+            title:
+                "Watering — " +
+                safeText(item.area, "Planting area"),
+
+            detail:
+                formatNumber(item.volume, 2) +
+                " L · " +
+                safeText(item.repeat, "none"),
+
+            due: item.dueAt,
+
+            priority: "medium",
+
+            type: "Watering"
+
+        })),
+
+        ...maintenance.map(item => ({
+
+            icon: "🛠️",
+
+            title:
+                safeText(item.name, "Maintenance"),
+
+            detail:
+                safeText(item.area) +
+                " · " +
+                safeText(item.category, "Maintenance"),
+
+            due: item.dueAt,
+
+            priority:
+                normalizePriority(item.priority),
+
+            type: "Maintenance"
+
+        }))
+
+    ];
+
+    return {
+
+        watering,
+
+        maintenance,
+
+        tasks
+
+    };
+
+}
+
+/* DASHBOARD STATISTICS */
+
+function updateStatistics() {
+
+    const latestPlan = latest(
+
+        "sunflowerPlantingPlans"
+
+    );
+
+    if (latestPlan) {
+
+        get("plantingCapacity").textContent =
+
+            formatNumber(latestPlan.capacity);
+
+        get("plantingDescription").textContent =
+
+            "Estimated plants · " +
+
+            safeText(latestPlan.planName, "Latest plan");
+
+    } else {
+
+        get("plantingCapacity").textContent = "—";
+
+        get("plantingDescription").textContent =
+
+            "No planting plan saved";
+
+    }
+
+    const inventory = readArray(
+
+        "sunflowerSeedInventory"
+
+    );
+
+    const totalStock = inventory.reduce(
+
+        (total, batch) =>
+
+            total + getNumber(batch.remaining),
+
+        0
+
+    );
+
+    get("seedStock").textContent =
+
+        formatNumber(totalStock, 3) + " kg";
+
+    get("stockDescription").textContent =
+
+        inventory.length + " recorded seed batches";
+
+    const notifications = readArray(
+
+        NOTIFICATION_KEY
+
+    );
+
+    const unread = notifications.filter(
+
+        item => item.read === false
+
+    );
+
+    const highPriority = unread.filter(
+
+        item =>
+
+            normalizePriority(item.priority) === "high"
+
+    );
+
+    get("riskCount").textContent =
+
+        formatNumber(highPriority.length);
+
+    get("unreadCount").textContent =
+
+        formatNumber(unread.length);
+
+    const pending = getPendingTasks();
+
+    get("pendingWatering").textContent =
+
+        formatNumber(pending.watering.length);
+
+    get("pendingMaintenance").textContent =
+
+        formatNumber(pending.maintenance.length);
+
+    const overdue = pending.tasks.filter(item => {
+
+        const due = timestamp(item.due);
+
+        return Number.isFinite(due) &&
+            due < Date.now();
+
+    });
+
+    get("overdueTasks").textContent =
+
+        formatNumber(overdue.length);
+
+    const totalRecords = activitySources.reduce(
+
+        (total, source) =>
+
+            total + readArray(source.key).length,
+
+        0
+
+    );
+
+    get("totalRecords").textContent =
+
+        formatNumber(totalRecords);
+
+}
+
+/* NOTIFICATION BADGE */
+
+function updateNotificationBadge() {
+
+    const notifications = readArray(
+
+        NOTIFICATION_KEY
+
+    );
+
+    const unread = notifications.filter(
+
+        item => item.read === false
+
+    ).length;
+
+    const badge = get("notificationBadge");
+
+    badge.textContent = unread > 99
+
+        ? "99+"
+
+        : String(unread);
+
+    badge.hidden = unread === 0;
+
+    get("notificationLink").setAttribute(
+
+        "aria-label",
+
+        "Notifications: " + unread + " unread"
+
+    );
+
+}
+
+/* CREATE ACTIVITY ROW */
+
+function createActivityRow(item) {
+
+    const row = document.createElement(
+
+        item.file ? "a" : "div"
+
+    );
+
+    row.className = "activity-row";
+
+    if (item.file) {
+
+        row.href = item.file;
+
+    }
+
+    const icon = document.createElement("div");
+
+    icon.className = "activity-icon";
+
+    icon.textContent = item.icon || "📋";
+
+    const content = document.createElement("div");
+
+    content.className = "activity-content";
+
+    const title = document.createElement("div");
+
+    title.className = "activity-title";
+
+    title.textContent = safeText(item.title);
+
+    const detail = document.createElement("div");
+
+    detail.className = "activity-detail";
+
+    detail.textContent = safeText(item.detail, "");
+
+    content.append(title, detail);
+
+    if (item.date) {
+
+        const date = document.createElement("div");
+
+        date.className = "activity-date";
+
+        date.textContent = formatDate(item.date);
+
+        content.appendChild(date);
+
+    }
+
+    if (item.priority) {
+
+        const priority = normalizePriority(
+
+            item.priority
+
+        );
+
+        const badge = document.createElement("span");
+
+        badge.className = "priority " + priority;
+
+        badge.textContent = item.badgeText ||
+
+            (
+                priority === "unknown"
+
+                    ? "NOT CLASSIFIED"
+
+                    : priority.toUpperCase()
+            );
+
+        content.appendChild(badge);
+
+    }
+
+    row.append(icon, content);
+
+    return row;
+
+}
+
+function showEmptyState(container, message) {
+
+    const empty = document.createElement("div");
+
+    empty.className = "empty-state";
+
+    empty.textContent = message;
+
+    container.replaceChildren(empty);
+
+}
+/* WEATHER DATA FRESHNESS */
+
+function isWeatherAssessmentFresh(record) {
+
+    const recordedAt = timestamp(
+        record.retrievedAt ||
+        record.createdAt ||
+        record.savedAt ||
+        record.date
+    );
+
+    const age = Date.now() - recordedAt;
+
+    return Number.isFinite(recordedAt) &&
+        age >= 0 &&
+        age <= 3600000;
+
+}
+/* ACTIVE PLANTING PLAN RISK CONTEXT */
+
+function getActiveRiskPlan() {
+
+    try {
+
+        const activeId = localStorage.getItem(
+            "sunflowerActivePlantingPlanId"
+        );
+
+        if (!activeId) return null;
+
+        return readArray("sunflowerPlantingPlans")
+            .find(plan =>
+                String(plan.id) === String(activeId)
+            ) || null;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+/* CROSS-MODULE RISK MATCHING */
+
+function getRiskRecordForPlan(key, plan) {
+
+    if (!plan) {
+        return latest(key);
+    }
+
+    const records = readArray(key);
+
+    const planId = String(plan.id);
+
+    const areaName = String(
+        plan.areaName || plan.planName || ""
+    ).trim().toLowerCase();
+
+    const linked = [];
+    const matched = [];
+
+    records.forEach(record => {
+
+        const recordPlanId =
+            record.plantingPlanId ||
+            record.planId ||
+            record.planContext?.id;
+
+        if (recordPlanId) {
+
+            if (String(recordPlanId) === planId) {
+                linked.push(record);
+            }
+
+            return;
+
+        }
+
+        if (key === "sunflowerWeatherHistory") {
+            return;
+        }
+
+        const recordArea = String(
+            record.areaName ||
+            record.area ||
+            record.location ||
+            ""
+        ).trim().toLowerCase();
+
+        if (areaName && recordArea === areaName) {
+            matched.push(record);
+        }
+
+    });
+
+    const candidates = linked.length
+        ? linked
+        : matched;
+
+    candidates.sort((a, b) =>
+        timestamp(recordDate(b)) -
+        timestamp(recordDate(a))
+    );
+
+    return candidates[0] || null;
+
+}
+/* INTELLIGENT RECOMMENDATION ENGINE */
+
+function getPersonalizedAdvice(item) {
+
+    if (item.priority === "unknown") {
+
+        return "Update or verify your assessment before taking action.";
+
+    }
+
+    const advice = {
+
+        "Sunlight Conditions":
+            "Review sunlight exposure and planting location using the Sunlight Advisor.",
+
+        "Pest & Disease Risk":
+            "Inspect affected plants and review the saved pest and disease assessment.",
+
+        "Soil Suitability":
+            "Review soil pH, drainage and soil preparation before planting.",
+
+        "Weather Risk":
+            "Refresh the weather assessment before scheduling outdoor cultivation activities.",
+
+        "Watering Conditions":
+            "Check current soil moisture and review the watering schedule.",
+
+        "Fertilizer Application":
+            "Review your fertilizer application rate and follow the product label instructions."
+
+    };
+
+    return advice[item.title] ||
+        "Review the latest cultivation assessment.";
+
+}
+/* DISPLAY PERSONALIZED RECOMMENDATIONS */
+
+function renderPersonalizedRecommendations(results, activePlan) {
+
+    const container = get("personalizedRecommendations");
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    get("personalizedContext").textContent = activePlan
+
+        ? "Recommendations for " +
+          safeText(activePlan.planName) +
+          ". Verify assessment relevance before taking action."
+
+        : "Recommendations from your latest module assessments. Records may represent different planting areas.";
+
+    const recommendations = results.filter(item =>
+        item.priority === "high" ||
+        item.priority === "medium" ||
+        item.priority === "unknown"
+    );
+
+    const ranks = {
+        high: 3,
+        medium: 2,
+        unknown: 1
+    };
+
+    recommendations.sort((a, b) =>
+        ranks[b.priority] - ranks[a.priority]
+    );
+
+    if (!recommendations.length) {
+
+        showEmptyState(
+            container,
+            results.length
+                ? "No immediate concerns identified in available assessments. Continue regular monitoring."
+                : "Complete relevant cultivation assessments to receive personalized recommendations."
+        );
+
+        return;
+
+    }
+
+    recommendations.forEach(item => {
+
+        container.appendChild(
+
+            createActivityRow({
+
+                icon: item.icon,
+                title: item.title,
+                detail: getPersonalizedAdvice(item),
+                priority: item.priority,
+                file: item.file,
+                date: item.date
+
+            })
+
+        );
+
+    });
+
+}
+/* INTELLIGENT CULTIVATION SUMMARY */
+
+function renderCultivationSummary(results, activePlan, totalSources) {
+
+    const container = get("intelligentCultivationSummary");
+
+    if (!container) return;
+
+    const high = results.filter(item =>
+        item.priority === "high"
+    ).length;
+
+    const medium = results.filter(item =>
+        item.priority === "medium"
+    ).length;
+
+    const unknown = results.filter(item =>
+        item.priority === "unknown"
+    ).length;
+
+    const missing = Math.max(
+        0, totalSources - results.length
+    );
+
+    const pending = getPendingTasks().tasks;
+    const now = Date.now();
+
+    const overdue = pending.filter(task => {
+
+        const due = timestamp(task.due);
+
+        return Number.isFinite(due) && due < now;
+
+    }).length;
+
+    let advice;
+
+    if (!results.length) {
+
+        advice = "Complete relevant cultivation assessments.";
+
+    } else if (high > 0) {
+
+        advice = "Review high-risk assessments first.";
+
+    } else if (medium > 0) {
+
+        advice = "Review assessments requiring improvement.";
+
+    } else if (unknown > 0 || missing > 0) {
+
+        advice = "Complete or verify available assessments.";
+
+    } else {
+
+        advice = "Continue regular cultivation monitoring.";
+
+    }
+
+    container.textContent =
+
+        (
+            activePlan
+                ? "Active Plan: " +
+                  safeText(activePlan.planName)
+                : "General Cultivation Overview"
+        ) +
+
+        " | High Risk: " + high +
+        " | Medium Risk: " + medium +
+        " | Unclassified: " + unknown +
+        " | Modules with Data: " +
+        results.length + "/" + totalSources +
+        " | Account-wide Pending Tasks: " + pending.length +
+        " | Overdue Tasks: " + overdue +
+        " | Recommended Action: " + advice;
+
+}
+/* RISK SUMMARY */
+
+function renderRiskSummary() {
+
+    const container = get("riskSummary");
+    container.replaceChildren();
+
+    const activePlan = getActiveRiskPlan();
+get("riskContextInfo").textContent = activePlan
+    ? "Active Planting Plan: " +
+      safeText(activePlan.planName) +
+      " | Area: " +
+      safeText(activePlan.areaName || activePlan.planName) +
+      ". Linked records are prioritized. Area-name matches are not verified plan links."
+    : "General Risk Overview: Latest assessments may represent different planting areas and dates.";
+
+    const sources = [
+
+        {
+            key: "sunflowerSunlightHistory",
+            icon: "☀️",
+            title: "Sunlight Conditions",
+            file: "sunlight.html",
+            detail: r =>
+                safeText(r.location || r.area) +
+                " · " +
+                safeText(r.hours) + " hours",
+            priority: r =>
+                normalizePriority(r.risk)
+        },
+
+        {
+            key: "sunflowerDiseaseHistory",
+            icon: "🐛",
+            title: "Pest & Disease Risk",
+            file: "pest-disease.html",
+            detail: r =>
+                safeText(r.area) +
+                " · " +
+                safeText(r.diagnosis),
+            priority: r =>
+                normalizePriority(r.risk)
+        },
+
+        {
+            key: "sunflowerSoilHistory",
+            icon: "🧪",
+            title: "Soil Suitability",
+            file: "fertilizer-soil.html",
+            detail: r =>
+                safeText(r.areaName) +
+                " · pH " +
+                safeText(r.ph) +
+                " · " +
+                safeText(r.status),
+            priority: r => {
+
+                if (!isValidNumeric(r.score)) {
+
+    return "unknown";
+
+}
+                const score = Number(r.score);
+if (score < 0 || score > 100) {
+    return "unknown";
+}
+
+                if (score < 60) return "high";
+
+                if (score < 80) return "medium";
+
+                return "low";
+
+            }
+        },
+
+        {
+            key: "sunflowerWeatherHistory",
+            icon: "🌦️",
+            title: "Weather Risk",
+            file: "weather.html",
+            detail: r => {
+
+    const outdated =
+        !isWeatherAssessmentFresh(r);
+
+    return safeText(r.location) +
+        " · " +
+        safeText(r.status) +
+        (
+            outdated
+                ? " · Outdated or unverified data. Refresh weather assessment."
+                : ""
+        );
+
+},
+
+priority: r => {
+
+    if (!isWeatherAssessmentFresh(r)) {
+
+        return "unknown";
+
+    }
+
+        return normalizePriority(r.status);
+}
+},
+
+{
+    key: "sunflowerWateringAssessments",
+            icon: "💧",
+            title: "Watering Conditions",
+            file: "watering.html",
+            detail: r =>
+                safeText(r.area) +
+                " · " +
+                safeText(r.status),
+            priority: r =>
+                normalizePriority(r.risk)
+        },
+
+        {
+            key: "sunflowerFertilizerHistory",
+            icon: "🧪",
+            title: "Fertilizer Application",
+            file: "fertilizer-soil.html",
+            detail: r =>
+                safeText(r.name) +
+                " · " +
+                safeText(r.risk),
+            priority: r => {
+
+               if (
+    !isValidNumeric(r.plannedRate) ||
+    !isValidNumeric(r.labelRate) ||
+    Number(r.plannedRate) < 0 ||
+    Number(r.labelRate) <= 0
+) {
+
+    return "unknown";
+
+}
+
+                return Number(r.plannedRate) >
+                    Number(r.labelRate)
+
+                        ? "high"
+
+                        : "low";
+
+            }
+        }
+
+    ];
+
+    const results = [];
+
+    const riskRank = {
+        high: 3,
+        medium: 2,
+        low: 1,
+        unknown: 0
+    };
+
+    sources.forEach(source => {
+
+        const record = getRiskRecordForPlan(
+    source.key,
+    activePlan
+);
+
+        if (!record) return;
+
+        const priority =
+            normalizePriority(source.priority(record));
+
+        results.push({
+
+            icon: source.icon,
+            title: source.title,
+            detail: source.detail(record),
+            date: recordDate(record),
+            priority,
+            file: source.file
+
+        });
+
+    });
+renderPersonalizedRecommendations(
+    results,
+    activePlan
+);
+renderCultivationSummary(
+    results,
+    activePlan,
+    sources.length
+);
+    if (!results.length) {
+
+        showEmptyState(
+            container,
+            "No cultivation assessments saved. Complete an assessment to view risk information."
+        );
+
+        return;
+
+    }
+
+    results.sort((a, b) =>
+
+        riskRank[b.priority] -
+        riskRank[a.priority]
+
+    );
+
+    const high = results.filter(
+        item => item.priority === "high"
+    ).length;
+
+    const medium = results.filter(
+        item => item.priority === "medium"
+    ).length;
+
+    const low = results.filter(
+        item => item.priority === "low"
+    ).length;
+
+    const unknown = results.filter(
+        item => item.priority === "unknown"
+    ).length;
+
+    const summary = document.createElement("div");
+
+    summary.className = "insight-note";
+
+    summary.textContent =
+        "High Risk: " + high +
+        " | Medium Risk: " + medium +
+        " | Low Risk: " + low +
+        " | Unclassified: " + unknown +
+        " | Modules with Data: " +
+        results.length + "/" + sources.length;
+
+    container.appendChild(summary);
+
+    results.forEach(item => {
+
+        container.appendChild(
+            createActivityRow(item)
+        );
+
+    });
+
+}
+
+/* UPCOMING TASKS */
+
+function renderUpcomingTasks() {
+
+    const container = get("upcomingTasks");
+
+    const pending = getPendingTasks();
+
+    const now = Date.now();
+
+const priorityRank = {
+    high: 3,
+    medium: 2,
+    low: 1,
+    unknown: 0
+};
+
+function urgencyRank(task) {
+
+    const due = timestamp(task.due);
+
+    if (!Number.isFinite(due)) return 3;
+
+    if (due < now) return 0;
+
+    if (due - now <= 86400000) return 1;
+
+    return 2;
+
+}
+
+const tasks = pending.tasks.sort((a, b) => {
+
+    const urgencyA = urgencyRank(a);
+    const urgencyB = urgencyRank(b);
+
+    if (urgencyA !== urgencyB) {
+        return urgencyA - urgencyB;
+    }
+
+    const priorityDifference =
+        (priorityRank[b.priority] || 0) -
+        (priorityRank[a.priority] || 0);
+
+    if (urgencyA <= 1 && priorityDifference !== 0) {
+        return priorityDifference;
+    }
+
+    const first = timestamp(a.due);
+    const second = timestamp(b.due);
+
+    if (first !== second) {
+        return first < second ? -1 : 1;
+    }
+
+    return priorityDifference;
+
+});
+    container.replaceChildren();
+const overdueCount = tasks.filter(task =>
+    urgencyRank(task) === 0
+).length;
+
+const dueSoonCount = tasks.filter(task =>
+    urgencyRank(task) === 1
+).length;
+
+const upcomingCount = tasks.filter(task =>
+    urgencyRank(task) === 2
+).length;
+
+const unknownCount = tasks.filter(task =>
+    urgencyRank(task) === 3
+).length;
+
+get("taskPrioritySummary").textContent =
+
+    "Overdue: " + overdueCount +
+    " | Due within 24 hours: " + dueSoonCount +
+    " | Upcoming: " + upcomingCount +
+    " | Date unavailable: " + unknownCount +
+    " | Total pending: " + tasks.length +
+    " | Showing: " + Math.min(tasks.length, 8);
+    if (!tasks.length) {
+
+        showEmptyState(
+
+            container,
+
+            "No pending watering schedules or maintenance tasks."
+
+        );
+
+        return;
+
+    }
+
+    tasks.slice(0, 8).forEach(task => {
+
+        const due = timestamp(task.due);
+
+        const valid = Number.isFinite(due);
+
+        const overdue = valid && due < now;
+
+const dueSoon =
+    valid &&
+    !overdue &&
+    due - now <= 86400000;
+
+        container.appendChild(
+
+            createActivityRow({
+
+                icon: task.icon,
+
+                title: task.title,
+
+                detail: task.detail,
+
+                date: task.due,
+
+                priority: overdue
+    ? "high"
+    : dueSoon
+        ? (task.priority === "high" ? "high" : "medium")
+        : valid
+            ? task.priority
+            : "unknown",
+
+                badgeText: overdue
+    ? "OVERDUE"
+    : dueSoon
+        ? "DUE WITHIN 24 HOURS"
+        : valid
+            ? "UPCOMING"
+            : "DATE UNAVAILABLE",
+
+                file: "watering.html"
+
+            })
+
+        );
+
+    });
+
+}
+
+/* RECENT ACTIVITY */
+
+function renderRecentActivity() {
+
+    const container = get("activityList");
+
+    const activities = [];
+
+    activitySources.forEach(source => {
+
+        readArray(source.key).forEach(record => {
+
+            activities.push({
+
+                icon: source.icon,
+
+                title: source.title,
+
+                detail: source.detail(record),
+
+                date: recordDate(record),
+
+                file: source.file
+
+            });
+
+        });
+
+    });
+
+    activities.sort((a, b) => {
+
+        const first = timestamp(a.date);
+
+        const second = timestamp(b.date);
+
+        if (first === second) return 0;
+
+        return second > first ? 1 : -1;
+
+    });
+
+    container.replaceChildren();
+
+    if (!activities.length) {
+
+        showEmptyState(
+
+            container,
+
+            "No activity records available. Start using the cultivation modules to create records."
+
+        );
+
+        return;
+
+    }
+
+    activities.slice(0, 10).forEach(activity => {
+
+        container.appendChild(
+
+            createActivityRow(activity)
+
+        );
+
+    });
+
+}
+
+/* RECENT NOTIFICATIONS */
+
+function renderRecentNotifications() {
+
+    const container = get("recentNotifications");
+
+    const notifications = readArray(
+
+        NOTIFICATION_KEY
+
+    );
+
+    notifications.sort((a, b) => {
+
+        const first = timestamp(recordDate(a));
+
+        const second = timestamp(recordDate(b));
+
+        if (first === second) return 0;
+
+        return second > first ? 1 : -1;
+
+    });
+
+    container.replaceChildren();
+
+    if (!notifications.length) {
+
+        showEmptyState(
+
+            container,
+
+            "No saved notifications. New assessment alerts and scheduled reminders will appear here when generated."
+
+        );
+
+        return;
+
+    }
+
+    notifications.slice(0, 5).forEach(item => {
+
+        const unread = item.read === false;
+
+        container.appendChild(
+
+            createActivityRow({
+
+                icon: unread ? "🔔" : "✓",
+
+                title:
+                    safeText(item.title, "Notification"),
+
+                detail:
+                    safeText(item.message, "") +
+                    (unread ? " · Unread" : " · Read"),
+
+                date: recordDate(item),
+
+                priority:
+                    normalizePriority(item.priority),
+
+                file: "notifications.html"
+
+            })
+
+        );
+
+    });
+
+}
+
+/* CURRENT DATE */
+
+function updateDate() {
+
+    get("currentDate").textContent =
+
+        new Date().toLocaleDateString("en-MY", {
+
+            weekday: "long",
+
+            day: "numeric",
+
+            month: "long",
+
+            year: "numeric"
+
+        });
+
+}
+
+/* MOBILE SIDEBAR */
+
+function toggleSidebar(force) {
+
+    const sidebar = get("sidebar");
+
+    const open = typeof force === "boolean"
+
+        ? force
+
+        : !sidebar.classList.contains("open");
+
+    sidebar.classList.toggle("open", open);
+
+    get("overlay").classList.toggle("show", open);
+
+    get("menuButton").setAttribute(
+
+        "aria-expanded",
+
+        String(open)
+
+    );
+
+    get("menuButton").setAttribute(
+
+        "aria-label",
+
+        open ? "Close navigation" : "Open navigation"
+
+    );
+
+}
+
+/* PROFILE DROPDOWN */
+
+function toggleProfile(force) {
+
+    const dropdown = get("profileDropdown");
+
+    const open = typeof force === "boolean"
+
+        ? force
+
+        : dropdown.hidden;
+
+    dropdown.hidden = !open;
+
+    get("profileButton").setAttribute(
+
+        "aria-expanded",
+
+        String(open)
+
+    );
+
+}
+
+get("menuButton").addEventListener(
+
+    "click",
+
+    function () {
+
+        toggleProfile(false);
+
+        toggleSidebar();
+
+    }
+
+);
+
+get("overlay").addEventListener(
+
+    "click",
+
+    function () {
+
+        toggleSidebar(false);
+
+    }
+
+);
+
+get("profileButton").addEventListener(
+
+    "click",
+
+    function () {
+
+        toggleSidebar(false);
+
+        toggleProfile();
+
+    }
+
+);
+
+document.addEventListener(
+
+    "click",
+
+    function (event) {
+
+        if (
+            event.target instanceof Element &&
+            !event.target.closest(".profile-menu")
+        ) {
+
+            toggleProfile(false);
+
+        }
+
+    }
+
+);
+
+document.addEventListener(
+
+    "keydown",
+
+    function (event) {
+
+        if (event.key === "Escape") {
+
+            toggleSidebar(false);
+
+            toggleProfile(false);
+
+        }
+
+    }
+
+);
+
+document.querySelectorAll(".nav-link")
+
+    .forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            toggleSidebar(false);
+
+        });
+
+    });
+
+/* POPUP HELPER */
+
+async function showMessage(title, message, icon) {
+
+    if (window.Swal) {
+
+        return Swal.fire({
+
+            title: title,
+
+            text: message,
+
+            icon: icon,
+
+            confirmButtonColor: "#ca8a04",
+
+            background: "#1e293b",
+
+            color: "#ffffff"
+
+        });
+
+    }
+
+    window.alert(title + "\n\n" + message);
+
+}
+
+/* LOGOUT CONFIRMATION */
+
+async function confirmLogout() {
+
+    if (window.Swal) {
+
+        const result = await Swal.fire({
+
+            title: "Logout?",
+
+            text:
+
+                "Are you sure you want to logout? Your saved cultivation records will remain available in this browser.",
+
+            icon: "warning",
+
+            showCancelButton: true,
+
+            confirmButtonText: "Yes, Logout",
+
+            cancelButtonText: "Cancel",
+
+            confirmButtonColor: "#ca8a04",
+
+            cancelButtonColor: "#475569",
+
+            background: "#1e293b",
+
+            color: "#ffffff",
+
+            allowOutsideClick: false
+
+        });
+
+        return result.isConfirmed;
+
+    }
+
+    return window.confirm(
+
+        "Are you sure you want to logout?"
+
+    );
+
+}
+
+/* LOGOUT */
+async function logout() {
+
+    if (logoutPending || redirecting) return;
+
+    if (!initializeAccount()) return;
+
+    const logoutEmail = activeAccount.email;
+
+    logoutPending = true;
+
+    try {
+
+        const confirmed = await confirmLogout();
+
+        if (!confirmed) return;
+
+        const session = readStorage(SESSION_KEY, null);
+
+        if (
+            !session ||
+            normalizeEmail(session.email) !== logoutEmail ||
+
+(session.loginAt || "") !== activeAccount.loginAt
+        ) {
+
+            redirecting = true;
+
+            get("mainWrapper").hidden = true;
+            get("sidebar").hidden = true;
+
+            const engine = getNotificationEngine();
+
+            if (engine && typeof engine.stop === "function") {
+                engine.stop();
+            }
+
+            engineStarted = false;
+
+            window.location.reload();
+
+            return;
+        }
+
+        const engine = getNotificationEngine();
+
+        if (engine && typeof engine.stop === "function") {
+            engine.stop();
+        }
+
+        engineStarted = false;
+
+        localStorage.removeItem(SESSION_KEY);
+
+        redirecting = true;
+
+        get("mainWrapper").hidden = true;
+        get("sidebar").hidden = true;
+
+        try {
+
+            await showMessage(
+                "Logged Out",
+                "You have successfully signed out.",
+                "success"
+            );
+
+        } catch {
+            // Continue to login.
+        }
+
+        window.location.replace("login.html");
+
+    } catch (error) {
+
+        console.error(error);
+
+        window.alert(
+            "Unable to complete logout. Please try again."
+        );
+
+    } finally {
+
+        logoutPending = false;
+
+        if (!redirecting) {
+
+            refreshDashboard();
+
+            await initializeNotificationEngine();
         }
     }
+}
+
+/* DASHBOARD REFRESH */
+function refreshDashboard() {
+
+    if (logoutPending || redirecting) return false;
+
+dashboardStorageIssues.clear();
+
+if (!initializeAccount()) return false;
+    
+
+    const errors = [];
+
+    const sections = [
+
+        ["Date", updateDate],
+        ["Statistics", updateStatistics],
+        ["Notification Badge", updateNotificationBadge],
+        ["Notification Engine", updateEngineStatus],
+        ["Risk & Recommendations", renderRiskSummary],
+        ["Upcoming Tasks", renderUpcomingTasks],
+        ["Recent Activity", renderRecentActivity],
+        ["Recent Notifications", renderRecentNotifications]
+
+    ];
+
+    sections.forEach(([name, action]) => {
+
+        try {
+
+            action();
+
+        } catch (error) {
+
+            errors.push(name);
+
+            console.error(
+                "Dashboard section error: " + name,
+                error
+            );
+
+        }
+
+    });
+if (dashboardStorageIssues.size > 0) {
+
+    errors.push(
+        "Storage data (" +
+        Array.from(dashboardStorageIssues).join(", ") +
+        ")"
+    );
+
+}
+    get("lastUpdated").textContent = errors.length
+
+        ? "Dashboard partially refreshed. Unable to update: " +
+          errors.join(", ")
+
+        : "Dashboard refreshed: " +
+          new Date().toLocaleString("en-MY");
+
+    return errors.length === 0;
+
+}
+
+
+/* MANUAL REFRESH */
+get("refreshButton").addEventListener(
+    "click",
+    async function () {
+
+        if (this.disabled || logoutPending || redirecting) {
+            return;
+        }
+
+        const originalText = this.textContent;
+
+        this.disabled = true;
+        this.textContent = "Refreshing...";
+
+        try {
+
+            await synchronizeNotifications(false);
+
+            if (logoutPending || redirecting) return;
+
+            const refreshed = refreshDashboard();
+
+            if (logoutPending || redirecting) return;
+
+            const successful = refreshed && !engineError;
+
+            const message = !refreshed
+                ? "Some dashboard sections could not be refreshed"
+                : engineError
+                    ? "Dashboard refreshed. Check notification engine."
+                    : "Dashboard refreshed";
+
+            if (window.Swal) {
+
+                await Swal.fire({
+
+                    toast: true,
+                    position: "top-end",
+                    icon: successful ? "success" : "warning",
+                    title: message,
+                    showConfirmButton: false,
+                    timer: 2000,
+                    background: "#1e293b",
+                    color: "#ffffff"
+
+                });
+
+            } else if (!successful) {
+
+                window.alert(message);
+
+            }
+
+        } catch (error) {
+
+            console.error("Manual refresh failed:", error);
+
+            if (!logoutPending && !redirecting) {
+
+                await showMessage(
+                    "Refresh Failed",
+                    "Unable to refresh dashboard data. Please try again.",
+                    "error"
+                );
+
+            }
+
+        } finally {
+
+            this.disabled = false;
+            this.textContent = originalText;
+
+        }
+
+    }
+);
+
+/* MANUAL NOTIFICATION SYNC */
+
+get("syncNotificationsButton").addEventListener(
+
+    "click",
+
+    function () {
+
+        synchronizeNotifications(true);
+
+    }
+
+);
+
+/* AUTOMATIC DATA INTEGRATION */
+
+let storageRefreshTimer = null;
+
+window.addEventListener(
+
+    "storage",
+
+    function (event) {
+
+        if (document.hidden) return;
+
+        if (
+            event.key === SESSION_KEY ||
+            event.key === USERS_KEY ||
+            event.key === null
+        ) {
+
+            clearTimeout(storageRefreshTimer);
+            storageRefreshTimer = null;
+
+            refreshDashboard();
+
+            return;
+
+        }
+
+        if (storageRefreshTimer !== null) return;
+
+        storageRefreshTimer = setTimeout(() => {
+
+            storageRefreshTimer = null;
+
+            if (
+                !document.hidden &&
+                !logoutPending &&
+                !redirecting
+            ) {
+
+                refreshDashboard();
+
+            }
+
+        }, 200);
+
+    }
+
+);
+
+window.addEventListener(
+
+    "pageshow",
+
+    function () {
+
+        refreshDashboard();
+
+    }
+
+);
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    function () {
+
+        if (!document.hidden) {
+
+            refreshDashboard();
+
+            synchronizeNotifications(false);
+
+        }
+
+    }
+
+);
+
+/* AUTOMATIC DASHBOARD REFRESH */
+
+window.setInterval(
+
+    function () {
+
+        if (
+            !document.hidden &&
+            !logoutPending &&
+            !redirecting
+        ) {
+
+            refreshDashboard();
+
+        }
+
+    },
+
+    15000
+
+);
+
+/* INITIALIZE DASHBOARD */
+
+async function initializeDashboard() {
+
+    if (!initializeAccount()) return;
+
+    renderModules();
+
+    refreshDashboard();
+
+    await initializeNotificationEngine();
+
+    await synchronizeNotifications(false);
+
+    refreshDashboard();
+
+}
+
+initializeDashboard().catch(error => {
+
+    console.error(
+        "Dashboard initialization failed:",
+        error
+    );
+
+    if (logoutPending || redirecting) return;
+
+    const status = get("lastUpdated");
+
+    if (status) {
+
+        status.textContent =
+            "Dashboard initialization failed. Please reload the page.";
+
+    }
+
+    window.alert(
+        "Unable to initialize the dashboard. Please reload the page and try again."
+    );
+
+});
+
 </script>
+
 </body>
 </html>

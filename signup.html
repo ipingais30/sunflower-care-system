@@ -1,173 +1,2809 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up | Smart Sunflower Care</title>
-    <link rel="stylesheet" href="style.css">
 
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #101827;
-            font-family: Arial, sans-serif;
-            color: white;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .signup-container {
-            width: 90%;
-            max-width: 420px;
-            padding: 35px;
-            background: #1c293b;
-            border-radius: 18px;
-            box-sizing: border-box;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-        }
+<title>Sign Up | Smart Sunflower Care</title>
 
-        h1 {
-            color: #f5c542;
-            text-align: center;
-            margin-bottom: 10px;
-        }
+<style>
 
-        .subtitle {
-            text-align: center;
-            color: #cbd5e1;
-            margin-bottom: 25px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        label {
-            display: block;
-            margin: 15px 0 8px;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        input {
-            width: 100%;
-            padding: 12px;
-            box-sizing: border-box;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            background: #101827;
-            color: white;
-        }
+[hidden] {
+    display: none !important;
+}
 
-        button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 22px;
-            border: none;
-            border-radius: 8px;
-            background: #f5c542;
-            color: #101827;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.signup-header {
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        button:hover {
-            background: #ffd95c;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
 
-        a {
-            color: #f5c542;
-            text-decoration: none;
-        }
+.brand-icon {
+    font-size: 40px;
+}
 
-        .message {
-            text-align: center;
-            margin-top: 15px;
-            font-size: 14px;
-        }
+.brand-title {
+    color: #facc15;
+    font-size: 20px;
+    font-weight: bold;
+}
 
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 18px;
-        }
-    </style>
+.brand-label {
+    color: #94a3b8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+.text-link {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.signup-main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+.signup-hero {
+    background: linear-gradient(120deg,#1e293b,#164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.hero-icon {
+    font-size: 48px;
+}
+
+.page-label {
+    color: #facc15;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.signup-hero h1 {
+    color: #facc15;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.signup-hero p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    max-width: 850px;
+}
+
+.signup-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.panel h2 {
+    color: #facc15;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.description {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.muted {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.welcome-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+.form-field {
+    margin-top: 24px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.form-input {
+    width: 100%;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 15px;
+}
+
+.form-input:focus {
+    outline: 1px solid #facc15;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper .form-input {
+    padding-right: 80px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #334155;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #facc15;
+}
+
+.field-help {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 9px;
+}
+
+.strength-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 18px;
+}
+
+.strength-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.strength-track {
+    height: 10px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 14px;
+}
+
+.strength-fill {
+    width: 0;
+    height: 100%;
+    background: #ef4444;
+    border-radius: 20px;
+    transition: width .25s, background .25s;
+}
+
+.match-message {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #334155;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.requirement:last-child {
+    border-bottom: none;
+}
+
+.requirement-icon {
+    width: 25px;
+    flex-shrink: 0;
+}
+
+.requirement.passed {
+    color: #4ade80;
+}
+
+.account-type {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-top: 22px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.account-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.account-type h3 {
+    color: #facc15;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.account-type p {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.terms-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 24px;
+}
+
+.terms-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+.terms-label input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: #facc15;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 16px 20px;
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.action-btn:hover {
+    background: #eab308;
+}
+
+.action-btn.secondary {
+    background: #334155;
+    color: white;
+}
+
+.action-btn.secondary:hover {
+    background: #475569;
+}
+
+.action-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.form-buttons {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.login-section {
+    text-align: center;
+    border-top: 1px solid #334155;
+    padding-top: 22px;
+    margin-top: 25px;
+}
+
+.login-section p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.error-notice {
+    background: #450a0a;
+    border: 1px solid #991b1b;
+    color: #fecaca;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.warning-notice {
+    background: #422006;
+    border: 1px solid #a16207;
+    border-radius: 12px;
+    padding: 18px;
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.success-notice {
+    background: #052e16;
+    border: 1px solid #166534;
+    color: #bbf7d0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.system-intro {
+    background: linear-gradient(145deg,#1e293b,#164e63);
+}
+
+.system-intro h2 {
+    font-size: 28px;
+    line-height: 1.4;
+}
+
+.sunflower-art {
+    position: relative;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 15px;
+    background: radial-gradient(circle,#365314,#0f172a 75%);
+    margin: 25px 0;
+}
+
+.sunflower-art span {
+    font-size: 115px;
+}
+
+.sunflower-art::before,
+.sunflower-art::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(250,204,21,.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.sunflower-art::after {
+    width: 230px;
+    height: 230px;
+}
+
+.system-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.system-stat {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.system-stat strong {
+    display: block;
+    color: #facc15;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.system-stat span {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.feature-item:last-child {
+    border-bottom: none;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: #0f172a;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.feature-content h3 {
+    color: #facc15;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.feature-content p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.progress-track {
+    height: 10px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #22c55e;
+    border-radius: 20px;
+    transition: width .25s;
+}
+
+.progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    gap: 15px;
+}
+
+.progress-heading strong {
+    color: #facc15;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.step-item:last-child {
+    border-bottom: none;
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    background: #facc15;
+    color: #0f172a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step-content h3 {
+    color: #facc15;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.step-content p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+details {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+summary {
+    color: #facc15;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+details p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.signup-footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+.swal2-popup {
+    background: #1e293b !important;
+    color: white !important;
+}
+
+.swal2-container {
+    z-index: 99999 !important;
+}
+
+@media(max-width:900px) {
+
+    .signup-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .signup-main {
+        padding: 15px;
+    }
+
+    .signup-header {
+        padding: 18px;
+    }
+
+    .signup-hero {
+        padding: 24px;
+    }
+
+    .signup-hero h1 {
+        font-size: 28px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+}
+
+@media(max-width:400px) {
+
+    .system-stat strong {
+        font-size: 22px;
+    }
+
+    .system-stat {
+        padding: 15px 6px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .strength-fill,
+    .progress-fill {
+        transition: none;
+    }
+
+}
+
+</style>
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="popup.js"></script>
+
 </head>
 
 <body>
 
-    <div class="signup-container">
-        <h1>🌻 Create Account</h1>
-        <p class="subtitle">Join Smart Sunflower Care System</p>
+<header class="signup-header">
 
-        <form id="signupForm">
+    <div class="brand">
 
-            <label for="name">Full Name</label>
-            <input type="text" id="name"
-                   placeholder="Enter your full name" required>
+        <div class="brand-icon">🌻</div>
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email"
-                   placeholder="Enter your email" required>
+        <div>
 
-            <label for="password">Password</label>
-            <input type="password" id="password"
-                   placeholder="Create a password"
-                   minlength="6" required>
+            <div class="brand-title">
+                Smart Sunflower Care
+            </div>
 
-            <label for="confirmPassword">Confirm Password</label>
-            <input type="password" id="confirmPassword"
-                   placeholder="Confirm your password" required>
+            <div class="brand-label">
+                GARDEN INTELLIGENCE
+            </div>
 
-            <button type="submit">Create Account</button>
+        </div>
 
-        </form>
-
-        <p class="message" id="message"></p>
-
-        <p class="message">
-            Already have an account?
-            <a href="login.html">Login</a>
-        </p>
-
-        <a href="index.html" class="back-link">← Back to Home</a>
     </div>
 
-    <script>
-        document.getElementById("signupForm").addEventListener("submit", function(e) {
-            e.preventDefault();
+    <a href="login.html" class="text-link">
+        Sign In →
+    </a>
 
-            const name = document.getElementById("name").value.trim();
-            const email = document.getElementById("email").value.trim().toLowerCase();
-            const password = document.getElementById("password").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
-            const message = document.getElementById("message");
+</header>
 
-            if (password !== confirmPassword) {
-                showError("Passwords do not match!");
-                return;
+<main class="signup-main">
+
+    <!-- HERO BANNER -->
+
+    <section class="signup-hero">
+
+        <div class="hero-icon">🌻👤</div>
+
+        <div class="page-label">
+            SMART CULTIVATION & ACCOUNT REGISTRATION
+        </div>
+
+        <h1>Start Your Sunflower Journey</h1>
+
+        <p>
+
+            Create your demonstration account and explore
+            intelligent sunflower cultivation tools for
+            planting, maintenance, weather risk management,
+            seed selection and harvesting.
+
+        </p>
+
+    </section>
+
+    <div class="signup-layout">
+
+        <!-- REGISTRATION COLUMN -->
+
+        <div>
+
+            <section class="panel">
+
+                <div class="welcome-icon">👤</div>
+
+                <div class="page-label">
+                    ACCOUNT REGISTRATION
+                </div>
+
+                <h2>Create Your Account</h2>
+
+                <p class="description">
+
+                    Complete the registration form to
+                    access Smart Sunflower Care.
+
+                </p>
+
+                <div id="existingSession"
+                    class="success-notice"
+                    hidden>
+
+                    <strong>Existing Login Session</strong>
+
+                    <p id="sessionMessage"></p>
+
+                    <a href="index.html"
+                        class="action-btn">
+
+                        Continue to Dashboard
+
+                    </a>
+
+                </div>
+
+                <form id="signupForm">
+
+                    <div class="form-field">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                            id="name"
+                            class="form-input"
+                            autocomplete="name"
+                            placeholder="Enter your full name"
+                            maxlength="80"
+                            required>
+
+                        <p class="field-help">
+                            Enter a display name of up to 80 characters.
+                        </p>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                            id="email"
+                            class="form-input"
+                            autocomplete="username"
+                            placeholder="Enter your email address"
+                            maxlength="254"
+                            required>
+
+                        <p class="field-help">
+
+                            Use a demonstration email address.
+                            No verification email will be sent.
+
+                        </p>
+
+                        <div id="emailStatus"
+                            class="match-message"
+                            aria-live="polite"></div>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input type="password"
+                                id="password"
+                                class="form-input"
+                                autocomplete="new-password"
+                                placeholder="Create your password"
+                                minlength="8"
+                                maxlength="128"
+                                required>
+
+                            <button type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                        <p class="field-help">
+
+                            Use between 8 and 128 characters.
+                            A longer, unique password is recommended.
+
+                        </p>
+
+                    </div>
+
+                    <!-- PASSWORD STRENGTH -->
+
+                    <div class="strength-box">
+
+                        <div class="strength-heading">
+
+                            <span>Password Strength</span>
+
+                            <strong id="strengthText"
+                                aria-live="polite"
+                                style="color:#94a3b8;">
+
+                                Not Entered
+
+                            </strong>
+
+                        </div>
+
+                        <div class="strength-track"
+                            id="strengthProgress"
+                            role="progressbar"
+                            aria-label="Estimated password strength"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0">
+
+                            <div class="strength-fill"
+                                id="strengthBar"></div>
+
+                        </div>
+
+                        <p class="muted">
+
+                            This indicator uses basic password
+                            quality rules and does not guarantee
+                            account security.
+
+                        </p>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input type="password"
+                                id="confirmPassword"
+                                class="form-input"
+                                autocomplete="new-password"
+                                placeholder="Re-enter your password"
+                                maxlength="128"
+                                required>
+
+                            <button type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                                aria-label="Show confirmation password"
+                                aria-pressed="false">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                        <div id="matchMessage"
+                            class="match-message"
+                            aria-live="polite"></div>
+
+                    </div>
+
+                    <!-- ACCOUNT ROLE -->
+
+                    <div class="account-type">
+
+                        <div class="account-icon">👤</div>
+
+                        <div>
+
+                            <h3>Regular User Account</h3>
+
+                            <p>
+
+                                New registrations automatically
+                                receive the regular user role.
+
+                                Administrator access cannot be
+                                selected during registration.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TERMS -->
+
+                    <div class="terms-box">
+
+                        <label class="terms-label">
+
+                            <input type="checkbox"
+                                id="acceptTerms"
+                                required>
+
+                            <span>
+
+                                I understand that this is an
+                                academic demonstration system
+                                using local browser storage.
+
+                                I will not use real personal
+                                passwords or sensitive information.
+
+                            </span>
+
+                        </label>
+
+                        <details>
+
+                            <summary>
+                                Read Prototype Terms
+                            </summary>
+
+                            <p>
+
+                                This system is developed for
+                                educational and demonstration
+                                purposes.
+
+                            </p>
+
+                            <p>
+
+                                Account credentials and cultivation
+                                records are stored locally in
+                                the current browser.
+
+                                Passwords are not securely hashed.
+
+                            </p>
+
+                            <p>
+
+                                Account registration does not
+                                include email ownership verification.
+
+                            </p>
+
+                            <p>
+
+                             Cultivation records are separated
+by individual user accounts within
+the current browser. This data isolation
+is intended for prototype demonstration
+and does not provide production-grade
+security or privacy protection.                              </p>
+
+                            <p>
+
+                                Clearing browser storage may
+                                permanently remove registered
+                                accounts and saved records.
+
+                            </p>
+
+                            <p>
+
+                                Cultivation recommendations are
+                                educational guidance and should
+                                not replace professional agricultural
+                                advice.
+
+                            </p>
+
+                        </details>
+
+                    </div>
+
+                    <div class="form-buttons">
+
+                        <button type="submit"
+                            id="signupButton"
+                            class="action-btn">
+
+                            🌻 Create Account
+
+                        </button>
+
+                        <button type="button"
+                            id="resetButton"
+                            class="action-btn secondary">
+
+                            Clear Form
+
+                        </button>
+
+                    </div>
+
+                    <div id="signupError"
+                        class="error-notice"
+                        role="alert"
+                        hidden></div>
+
+                </form>
+
+                <div class="login-section">
+
+                    <p>Already have an account?</p>
+
+                    <a href="login.html"
+                        class="action-btn secondary">
+
+                        🔑 Sign In to Your Account
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- REGISTRATION PROGRESS -->
+
+            <section class="panel">
+
+                <div class="page-label">
+                    REGISTRATION STATUS
+                </div>
+
+                <h2>📋 Registration Progress</h2>
+
+                <div class="progress-heading">
+
+                    <span>Form Completion</span>
+
+                    <strong id="progressText">0%</strong>
+
+                </div>
+
+                <div class="progress-track"
+                    id="registrationProgress"
+                    role="progressbar"
+                    aria-label="Registration form completion"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
+                    <div class="progress-fill"
+                        id="progressBar"></div>
+
+                </div>
+
+                <div class="requirement" id="checkName">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Valid display name
+
+                </div>
+
+                <div class="requirement" id="checkEmail">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Available email address
+
+                </div>
+
+                <div class="requirement" id="checkPassword">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Valid password length
+
+                </div>
+
+                <div class="requirement" id="checkMatch">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Password confirmation matches
+
+                </div>
+
+                <div class="requirement" id="checkTerms">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Prototype terms accepted
+
+                </div>
+
+                <p class="muted">
+
+                    Complete all five registration requirements
+                    before creating your account.
+
+                </p>
+
+            </section>
+
+        </div>
+
+        <!-- INFORMATION COLUMN -->
+
+        <div>
+
+            <section class="panel system-intro">
+
+                <div class="page-label">
+                    SMART CULTIVATION PLATFORM
+                </div>
+
+                <h2>
+
+                    Plant Smarter.<br>
+                    Grow with Confidence.
+
+                </h2>
+
+                <p class="description">
+
+                    Explore an integrated web-based platform
+                    designed to support sunflower cultivation
+                    from seed selection to harvesting.
+
+                </p>
+
+                <div class="sunflower-art"
+                    aria-label="Decorative sunflower">
+
+                    <span>🌻</span>
+
+                </div>
+
+                <div class="system-stats">
+
+                    <div class="system-stat">
+
+                        <strong>14</strong>
+
+                        <span>System Modules</span>
+
+                    </div>
+
+                    <div class="system-stat">
+
+                        <strong>2</strong>
+
+                        <span>Account Roles</span>
+
+                    </div>
+
+                    <div class="system-stat">
+
+                        <strong>Web</strong>
+
+                        <span>Based Platform</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PASSWORD REQUIREMENTS -->
+
+            <section class="panel">
+
+                <div class="page-label">
+                    PASSWORD QUALITY
+                </div>
+
+                <h2>🛡️ Password Requirements</h2>
+
+                <div class="requirement" id="requireLength">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    8–128 characters
+
+                </div>
+
+                <div class="requirement" id="requireMatch">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Confirmation passwords match
+
+                </div>
+
+                <h3 style="color:#facc15;margin-top:25px;">
+
+                    Recommended Conditions
+
+                </h3>
+
+                <div class="requirement" id="recommendLong">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    At least 12 characters
+
+                </div>
+
+                <div class="requirement" id="recommendUpper">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Uppercase letters
+
+                </div>
+
+                <div class="requirement" id="recommendLower">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Lowercase letters
+
+                </div>
+
+                <div class="requirement" id="recommendNumber">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Numbers
+
+                </div>
+
+                <div class="requirement" id="recommendSymbol">
+
+                    <span class="requirement-icon">⬜</span>
+
+                    Special characters
+
+                </div>
+
+                <p class="muted">
+
+                    Recommended conditions are optional
+                    and contribute to the estimated
+                    password strength.
+
+                </p>
+
+            </section>
+
+            <!-- ACCOUNT BENEFITS -->
+
+            <section class="panel">
+
+                <div class="page-label">
+                    CULTIVATION CAPABILITIES
+                </div>
+
+                <h2>🌱 What You Can Do</h2>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">📊</div>
+
+                    <div class="feature-content">
+
+                        <h3>Smart Dashboard</h3>
+
+                        <p>
+
+                            View cultivation summaries,
+                            important alerts and quick access
+                            to system modules.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">☀️</div>
+
+                    <div class="feature-content">
+
+                        <h3>Sunlight & Plant Protection</h3>
+
+                        <p>
+
+                            Evaluate sunlight conditions
+                            and assess reported pest
+                            and disease symptoms.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">💧</div>
+
+                    <div class="feature-content">
+
+                        <h3>Watering & Maintenance</h3>
+
+                        <p>
+
+                            Calculate watering requirements,
+                            organize schedules and manage
+                            maintenance activities.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🌱</div>
+
+                    <div class="feature-content">
+
+                        <h3>Planting & Seed Management</h3>
+
+                        <p>
+
+                            Compare seed varieties,
+                            estimate planting capacity
+                            and calculate cultivation costs.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🌦️</div>
+
+                    <div class="feature-content">
+
+                        <h3>Live Weather Advisory</h3>
+
+                        <p>
+
+                            Access online weather estimates
+                            and review cultivation risk guidance.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🌻</div>
+
+                    <div class="feature-content">
+
+                        <h3>Harvest & Seed Collection</h3>
+
+                        <p>
+
+                            Assess harvest readiness,
+                            estimate seed yield and
+                            manage local seed inventory.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">💬</div>
+
+                    <div class="feature-content">
+
+                        <h3>Smart Chat Assistant</h3>
+
+                        <p>
+
+                            Receive rule-based sunflower
+                            cultivation guidance and
+                            relevant module suggestions.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">🔔</div>
+
+                    <div class="feature-content">
+
+                        <h3>Notifications & Activity History</h3>
+
+                        <p>
+
+                            Review local cultivation alerts,
+                            reminders and saved activity records.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- GETTING STARTED -->
+
+            <section class="panel">
+
+                <h2>🚀 Getting Started</h2>
+
+                <div class="step-item">
+
+                    <div class="step-number">1</div>
+
+                    <div class="step-content">
+
+                        <h3>Create an Account</h3>
+
+                        <p>
+
+                            Complete the demonstration
+                            registration form.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="step-item">
+
+                    <div class="step-number">2</div>
+
+                    <div class="step-content">
+
+                        <h3>Sign In</h3>
+
+                        <p>
+
+                            Use your registered email
+                            address and password.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="step-item">
+
+                    <div class="step-number">3</div>
+
+                    <div class="step-content">
+
+                        <h3>Explore Your Dashboard</h3>
+
+                        <p>
+
+                            Access the cultivation tools
+                            and review available features.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="step-item">
+
+                    <div class="step-number">4</div>
+
+                    <div class="step-content">
+
+                        <h3>Start Planning</h3>
+
+                        <p>
+
+                            Select sunflower seeds,
+                            create planting plans and
+                            organize cultivation activities.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SECURITY NOTICE -->
+
+            <section class="panel">
+
+                <h2>⚠️ Important Information</h2>
+
+                <div class="warning-notice">
+
+                    <strong>
+                        Academic Demonstration System
+                    </strong>
+
+                    <p>
+
+                        Registration information is stored
+                        in browser LocalStorage.
+
+                    </p>
+
+                    <p>
+
+                        Real email verification, secure
+                        password hashing, server-side
+                        authentication and cross-device
+                        synchronization are not implemented.
+
+                    </p>
+
+                    <p>
+
+                        Account roles do not provide
+                        production-grade access control.
+
+                        Use demonstration credentials only.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- FAQ -->
+
+            <section class="panel">
+
+                <h2>❓ Frequently Asked Questions</h2>
+
+                <details>
+
+                    <summary>
+                        Is registration free?
+                    </summary>
+
+                    <p>
+
+                        Yes. This academic prototype
+                        does not require payment.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Will I receive a verification email?
+                    </summary>
+
+                    <p>
+
+                        No. Registration is performed locally
+                        without an email verification service.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Can I register as an administrator?
+                    </summary>
+
+                    <p>
+
+                        No. Public registration automatically
+                        assigns the regular user role.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Can I access my account on another device?
+                    </summary>
+
+                    <p>
+
+                        Accounts are stored in the current
+                        browser and website origin.
+
+                        They do not automatically synchronize
+                        with other devices.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Can I change my password later?
+                    </summary>
+
+                    <p>
+
+                        Yes. Sign in and access the
+                        Change Password page from
+                        your account profile.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        What if I forget my password?
+                    </summary>
+
+                    <p>
+
+                        The designated test account supports
+                        simulated password recovery.
+
+                        Other local accounts may request
+                        a reset from the demonstration
+                        administrator.
+
+                    </p>
+
+                    <a href="forgot-password.html"
+                        class="text-link">
+
+                        Account Recovery →
+
+                    </a>
+
+                </details>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <footer class="signup-footer">
+
+        🌻 Smart Sunflower Care and Seed Monitoring System
+
+        <p>
+
+            Intelligent Cultivation Management |
+            Academic Web-Based Prototype
+
+        </p>
+
+    </footer>
+
+</main>
+
+<script>
+
+(function () {
+
+"use strict";
+
+const get = id => document.getElementById(id);
+
+const USERS_KEY = "sunflowerUsers";
+
+const SESSION_KEY = "sunflowerCurrentUser";
+
+const RESERVED_EMAIL = "admin@sunflower.com";
+
+let busy = false;
+
+let storageReady = false;
+
+let existingSession = false;
+
+let registeredUsers = [];
+
+// NORMALIZE EMAIL
+
+function normalizeEmail(email) {
+
+    return String(email || "")
+        .trim()
+        .toLowerCase();
+
+}
+
+// READ REGISTERED ACCOUNTS
+
+function readUsers() {
+
+    const raw = localStorage.getItem(USERS_KEY);
+
+    const users = JSON.parse(raw || "[]");
+
+    if (!Array.isArray(users)) {
+
+        throw new Error("Invalid account storage.");
+
+    }
+
+    return users;
+
+}
+
+// CHECK ACCOUNT EMAIL
+
+function emailExists(email,users) {
+
+    return users.some(user =>
+
+        user &&
+
+        normalizeEmail(user.email) === email
+
+    );
+
+}
+
+// VALIDATE EMAIL FORMAT
+
+function validEmail(email) {
+
+    return email.length <= 254 &&
+
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
+
+        get("email").validity.valid;
+
+}
+
+// POPUP NOTIFICATIONS
+
+function notify(type,message) {
+
+    if (window.Swal) {
+
+        return Swal.fire({
+
+            icon: type,
+
+            title: type === "success"
+
+                ? "Success"
+
+                : type === "error"
+
+                ? "Error"
+
+                : "Notice",
+
+            text: message,
+
+            confirmButtonColor: "#ca8a04",
+
+            allowOutsideClick: false
+
+        });
+
+    }
+
+    window.alert(message);
+
+    return Promise.resolve();
+
+}
+
+// INLINE ERROR
+
+function showError(message) {
+
+    get("signupError").textContent = message;
+
+    get("signupError").hidden = false;
+
+}
+
+function clearError() {
+
+    get("signupError").textContent = "";
+
+    get("signupError").hidden = true;
+
+}
+
+// UPDATE CHECKLIST
+
+function setRequirement(id,passed) {
+
+    const row = get(id);
+
+    row.classList.toggle("passed",passed);
+
+    row.querySelector(".requirement-icon")
+
+        .textContent = passed ? "✅" : "⬜";
+
+}
+
+// PASSWORD STRENGTH
+
+function evaluateStrength(password) {
+
+    if (!password) {
+
+        return {
+
+            score: 0,
+
+            label: "Not Entered",
+
+            color: "#94a3b8"
+
+        };
+
+    }
+
+    let score = 0;
+
+    if (password.length >= 8) score += 20;
+
+    if (password.length >= 12) score += 25;
+
+    if (password.length >= 16) score += 15;
+
+    if (/[A-Z]/.test(password)) score += 10;
+
+    if (/[a-z]/.test(password)) score += 10;
+
+    if (/[0-9]/.test(password)) score += 10;
+
+    if (/[^A-Za-z0-9\s]/.test(password)) score += 10;
+
+    const commonPattern =
+
+        /password|123456|qwerty|letmein|admin/i
+
+        .test(password);
+
+    const repeatedCharacters =
+
+        /^(.)\1+$/.test(password);
+
+    if (
+
+        password.length < 8 ||
+
+        commonPattern ||
+
+        repeatedCharacters ||
+
+        !password.trim()
+
+    ) {
+
+        score = Math.min(score,25);
+
+    }
+
+    score = Math.max(0,Math.min(100,score));
+
+    if (score < 40) {
+
+        return {
+
+            score,
+
+            label: "Weak",
+
+            color: "#ef4444"
+
+        };
+
+    }
+
+    if (score < 65) {
+
+        return {
+
+            score,
+
+            label: "Fair",
+
+            color: "#f59e0b"
+
+        };
+
+    }
+
+    if (score < 85) {
+
+        return {
+
+            score,
+
+            label: "Good",
+
+            color: "#38bdf8"
+
+        };
+
+    }
+
+    return {
+
+        score,
+
+        label: "Strong",
+
+        color: "#22c55e"
+
+    };
+
+}
+
+// READ FORM VALUES
+
+function formValues() {
+
+    return {
+
+        name: get("name").value.trim(),
+
+        email: normalizeEmail(get("email").value),
+
+        password: get("password").value,
+
+        confirmation: get("confirmPassword").value,
+
+        accepted: get("acceptTerms").checked
+
+    };
+
+}
+
+// VALIDATE FORM
+
+function validateForm(values,users) {
+
+    return {
+
+        name:
+
+            values.name.length >= 1 &&
+
+            values.name.length <= 80,
+
+        email:
+
+            storageReady &&
+
+            validEmail(values.email) &&
+
+            values.email !== RESERVED_EMAIL &&
+
+            !emailExists(values.email,users),
+
+        password:
+
+            values.password.length >= 8 &&
+
+            values.password.length <= 128 &&
+
+            Boolean(values.password.trim()),
+
+        match:
+
+            Boolean(values.password) &&
+
+            Boolean(values.confirmation) &&
+
+            values.password === values.confirmation,
+
+        terms:
+
+            values.accepted
+
+    };
+
+}
+
+// UPDATE EMAIL STATUS
+
+function updateEmailStatus(email) {
+
+    const status = get("emailStatus");
+
+    if (!email) {
+
+        status.textContent = "";
+
+        return;
+
+    }
+
+    if (!storageReady) {
+
+        status.textContent =
+
+            "Account storage is unavailable.";
+
+        status.style.color = "#f87171";
+
+        return;
+
+    }
+
+    if (!validEmail(email)) {
+
+        status.textContent =
+
+            "Enter a valid email address.";
+
+        status.style.color = "#f87171";
+
+        return;
+
+    }
+
+    if (email === RESERVED_EMAIL) {
+
+        status.textContent =
+
+            "This email is reserved for the system administrator.";
+
+        status.style.color = "#f87171";
+
+        return;
+
+    }
+
+    if (emailExists(email,registeredUsers)) {
+
+        status.textContent =
+
+            "This email is already registered.";
+
+        status.style.color = "#f87171";
+
+        return;
+
+    }
+
+    status.textContent =
+
+        "✓ Email available in local account storage.";
+
+    status.style.color = "#22c55e";
+
+}
+
+// UPDATE FORM INDICATORS
+
+function updateIndicators() {
+
+    const values = formValues();
+
+    const checks = validateForm(
+
+        values,
+
+        registeredUsers
+
+    );
+
+    setRequirement("checkName",checks.name);
+
+    setRequirement("checkEmail",checks.email);
+
+    setRequirement("checkPassword",checks.password);
+
+    setRequirement("checkMatch",checks.match);
+
+    setRequirement("checkTerms",checks.terms);
+
+    setRequirement("requireLength",checks.password);
+
+    setRequirement("requireMatch",checks.match);
+
+    setRequirement(
+
+        "recommendLong",
+
+        values.password.length >= 12
+
+    );
+
+    setRequirement(
+
+        "recommendUpper",
+
+        /[A-Z]/.test(values.password)
+
+    );
+
+    setRequirement(
+
+        "recommendLower",
+
+        /[a-z]/.test(values.password)
+
+    );
+
+    setRequirement(
+
+        "recommendNumber",
+
+        /[0-9]/.test(values.password)
+
+    );
+
+    setRequirement(
+
+        "recommendSymbol",
+
+        /[^A-Za-z0-9\s]/.test(values.password)
+
+    );
+
+    const strength = evaluateStrength(values.password);
+
+    get("strengthText").textContent = strength.label;
+
+    get("strengthText").style.color = strength.color;
+
+    get("strengthBar").style.width = strength.score + "%";
+
+    get("strengthBar").style.background = strength.color;
+
+    get("strengthProgress").setAttribute(
+
+        "aria-valuenow",
+
+        strength.score
+
+    );
+
+    const matchMessage = get("matchMessage");
+
+    if (!values.confirmation) {
+
+        matchMessage.textContent = "";
+
+    } else if (checks.match) {
+
+        matchMessage.textContent = "✓ Passwords match.";
+
+        matchMessage.style.color = "#22c55e";
+
+    } else {
+
+        matchMessage.textContent =
+
+            "✕ Passwords do not match.";
+
+        matchMessage.style.color = "#ef4444";
+
+    }
+
+    updateEmailStatus(values.email);
+
+    const completed = Object.values(checks)
+
+        .filter(Boolean).length;
+
+    const progress = completed * 20;
+
+    get("progressText").textContent = progress + "%";
+
+    get("progressBar").style.width = progress + "%";
+
+    get("registrationProgress").setAttribute(
+
+        "aria-valuenow",
+
+        progress
+
+    );
+
+    get("signupButton").disabled =
+
+        busy ||
+
+        !storageReady ||
+
+        existingSession ||
+
+        completed !== 5;
+
+    get("resetButton").disabled = busy;
+
+}
+
+// SHOW AND HIDE PASSWORDS
+
+document.querySelectorAll(".toggle-password")
+
+    .forEach(button => {
+
+        button.addEventListener("click",function () {
+
+            const input = get(this.dataset.target);
+
+            const visible = input.type === "password";
+
+            input.type = visible ? "text" : "password";
+
+            this.textContent = visible ? "Hide" : "Show";
+
+            this.setAttribute(
+
+                "aria-pressed",
+
+                String(visible)
+
+            );
+
+            this.setAttribute(
+
+                "aria-label",
+
+                (visible ? "Hide " : "Show ") +
+
+                (this.dataset.target === "confirmPassword"
+
+                    ? "confirmation password"
+
+                    : "password")
+
+            );
+
+        });
+
+    });
+
+// CLEAR FORM
+
+function clearForm() {
+
+    get("signupForm").reset();
+
+    ["password","confirmPassword"].forEach(id => {
+
+        get(id).type = "password";
+
+    });
+
+    document.querySelectorAll(".toggle-password")
+
+        .forEach(button => {
+
+            button.textContent = "Show";
+
+            button.setAttribute("aria-pressed","false");
+
+            button.setAttribute(
+
+                "aria-label",
+
+                button.dataset.target === "confirmPassword"
+
+                    ? "Show confirmation password"
+
+                    : "Show password"
+
+            );
+
+        });
+
+    clearError();
+
+    updateIndicators();
+
+}
+
+// CHECK EXISTING SESSION
+
+function checkSession() {
+
+    existingSession = false;
+
+    try {
+
+        const session = JSON.parse(
+
+            localStorage.getItem(SESSION_KEY) || "null"
+
+        );
+
+        if (session && session.email) {
+
+            const account = registeredUsers.find(user =>
+
+                user &&
+
+                normalizeEmail(user.email) ===
+
+                normalizeEmail(session.email)
+
+            );
+
+            if (account && account.status !== "inactive") {
+
+                existingSession = true;
+
+                get("sessionMessage").textContent =
+
+                    "You are currently signed in as " +
+
+                    (account.name || account.email) +
+
+                    ". Sign out before creating another account.";
+
+            } else {
+
+                localStorage.removeItem(SESSION_KEY);
+
             }
 
-            let users = JSON.parse(localStorage.getItem("sunflowerUsers")) || [];
+        }
 
-            if (users.some(user => user.email === email)) {
-                showWarning("This email is already registered!");
+    } catch {
+
+        existingSession = false;
+
+    }
+
+    get("existingSession").hidden = !existingSession;
+
+    get("signupForm").hidden = existingSession;
+
+    updateIndicators();
+
+}
+
+// REGISTER ACCOUNT
+
+get("signupForm").addEventListener(
+
+    "submit",
+
+    async function (event) {
+
+        event.preventDefault();
+
+        if (busy || !storageReady) return;
+
+        clearError();
+
+        let accountSaved = false;
+
+        try {
+
+            // Read current storage again before registration.
+
+            registeredUsers = readUsers();
+
+            checkSession();
+
+            if (existingSession) {
+
+                await notify(
+
+                    "warning",
+
+                    "Please sign out before registering another account."
+
+                );
+
                 return;
+
             }
 
-            users.push({
-    name: name,
-    email: email,
-    password: password,
-    role: "user"
+            const values = formValues();
+
+            const checks = validateForm(
+
+                values,
+
+                registeredUsers
+
+            );
+
+            if (!checks.name) {
+
+                showError("Enter a valid display name.");
+
+                return;
+
+            }
+
+            if (values.email === RESERVED_EMAIL) {
+
+                showError(
+
+                    "This email is reserved for the system administrator."
+
+                );
+
+                return;
+
+            }
+
+            if (emailExists(values.email,registeredUsers)) {
+
+                showError("This email is already registered.");
+
+                updateIndicators();
+
+                await notify(
+
+                    "warning",
+
+                    "This email is already registered. Please sign in or use another demonstration email."
+
+                );
+
+                return;
+
+            }
+
+            if (!checks.email) {
+
+                showError("Enter a valid email address.");
+
+                return;
+
+            }
+
+            if (!checks.password) {
+
+                showError(
+
+                    "Password must contain 8 to 128 characters and cannot contain only spaces."
+
+                );
+
+                return;
+
+            }
+
+            if (!checks.match) {
+
+                showError("Passwords do not match.");
+
+                return;
+
+            }
+
+            if (!checks.terms) {
+
+                showError(
+
+                    "Please accept the prototype terms before registering."
+
+                );
+
+                return;
+
+            }
+
+            busy = true;
+
+            updateIndicators();
+
+            get("signupButton").textContent =
+
+                "Creating Account...";
+
+            const createdAt = new Date().toISOString();
+
+            // Public registration always creates a regular user.
+
+            registeredUsers.push({
+
+                name: values.name,
+
+                email: values.email,
+
+                password: values.password,
+
+                role: "user",
+status: "active",
+
+                createdAt: createdAt,
+
+                updatedAt: createdAt,
+
+                passwordUpdatedAt: createdAt
+
+            });
+
+            localStorage.setItem(
+
+                USERS_KEY,
+
+                JSON.stringify(registeredUsers)
+
+            );
+
+            accountSaved = true;
+
+            clearForm();
+
+            await notify(
+
+                "success",
+
+                "Account created successfully! Welcome to Smart Sunflower Care, " +
+
+                values.name +
+
+                ". Please sign in using your registered account."
+
+            );
+
+            window.location.replace("login.html");
+
+        } catch {
+
+            if (accountSaved) {
+
+                window.location.replace("login.html");
+
+                return;
+
+            }
+
+            try {
+
+                registeredUsers = readUsers();
+
+            } catch {
+
+                storageReady = false;
+
+            }
+
+            showError(
+
+                "Unable to create your account. Please check browser storage and try again."
+
+            );
+
+            await notify(
+
+                "error",
+
+                "Account registration could not be completed."
+
+            );
+
+        } finally {
+
+            busy = false;
+
+            get("signupButton").textContent =
+
+                "🌻 Create Account";
+
+            updateIndicators();
+
+        }
+
+    }
+
+);
+
+// FORM EVENTS
+
+[
+
+    "name",
+
+    "email",
+
+    "password",
+
+    "confirmPassword"
+
+].forEach(id => {
+
+    get(id).addEventListener("input",function () {
+
+        clearError();
+
+        updateIndicators();
+
+    });
+
 });
-            localStorage.setItem("sunflowerUsers", JSON.stringify(users));
 
-           document.getElementById("signupForm").reset();
+get("acceptTerms").addEventListener(
 
-showSuccess("Account created successfully!")
-    .then(() => {
-        window.location.href = "login.html";
-    });        });
-    </script>
+    "change",
+
+    updateIndicators
+
+);
+
+get("resetButton").addEventListener(
+
+    "click",
+
+    clearForm
+
+);
+
+// INITIALIZATION
+
+function initialize() {
+
+    try {
+
+        registeredUsers = readUsers();
+
+        storageReady = true;
+
+        checkSession();
+
+    } catch {
+
+        storageReady = false;
+
+        showError(
+
+            "Account storage is unavailable or invalid. Registration has been disabled."
+
+        );
+
+    }
+
+    updateIndicators();
+
+}
+
+// REFRESH ACCOUNT DATA
+
+function refreshAccounts() {
+
+    if (busy) return;
+
+    try {
+
+        registeredUsers = readUsers();
+
+        storageReady = true;
+
+        checkSession();
+
+    } catch {
+
+        storageReady = false;
+
+        showError("Unable to read local account storage.");
+
+        updateIndicators();
+
+    }
+
+}
+
+window.addEventListener("storage",function (event) {
+
+    if (
+
+        event.key === USERS_KEY ||
+
+        event.key === SESSION_KEY ||
+
+        event.key === null
+
+    ) {
+
+        refreshAccounts();
+
+    }
+
+});
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    function () {
+
+        if (!document.hidden) {
+
+            refreshAccounts();
+
+        }
+
+    }
+
+);
+
+window.addEventListener("pageshow",function (event) {
+
+    if (event.persisted && !busy) {
+
+        clearForm();
+
+        refreshAccounts();
+
+    }
+
+});
+
+initialize();
+
+})();
+
+</script>
 
 </body>
 </html>

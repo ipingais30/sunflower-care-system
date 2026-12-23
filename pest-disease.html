@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="account-storage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Pest & Disease Control</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #ffffff;
+}
+
+header {
+    background: #1e293b;
+    padding: 20px;
+    border-bottom: 2px solid #facc15;
+}
+
+header a {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* HERO BANNER */
+
+.pest-hero {
+    background: linear-gradient(
+        120deg,
+        #1e293b,
+        #164e63
+    );
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.pest-hero-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.pest-page-label {
+    color: #facc15;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.pest-hero h1 {
+    color: #facc15;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.pest-hero p {
+    line-height: 1.7;
+}
+
+.pest-note {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.pest-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.pest-stat-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.pest-stat-icon {
+    font-size: 28px;
+}
+
+.pest-stat-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pest-stat-card h2 {
+    color: #facc15;
+    font-size: 30px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.pest-stat-card small {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* MAIN CONTENT */
+
+.pest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.pest-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.pest-card h2 {
+    color: #facc15;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.pest-card h3 {
+    color: #facc15;
+}
+
+.pest-small {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pest-card label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pest-card input,
+.pest-card select {
+    width: 100%;
+    padding: 13px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.pest-card input:focus,
+.pest-card select:focus {
+    outline: 1px solid #facc15;
+}
+
+.pest-card input::placeholder {
+    color: #94a3b8;
+}
+
+/* SYMPTOM SELECTION */
+
+.symptom-counter {
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 15px 0;
+    color: #facc15;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.pest-card .symptom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.pest-card .symptom:hover {
+    border-color: #facc15;
+}
+
+.pest-card .symptom.selected {
+    border-color: #facc15;
+    background: #29271c;
+}
+
+.pest-card .symptom input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #facc15;
+}
+
+/* BUTTONS */
+
+.pest-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pest-btn:hover {
+    background: #eab308;
+}
+
+.pest-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.pest-secondary {
+    background: #334155;
+    color: #ffffff;
+}
+
+.pest-secondary:hover {
+    background: #475569;
+}
+
+.pest-danger {
+    background: #7f1d1d;
+    color: #ffffff;
+}
+
+.pest-danger:hover {
+    background: #991b1b;
+}
+
+/* PHOTO PREVIEW */
+
+.pest-preview {
+    display: none;
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 15px;
+    background: #0f172a;
+    border: 1px solid #334155;
+}
+
+.photo-name {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* DIAGNOSIS RESULTS */
+
+.diagnosis-panel {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.diagnosis-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.result-title {
+    color: #facc15;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.risk {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 25px;
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: bold;
+    background: #334155;
+    color: #ffffff;
+}
+
+.risk.high {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.risk.medium {
+    background: #713f12;
+    color: #fde68a;
+}
+
+.risk.low {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.pest-info {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.pest-info strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.pest-info p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.risk-guide {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.risk-guide-item {
+    padding: 14px;
+    border-radius: 10px;
+    background: #0f172a;
+    border-left: 4px solid;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* REFERENCE LIBRARY */
+
+.pest-library {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.pest-library-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    line-height: 1.7;
+}
+
+.pest-library-icon {
+    font-size: 35px;
+}
+
+.pest-library-item h3 {
+    font-size: 17px;
+}
+
+.pest-library-item p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.pest-library-item a {
+    display: inline-block;
+    background: #334155;
+    color: #facc15;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pest-library-item a:hover {
+    background: #475569;
+}
+
+/* HISTORY */
+
+.history-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.pest-history-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #facc15;
+    padding: 20px;
+    margin-top: 12px;
+    border-radius: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.pest-history-item strong {
+    color: #facc15;
+    font-size: 17px;
+}
+
+.pest-history-item div {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.pest-history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.pest-history-actions button {
+    width: auto;
+    padding: 10px 15px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.pest-empty {
+    background: #0f172a;
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .pest-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pest-library {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .pest-hero {
+        padding: 24px;
+    }
+
+    .pest-hero h1 {
+        font-size: 26px;
+    }
+
+    .pest-grid,
+    .pest-library,
+    .history-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .pest-card {
+        padding: 18px;
+    }
+
+    .pest-stat-card {
+        padding: 16px;
+    }
+
+    .pest-stat-card h2 {
+        font-size: 25px;
+    }
+
+    .result-title {
+        font-size: 21px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .pest-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <!-- HERO BANNER -->
+
+    <section class="pest-hero">
+
+        <div class="pest-hero-icon">🛡️ 🌻</div>
+
+        <p class="pest-page-label">
+            SMART CULTIVATION MANAGEMENT
+        </p>
+
+        <h1>Smart Pest & Disease Control</h1>
+
+        <p>
+            Identify possible sunflower pests and diseases,
+            assess affected planting areas, evaluate damage
+            severity and receive practical treatment
+            and prevention recommendations.
+        </p>
+
+        <p class="pest-note">
+            Assessments use user-entered symptoms and
+            rule-based analysis. Automated AI image
+            diagnosis is not enabled.
+        </p>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="pest-stats">
+
+        <div class="pest-stat-card">
+
+            <div class="pest-stat-icon">📋</div>
+
+            <p>Total Assessments</p>
+
+            <h2 id="totalAssessments">0</h2>
+
+            <small>All saved plant health records</small>
+
+        </div>
+
+        <div class="pest-stat-card">
+
+            <div class="pest-stat-icon">🌻</div>
+
+            <p>Recorded Affected Plants</p>
+
+            <h2 id="totalAffected">0</h2>
+
+            <small>
+                Sum across records; plants may be
+                counted more than once
+            </small>
+
+        </div>
+
+        <div class="pest-stat-card">
+
+            <div class="pest-stat-icon">⚠️</div>
+
+            <p>High Risk Records</p>
+
+            <h2 id="highRiskCount"
+            style="color:#f87171;">0</h2>
+
+            <small>Saved high-risk assessments</small>
+
+        </div>
+
+        <div class="pest-stat-card">
+
+            <div class="pest-stat-icon">🛡️</div>
+
+            <p>Latest Risk Level</p>
+
+            <h2 id="latestRisk">—</h2>
+
+            <small>Most recently saved assessment</small>
+
+        </div>
+
+    </section>
+
+    <!-- ASSESSMENT -->
+
+    <div class="pest-grid">
+
+        <section class="pest-card">
+
+            <h2>🔍 Plant Health Assessment</h2>
+
+            <p class="pest-small">
+                Enter planting area details and select
+                the symptoms observed on affected plants.
+            </p>
+
+            <form id="diagnosisForm">
+
+                <label for="area">
+                    Planting Area / Batch Name
+                </label>
+
+                <input type="text"
+                id="area"
+                maxlength="100"
+                placeholder="Example: Farm Area A"
+                required>
+
+                <label for="affected">
+                    Estimated Number of Affected Plants
+                </label>
+
+                <input type="number"
+                id="affected"
+                min="1"
+                max="1000000"
+                step="1"
+                placeholder="Example: 10"
+                required>
+
+                <label for="severity">
+                    Observed Damage Severity
+                </label>
+
+                <select id="severity">
+
+                    <option value="mild">
+                        Mild - Minor visible damage
+                    </option>
+
+                    <option value="moderate">
+                        Moderate - Noticeable damage
+                    </option>
+
+                    <option value="severe">
+                        Severe - Extensive damage
+                    </option>
+
+                </select>
+
+                <h3>Select Observed Symptoms</h3>
+
+                <div class="symptom-counter"
+                id="symptomCounter">
+                    0 of 10 symptoms selected
+                </div>
+
+                <label class="symptom">
+                    <input type="checkbox" value="yellow">
+                    Yellow leaves
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="white">
+                    White powder on leaves
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="rust">
+                    Orange or brown raised spots
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="holes">
+                    Holes or chewed leaves
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="insects">
+                    Small insects on leaves or stems
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="sticky">
+                    Sticky residue on leaves
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="wilting">
+                    Wilting or drooping leaves
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="rot">
+                    Soft or rotting stems
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="mold">
+                    Cotton-like white fungal growth
+                </label>
+
+                <label class="symptom">
+                    <input type="checkbox" value="dry">
+                    Dry or crispy leaf edges
+                </label>
+
+                <label for="photo">
+                    Upload Plant Photo (Optional)
+                </label>
+
+                <input type="file"
+                id="photo"
+                accept="image/jpeg,image/png,image/webp">
+
+                <img id="preview"
+                class="pest-preview"
+                alt="Uploaded plant photo">
+
+                <div id="photoName"
+                class="photo-name"></div>
+
+                <p class="pest-small">
+                    Supported formats: JPG, PNG and WEBP.
+                    Maximum file size: 5 MB.
+                    Photos are for visual reference only
+                    and are not saved in diagnosis history.
+                </p>
+
+                <button type="submit"
+                class="pest-btn">
+                    🔍 Analyze Plant Condition
+                </button>
+
+                <button type="reset"
+                class="pest-btn pest-secondary">
+                    Reset Assessment
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- DIAGNOSIS RESULTS -->
+
+        <div>
+
+            <section class="pest-card">
+
+                <h2>📊 Diagnosis Results</h2>
+
+                <p class="pest-small">
+                    Review possible plant conditions,
+                    estimated risk and recommended actions.
+                </p>
+
+                <div class="diagnosis-panel">
+
+                    <div class="diagnosis-icon"
+                    id="diagnosisIcon">
+                        🛡️
+                    </div>
+
+                    <div class="result-title"
+                    id="result">
+                        Waiting for Assessment
+                    </div>
+
+                    <div class="risk" id="risk">
+                        Risk Level: --
+                    </div>
+
+                </div>
+
+                <div class="pest-info">
+
+                    <strong>🔎 Possible Cause</strong>
+
+                    <p id="cause">
+                        Select symptoms to begin analysis.
+                    </p>
+
+                </div>
+
+                <div class="pest-info">
+
+                    <strong>💊 Recommended Treatment</strong>
+
+                    <p id="treatment">
+                        Treatment recommendations
+                        will appear here.
+                    </p>
+
+                </div>
+
+                <div class="pest-info">
+
+                    <strong>🛡️ Prevention Guide</strong>
+
+                    <p id="prevention">
+                        Prevention advice will appear here.
+                    </p>
+
+                </div>
+
+                <div class="pest-info">
+
+                    <strong>🌻 Affected Plant Summary</strong>
+
+                    <p id="summary">
+                        No assessment completed.
+                    </p>
+
+                </div>
+
+                <div class="pest-info">
+
+                    <strong>📋 Recommended Next Action</strong>
+
+                    <p id="nextAction">
+                        Complete an assessment to receive
+                        recommended next actions.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                class="pest-btn"
+                id="saveButton"
+                disabled>
+                    💾 Save Diagnosis
+                </button>
+
+                <p class="pest-small">
+                    This tool uses predefined symptom-matching
+                    rules. Results are possible conditions,
+                    not confirmed scientific diagnoses.
+                    Consult an agricultural specialist for
+                    serious or uncertain plant problems.
+                </p>
+
+            </section>
+
+            <!-- RISK GUIDE -->
+
+            <section class="pest-card">
+
+                <h2>⚠️ Risk Level Guide</h2>
+
+                <div class="risk-guide">
+
+                    <div class="risk-guide-item"
+                    style="border-color:#22c55e;">
+
+                        <strong style="color:#4ade80;">
+                            LOW RISK
+                        </strong>
+
+                        <p>
+                            Continue regular inspections
+                            and monitor changes in symptoms.
+                        </p>
+
+                    </div>
+
+                    <div class="risk-guide-item"
+                    style="border-color:#facc15;">
+
+                        <strong style="color:#facc15;">
+                            MEDIUM RISK
+                        </strong>
+
+                        <p>
+                            Inspect affected plants more
+                            closely and verify the possible
+                            cause before treatment.
+                        </p>
+
+                    </div>
+
+                    <div class="risk-guide-item"
+                    style="border-color:#ef4444;">
+
+                        <strong style="color:#f87171;">
+                            HIGH RISK
+                        </strong>
+
+                        <p>
+                            Prioritize inspection and seek
+                            agricultural advice promptly.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="pest-small">
+                    Risk levels are based on selected
+                    symptoms and observed severity.
+                    Low risk does not guarantee that
+                    plants are disease-free.
+                </p>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- REFERENCE LIBRARY -->
+
+    <section class="pest-card">
+
+        <h2>📚 Pest & Disease Reference Library</h2>
+
+        <p class="pest-small">
+            Explore common sunflower problems,
+            visible symptoms and general prevention guidance.
+        </p>
+
+        <div class="pest-library">
+
+            <article class="pest-library-item">
+
+                <div class="pest-library-icon">🍃</div>
+
+                <h3>Powdery Mildew</h3>
+
+                <p>
+                    White powder-like fungal patches
+                    appearing on leaf surfaces.
+                </p>
+
+                <p>
+                    <strong>Prevention:</strong>
+                    Maintain adequate airflow and
+                    suitable plant spacing.
+                </p>
+
+                <a href="https://en.wikipedia.org/wiki/Powdery_mildew"
+                target="_blank"
+                rel="noopener noreferrer">
+                    View Reference →
+                </a>
+
+            </article>
+
+            <article class="pest-library-item">
+
+                <div class="pest-library-icon">🟤</div>
+
+                <h3>Sunflower Rust</h3>
+
+                <p>
+                    Orange or brown raised fungal
+                    pustules appearing on leaves.
+                </p>
+
+                <p>
+                    <strong>Prevention:</strong>
+                    Reduce prolonged leaf wetness
+                    and inspect plants regularly.
+                </p>
+
+                <a href="https://en.wikipedia.org/wiki/Puccinia_helianthi"
+                target="_blank"
+                rel="noopener noreferrer">
+                    View Reference →
+                </a>
+
+            </article>
+
+            <article class="pest-library-item">
+
+                <div class="pest-library-icon">🐛</div>
+
+                <h3>Aphid Infestation</h3>
+
+                <p>
+                    Small sap-feeding insects that
+                    may produce sticky residue.
+                </p>
+
+                <p>
+                    <strong>Prevention:</strong>
+                    Inspect leaf undersides and
+                    protect beneficial insects.
+                </p>
+
+                <a href="https://en.wikipedia.org/wiki/Aphid"
+                target="_blank"
+                rel="noopener noreferrer">
+                    View Reference →
+                </a>
+
+            </article>
+
+            <article class="pest-library-item">
+
+                <div class="pest-library-icon">🦋</div>
+
+                <h3>Leaf-Chewing Pests</h3>
+
+                <p>
+                    Caterpillars and other insects
+                    may create holes in sunflower leaves.
+                </p>
+
+                <p>
+                    <strong>Prevention:</strong>
+                    Perform regular inspections
+                    and identify pests early.
+                </p>
+
+                <a href="https://en.wikipedia.org/wiki/Caterpillar"
+                target="_blank"
+                rel="noopener noreferrer">
+                    View Reference →
+                </a>
+
+            </article>
+
+            <article class="pest-library-item">
+
+                <div class="pest-library-icon">🦠</div>
+
+                <h3>White Mold</h3>
+
+                <p>
+                    Cotton-like fungal growth
+                    and possible stem deterioration.
+                </p>
+
+                <p>
+                    <strong>Prevention:</strong>
+                    Improve drainage, airflow
+                    and crop rotation practices.
+                </p>
+
+                <a href="https://en.wikipedia.org/wiki/Sclerotinia_sclerotiorum"
+                target="_blank"
+                rel="noopener noreferrer">
+                    View Reference →
+                </a>
+
+            </article>
+
+            <article class="pest-library-item">
+
+                <div class="pest-library-icon">🥀</div>
+
+                <h3>Plant Wilting</h3>
+
+                <p>
+                    Drooping leaves caused by possible
+                    water stress, root damage or disease.
+                </p>
+
+                <p>
+                    <strong>Prevention:</strong>
+                    Maintain appropriate watering
+                    and inspect soil drainage.
+                </p>
+
+                <a href="https://en.wikipedia.org/wiki/Wilt_disease"
+                target="_blank"
+                rel="noopener noreferrer">
+                    View Reference →
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- DIAGNOSIS HISTORY -->
+
+    <section class="pest-card">
+
+        <h2>📋 Diagnosis History</h2>
+
+        <p class="pest-small">
+            Search, review and manage previously saved
+            plant health assessments.
+        </p>
+
+        <div class="history-filters">
+
+            <div>
+
+                <label for="historySearch">
+                    Search Records
+                </label>
+
+                <input type="search"
+                id="historySearch"
+                placeholder="Search area or disease...">
+
+            </div>
+
+            <div>
+
+                <label for="historyFilter">
+                    Filter by Risk Level
+                </label>
+
+                <select id="historyFilter">
+
+                    <option value="all">
+                        All Risk Levels
+                    </option>
+
+                    <option value="HIGH">
+                        High Risk
+                    </option>
+
+                    <option value="MEDIUM">
+                        Medium Risk
+                    </option>
+
+                    <option value="LOW">
+                        Low Risk
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div id="historyList">
+
+            <div class="pest-empty">
+                No diagnosis records available.
+            </div>
+
+        </div>
+
+        <button type="button"
+        class="pest-btn pest-danger"
+        id="clearButton">
+            Clear Diagnosis History
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    🌻 Smart Sunflower Care System
+    | Smart Pest & Disease Control
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+const storageKey = "sunflowerDiseaseHistory";
+
+let currentDiagnosis = null;
+let previewURL = null;
+
+const pestElement = function(id) {
+    return document.getElementById(id);
+};
+
+/* POPUP FUNCTIONS */
+
+function notify(title, message, icon) {
+
+    if (typeof Swal !== "undefined") {
+
+        return Swal.fire({
+            title: title,
+            text: message,
+            icon: icon,
+            background: "#1e293b",
+            color: "#ffffff",
+            confirmButtonColor: "#ca8a04"
+        });
+
+    }
+
+    alert(title + "\n" + message);
+
+    return Promise.resolve();
+
+}
+
+async function confirmPestAction(title, message) {
+
+    if (typeof Swal !== "undefined") {
+
+        const result = await Swal.fire({
+
+            title: title,
+            text: message,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, continue",
+            confirmButtonColor: "#ef4444",
+            background: "#1e293b",
+            color: "#ffffff"
+
+        });
+
+        return result.isConfirmed;
+
+    }
+
+    return confirm(message);
+
+}
+
+/* DISEASE KNOWLEDGE BASE */
+
+const diseases = [
+
+    {
+        name: "Possible Powdery Mildew",
+
+        symptoms: {
+            white: 5,
+            yellow: 1
+        },
+
+        cause:
+            "Possible fungal infection affecting leaf surfaces.",
+
+        treatment:
+            "Inspect affected leaves, remove heavily infected material where appropriate and improve airflow. Consult a specialist about approved fungicides if needed.",
+
+        prevention:
+            "Maintain suitable plant spacing and avoid overcrowding."
+    },
+
+    {
+        name: "Possible Sunflower Rust",
+
+        symptoms: {
+            rust: 5,
+            yellow: 1
+        },
+
+        cause:
+            "Possible rust fungal infection.",
+
+        treatment:
+            "Inspect both sides of affected leaves and seek confirmation before applying any treatment. Remove severely infected material where appropriate.",
+
+        prevention:
+            "Use suitable resistant varieties when available and reduce prolonged leaf wetness."
+    },
+
+    {
+        name: "Possible Aphid Infestation",
+
+        symptoms: {
+            insects: 3,
+            sticky: 4,
+            yellow: 1
+        },
+
+        cause:
+            "Possible sap-feeding insect infestation.",
+
+        treatment:
+            "Inspect leaf undersides and stems. For small infestations, consider gentle water spraying where suitable. Use approved pest-control products only according to their labels.",
+
+        prevention:
+            "Inspect plants regularly and protect beneficial insects."
+    },
+
+    {
+        name: "Possible Leaf-Chewing Pests",
+
+        symptoms: {
+            holes: 5,
+            insects: 2
+        },
+
+        cause:
+            "Possible caterpillars, beetles or other leaf-chewing insects.",
+
+        treatment:
+            "Inspect damaged leaves and identify the pest before treatment. Remove visible pests manually when practical.",
+
+        prevention:
+            "Inspect planting areas regularly and use appropriate physical barriers when suitable."
+    },
+
+    {
+        name: "Possible White Mold or Stem Rot",
+
+        symptoms: {
+            mold: 5,
+            rot: 4,
+            wilting: 2
+        },
+
+        cause:
+            "Possible fungal disease affecting stems or other plant tissues.",
+
+        treatment:
+            "Avoid spreading affected material. Seek agricultural advice promptly, especially if symptoms are spreading across multiple plants.",
+
+        prevention:
+            "Improve drainage and airflow, avoid overcrowding and follow suitable crop rotation practices."
+    },
+
+    {
+        name: "Possible Water or Root Stress",
+
+        symptoms: {
+            wilting: 4,
+            dry: 3,
+            yellow: 1
+        },
+
+        cause:
+            "Possible insufficient water, excessive watering, root damage or heat stress.",
+
+        treatment:
+            "Check soil moisture and drainage before adjusting watering. Inspect roots and stems for signs of damage or disease.",
+
+        prevention:
+            "Maintain appropriate watering practices and well-drained soil."
+    },
+
+    {
+        name: "Possible Nutrient or Environmental Stress",
+
+        symptoms: {
+            yellow: 2,
+            dry: 2
+        },
+
+        cause:
+            "Possible nutrient imbalance, unsuitable soil conditions or environmental stress.",
+
+        treatment:
+            "Review soil conditions, sunlight and watering practices. Consider soil testing before adding fertilizer.",
+
+        prevention:
+            "Maintain suitable soil conditions and follow fertilizer product instructions."
+    }
+
+];
+
+/* SYMPTOM LABELS */
+
+const symptomLabels = {
+
+    yellow: "Yellow leaves",
+
+    white: "White powder on leaves",
+
+    rust: "Orange or brown raised spots",
+
+    holes: "Holes or chewed leaves",
+
+    insects: "Small insects",
+
+    sticky: "Sticky residue",
+
+    wilting: "Wilting leaves",
+
+    rot: "Rotting stems",
+
+    mold: "Cotton-like fungal growth",
+
+    dry: "Dry leaf edges"
+
+};
+
+/* STORAGE */
+
+function getHistory() {
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem(storageKey) || "[]"
+        );
+
+        return Array.isArray(data)
+            ? data.filter(record =>
+                record && typeof record === "object")
+            : [];
+
+    } catch {
+
+        return [];
+
+    }
+
+}
+
+function savePestHistory(history) {
+
+    try {
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(history)
+        );
+
+        return true;
+
+    } catch {
+
+        notify(
+            "Storage Error",
+            "Unable to update diagnosis records.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+}
+
+/* STATISTICS */
+
+function updateStatistics() {
+
+    const history = getHistory();
+
+    pestElement("totalAssessments").textContent =
+        history.length;
+
+    const totalAffected = history.reduce(
+        function(total, record) {
+
+            const affected = Number(record.affected);
+
+            return total + (
+                Number.isInteger(affected) &&
+                affected > 0
+                    ? affected
+                    : 0
+            );
+
+        }, 0
+    );
+
+    pestElement("totalAffected").textContent =
+        totalAffected.toLocaleString();
+
+    const highRisk = history.filter(
+        function(record) {
+
+            return String(record.risk)
+                .toUpperCase() === "HIGH";
+
+        }
+    ).length;
+
+    pestElement("highRiskCount").textContent =
+        highRisk;
+
+    const latest = history[0];
+
+    const risk = latest
+        ? String(latest.risk || "").toUpperCase()
+        : "";
+
+    const latestRisk = pestElement("latestRisk");
+
+    latestRisk.textContent =
+        ["HIGH", "MEDIUM", "LOW"].includes(risk)
+        ? risk
+        : "—";
+
+    latestRisk.style.color =
+        risk === "HIGH" ? "#f87171" :
+        risk === "MEDIUM" ? "#facc15" :
+        risk === "LOW" ? "#4ade80" :
+        "#facc15";
+
+}
+
+/* SYMPTOM COUNTER */
+
+function updateSymptomCounter() {
+
+    const checkboxes = document.querySelectorAll(
+        "#diagnosisForm .symptom input"
+    );
+
+    let selected = 0;
+
+    checkboxes.forEach(function(checkbox) {
+
+        checkbox.closest(".symptom")
+            .classList.toggle(
+                "selected",
+                checkbox.checked
+            );
+
+        if (checkbox.checked) {
+
+            selected++;
+
+        }
+
+    });
+
+    pestElement("symptomCounter").textContent =
+        selected + " of " +
+        checkboxes.length +
+        " symptoms selected";
+
+}
+
+/* PHOTO PREVIEW */
+
+function clearPhotoPreview() {
+
+    if (previewURL) {
+
+        URL.revokeObjectURL(previewURL);
+
+        previewURL = null;
+
+    }
+
+    const preview = pestElement("preview");
+
+    preview.removeAttribute("src");
+
+    preview.style.display = "none";
+
+    pestElement("photoName").textContent = "";
+
+}
+
+pestElement("photo")
+.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    clearPhotoPreview();
+
+    if (!file) return;
+
+    const allowedTypes = [
+
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+
+    ];
+
+    if (!allowedTypes.includes(file.type) ||
+        file.size > 5 * 1024 * 1024) {
+
+        this.value = "";
+
+        notify(
+            "Invalid Image",
+            "Select a JPG, PNG or WEBP image no larger than 5 MB.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    previewURL = URL.createObjectURL(file);
+
+    const preview = pestElement("preview");
+
+    preview.src = previewURL;
+
+    preview.style.display = "block";
+
+    pestElement("photoName").textContent =
+        file.name + " | " +
+        (file.size / 1024 / 1024).toFixed(2) +
+        " MB";
+
+});
+
+pestElement("preview")
+.addEventListener("error", function() {
+
+    if (!previewURL) return;
+
+    clearPhotoPreview();
+
+    pestElement("photo").value = "";
+
+    notify(
+        "Image Error",
+        "The selected image could not be displayed.",
+        "error"
+    );
+
+});
+
+/* RESET DIAGNOSIS */
+
+function resetDiagnosis() {
+
+    currentDiagnosis = null;
+
+    pestElement("diagnosisIcon").textContent = "🛡️";
+
+    pestElement("result").textContent =
+        "Waiting for Assessment";
+
+    pestElement("risk").textContent =
+        "Risk Level: --";
+
+    pestElement("risk").className = "risk";
+
+    pestElement("cause").textContent =
+        "Select symptoms to begin analysis.";
+
+    pestElement("treatment").textContent =
+        "Treatment recommendations will appear here.";
+
+    pestElement("prevention").textContent =
+        "Prevention advice will appear here.";
+
+    pestElement("summary").textContent =
+        "No assessment completed.";
+
+    pestElement("nextAction").textContent =
+        "Complete an assessment to receive recommended next actions.";
+
+    pestElement("saveButton").disabled = true;
+
+}
+
+/* PLANT HEALTH ANALYSIS */
+
+pestElement("diagnosisForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const area =
+        pestElement("area").value.trim();
+
+    const affected =
+        Number(pestElement("affected").value);
+
+    const severity =
+        pestElement("severity").value;
+
+    const symptoms = Array.from(
+
+        document.querySelectorAll(
+            "#diagnosisForm .symptom input:checked"
+        )
+
+    ).map(function(item) {
+
+        return item.value;
+
+    });
+
+    if (!area ||
+        !Number.isInteger(affected) ||
+        affected < 1 ||
+        affected > 1000000) {
+
+        notify(
+            "Invalid Input",
+            "Please enter valid planting area details.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (symptoms.length === 0) {
+
+        notify(
+            "No Symptoms Selected",
+            "Please select at least one observed symptom.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+    const matches = diseases.map(function(disease) {
+
+        let score = 0;
+
+        symptoms.forEach(function(symptom) {
+
+            score += disease.symptoms[symptom] || 0;
+
+        });
+
+        return {
+
+            ...disease,
+
+            score: score
+
+        };
+
+    }).sort(function(a, b) {
+
+        return b.score - a.score;
+
+    });
+
+    const best = matches[0];
+
+    let diagnosis = best.name;
+
+    let cause = best.cause;
+
+    let treatment = best.treatment;
+
+    let prevention = best.prevention;
+
+    if (best.score < 3 ||
+        (matches[1].score > 0 &&
+        best.score === matches[1].score)) {
+
+        diagnosis = "Uncertain Plant Condition";
+
+        const possibleConditions = matches
+            .filter(item => item.score > 0)
+            .slice(0, 2)
+            .map(item => item.name);
+
+        cause =
+            "Several conditions may produce similar symptoms. " +
+            "Possible causes include " +
+            possibleConditions.join(" and ") +
+            ".";
+
+        treatment =
+            "Inspect plants more closely and obtain specialist " +
+            "advice before applying any chemical treatment.";
+
+        prevention =
+            "Maintain appropriate watering, drainage, " +
+            "plant spacing and regular inspections.";
+
+    } else if (matches[1].score >= 4) {
+
+        cause +=
+            " Another possible condition is " +
+            matches[1].name + ".";
+
+    }
+
+    let risk;
+    let icon;
+    let nextAction;
+
+    if (severity === "severe" ||
+        symptoms.includes("rot") ||
+        symptoms.includes("mold")) {
+
+        risk = "HIGH";
+
+        icon = "🚨";
+
+        nextAction =
+            "Prioritize inspection of the affected area. " +
+            "Seek agricultural advice promptly and avoid " +
+            "spreading potentially infected material.";
+
+    } else if (
+        severity === "moderate" ||
+        symptoms.length >= 3
+    ) {
+
+        risk = "MEDIUM";
+
+        icon = "⚠️";
+
+        nextAction =
+            "Inspect affected plants more closely, " +
+            "record symptom changes and verify the " +
+            "possible condition before treatment.";
+
+    } else {
+
+        risk = "LOW";
+
+        icon = "🔍";
+
+        nextAction =
+            "Continue regular inspections and monitor " +
+            "whether symptoms worsen or spread.";
+
+    }
+
+    pestElement("diagnosisIcon").textContent = icon;
+
+    pestElement("result").textContent = diagnosis;
+
+    pestElement("risk").textContent =
+        "Risk Level: " + risk;
+
+    pestElement("risk").className =
+        "risk " + risk.toLowerCase();
+
+    pestElement("cause").textContent = cause;
+
+    pestElement("treatment").textContent = treatment;
+
+    pestElement("prevention").textContent = prevention;
+
+    pestElement("summary").textContent =
+        area + " | " +
+        affected + " affected plant(s) | " +
+        severity + " observed damage | " +
+        symptoms.length + " selected symptom(s).";
+
+    pestElement("nextAction").textContent =
+        nextAction;
+
+    currentDiagnosis = {
+
+        area,
+
+        affected,
+
+        severity,
+
+        symptoms,
+
+        diagnosis,
+
+        risk,
+
+        cause,
+
+        treatment,
+
+        prevention,
+
+        nextAction,
+
+        date: new Date().toLocaleString()
+
+    };
+
+    pestElement("saveButton").disabled = false;
+
+    if (risk === "HIGH") {
+
+        notify(
+            "High Risk Warning",
+            "Inspect the affected planting area promptly and seek agricultural advice.",
+            "warning"
+        );
+
+    }
+
+});
+
+/* SAVE DIAGNOSIS */
+
+pestElement("saveButton")
+.addEventListener("click", function() {
+
+    if (!currentDiagnosis) return;
+
+    const history = getHistory();
+
+    history.unshift(currentDiagnosis);
+
+    if (!savePestHistory(history)) return;
+
+    currentDiagnosis = null;
+
+    this.disabled = true;
+
+    displayHistory();
+
+    updateStatistics();
+
+    notify(
+        "Diagnosis Saved",
+        "Your plant health assessment has been saved.",
+        "success"
+    );
+
+});
+
+/* DISPLAY HISTORY */
+
+function displayHistory() {
+
+    const history = getHistory();
+
+    const search = pestElement("historySearch")
+        .value.trim().toLowerCase();
+
+    const filter = pestElement("historyFilter").value;
+
+    const list = pestElement("historyList");
+
+    list.replaceChildren();
+
+    const filtered = history.filter(function(record) {
+
+        const area = String(record.area || "")
+            .toLowerCase();
+
+        const diagnosis = String(record.diagnosis || "")
+            .toLowerCase();
+
+        const risk = String(record.risk || "")
+            .toUpperCase();
+
+        const matchesSearch =
+            area.includes(search) ||
+            diagnosis.includes(search);
+
+        const matchesFilter =
+            filter === "all" ||
+            risk === filter;
+
+        return matchesSearch && matchesFilter;
+
+    });
+
+    if (filtered.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "pest-empty";
+
+        empty.textContent = history.length
+            ? "No matching diagnosis records."
+            : "No diagnosis records available.";
+
+        list.appendChild(empty);
+
+        return;
+
+    }
+
+    filtered.forEach(function(record) {
+
+        const item = document.createElement("div");
+
+        item.className = "pest-history-item";
+
+        const risk = String(record.risk || "")
+            .toUpperCase();
+
+        item.style.borderLeftColor =
+            risk === "HIGH" ? "#ef4444" :
+            risk === "MEDIUM" ? "#facc15" :
+            risk === "LOW" ? "#22c55e" :
+            "#64748b";
+
+        const title = document.createElement("strong");
+
+        title.textContent =
+            record.area || "Unnamed Planting Area";
+
+        item.appendChild(title);
+
+        const symptoms = Array.isArray(record.symptoms)
+            ? record.symptoms.map(function(symptom) {
+
+                return symptomLabels[symptom] ||
+                    symptom;
+
+            }).join(", ")
+            : "Not recorded";
+
+        const details = [
+
+            "Possible Condition: " +
+                (record.diagnosis || "Not recorded"),
+
+            "Affected Plants: " +
+                (record.affected ?? "Not recorded"),
+
+            "Damage Severity: " +
+                (record.severity || "Not recorded"),
+
+            "Risk Level: " +
+                (record.risk || "Not recorded"),
+
+            "Observed Symptoms: " + symptoms,
+
+            "Date: " +
+                (record.date || "Not recorded")
+
+        ];
+
+        details.forEach(function(detail) {
+
+            const line = document.createElement("div");
+
+            line.textContent = detail;
+
+            item.appendChild(line);
+
+        });
+
+        const actions = document.createElement("div");
+
+        actions.className = "pest-history-actions";
+
+        const viewButton = document.createElement("button");
+
+        viewButton.type = "button";
+
+        viewButton.className =
+            "pest-btn pest-secondary";
+
+        viewButton.textContent =
+            "View Treatment & Prevention";
+
+        viewButton.addEventListener("click", function() {
+
+            const message =
+
+                "Possible Cause: " +
+                (record.cause || "Not recorded") +
+
+                "\n\nTreatment: " +
+                (record.treatment || "Not recorded") +
+
+                "\n\nPrevention: " +
+                (record.prevention || "Not recorded") +
+
+                "\n\nNext Action: " +
+                (record.nextAction ||
+                    "Review current plant conditions.");
+
+            if (typeof Swal !== "undefined") {
+
+                const content =
+                    document.createElement("div");
+
+                content.style.whiteSpace = "pre-line";
+
+                content.style.textAlign = "left";
+
+                content.style.lineHeight = "1.7";
+
+                content.textContent = message;
+
+                Swal.fire({
+
+                    title: record.diagnosis ||
+                        "Saved Diagnosis",
+
+                    html: content,
+
+                    icon: "info",
+
+                    background: "#1e293b",
+
+                    color: "#ffffff",
+
+                    confirmButtonColor: "#ca8a04"
+
+                });
+
+            } else {
+
+                alert(message);
+
+            }
+
+        });
+
+        const deleteButton =
+            document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className =
+            "pest-btn pest-danger";
+
+        deleteButton.textContent = "Delete Record";
+
+        deleteButton.addEventListener(
+            "click",
+            async function() {
+
+                const confirmed = await confirmPestAction(
+
+                    "Delete Diagnosis?",
+
+                    "This saved diagnosis record will be removed."
+
+                );
+
+                if (!confirmed) return;
+
+                const latestHistory = getHistory();
+
+                const index = latestHistory.findIndex(
+                    function(savedRecord) {
+
+                        return JSON.stringify(savedRecord) ===
+                            JSON.stringify(record);
+
+                    }
+                );
+
+                if (index === -1) {
+
+                    displayHistory();
+
+                    updateStatistics();
+
+                    return;
+
+                }
+
+                latestHistory.splice(index, 1);
+
+                if (!savePestHistory(latestHistory)) return;
+
+                displayHistory();
+
+                updateStatistics();
+
+                notify(
+                    "Record Deleted",
+                    "The diagnosis record has been removed.",
+                    "success"
+                );
+
+            }
+        );
+
+        actions.append(viewButton, deleteButton);
+
+        item.appendChild(actions);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+/* SEARCH AND FILTER */
+
+pestElement("historySearch")
+.addEventListener("input", displayHistory);
+
+pestElement("historyFilter")
+.addEventListener("change", displayHistory);
+
+/* CLEAR HISTORY */
+
+pestElement("clearButton")
+.addEventListener("click", async function() {
+
+    if (getHistory().length === 0) {
+
+        notify(
+            "No Records",
+            "There are no saved diagnosis records.",
+            "info"
+        );
+
+        return;
+
+    }
+
+    const confirmed = await confirmPestAction(
+
+        "Clear Diagnosis History?",
+
+        "All saved diagnosis records will be deleted."
+
+    );
+
+    if (!confirmed) return;
+
+    if (!savePestHistory([])) return;
+
+    displayHistory();
+
+    updateStatistics();
+
+    notify(
+        "History Cleared",
+        "All diagnosis records have been removed.",
+        "success"
+    );
+
+});
+
+/* FORM CHANGES */
+
+pestElement("diagnosisForm")
+.addEventListener("input", function() {
+
+    updateSymptomCounter();
+
+    resetDiagnosis();
+
+});
+
+pestElement("diagnosisForm")
+.addEventListener("reset", function() {
+
+    clearPhotoPreview();
+
+    resetDiagnosis();
+
+    setTimeout(updateSymptomCounter, 0);
+
+});
+
+/* CROSS-TAB UPDATES */
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === storageKey ||
+        event.key === null) {
+
+        displayHistory();
+
+        updateStatistics();
+
+    }
+
+});
+
+/* INITIALIZE */
+
+updateSymptomCounter();
+
+displayHistory();
+
+updateStatistics();
+
+</script>
+
+<script src="navigation.js"></script>
+
+</body>
+</html>

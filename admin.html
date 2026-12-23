@@ -1,181 +1,3950 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-    const adminSession = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
 
-    if (!adminSession || adminSession.role !== "admin") {
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | Smart Sunflower Care</title>
+
+<script src="account-storage.js"></script>
+
+<script>
+(function () {
+
+    const storage = window.SunflowerAccountStorage;
+
+    const account = storage
+        ? storage.getCurrentAccount()
+        : null;
+
+    if (!account || account.role !== "admin") {
 
         document.documentElement.style.visibility = "hidden";
 
-        document.addEventListener("DOMContentLoaded", function() {
+        window.location.replace(
+            account ? "index.html" : "login.html"
+        );
 
-            document.body.innerHTML = "";
-            document.documentElement.style.visibility = "visible";
-
-            showWarning("Access denied! Admin only.")
-                .then(() => {
-                    window.location.replace("index.html");
-                });
-
-        });
     }
-</script>    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | Smart Sunflower Care</title>
-    <link rel="stylesheet" href="style.css">
 
-    <style>
-        body {
-            margin: 0;
-            padding: 25px;
-            background: #101827;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+})();
+</script>
 
-        .admin-container {
-            max-width: 1100px;
-            margin: auto;
-        }
+<style>
 
-        h1, h2 {
-            color: #f5c542;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
+body {
+    margin: 0;
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
+[hidden] {
+    display: none !important;
+}
 
-        .card {
-            padding: 25px;
-            background: #1c293b;
-            border-radius: 14px;
-        }
+header {
+    background: #1e293b;
+    padding: 20px;
+    border-bottom: 2px solid #facc15;
+}
 
-        .card h3 {
-            color: #cbd5e1;
-        }
+header a {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        .card p {
-            color: #f5c542;
-            font-size: 30px;
-            font-weight: bold;
-        }
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
 
-        .admin-section {
-            margin-top: 30px;
-            padding: 25px;
-            background: #1c293b;
-            border-radius: 14px;
-        }
+.hero-banner {
+    background: linear-gradient(120deg,#1e293b,#164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
 
-        a, button {
-            display: inline-block;
-            padding: 12px 18px;
-            margin: 5px;
-            border: none;
-            border-radius: 8px;
-            background: #f5c542;
-            color: #101827;
-            font-weight: bold;
-            text-decoration: none;
-            cursor: pointer;
-        }
+.hero-icon {
+    font-size: 45px;
+}
 
-        .secondary {
-            background: #334155;
-            color: white;
-        }
+.page-label {
+    color: #facc15;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        #adminMessage {
-            color: #f5c542;
-        }
-    </style>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="popup.js"></script>
+.hero-banner h1 {
+    color: #facc15;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.hero-banner p {
+    line-height: 1.8;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.small {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+h2, h3 {
+    color: #facc15;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.admin-stat {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.stat-icon {
+    font-size: 32px;
+}
+
+.stat-value {
+    font-size: 34px;
+    font-weight: bold;
+    color: #facc15;
+    margin: 15px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.stat-label {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+    gap: 20px;
+}
+
+.admin-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.admin-card h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.admin-toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.admin-btn {
+    display: inline-block;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.admin-btn:hover {
+    background: #eab308;
+}
+
+.admin-btn.secondary {
+    background: #334155;
+    color: white;
+}
+
+.admin-btn.secondary:hover {
+    background: #475569;
+}
+
+.admin-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.admin-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #052e16;
+    color: #86efac;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.admin-info {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.system-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.system-row:last-child {
+    border-bottom: none;
+}
+
+.system-value {
+    color: #facc15;
+    font-weight: bold;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.chart-row {
+    margin: 20px 0;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.chart-track {
+    background: #0f172a;
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    background: linear-gradient(90deg,#ca8a04,#facc15);
+    height: 100%;
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-table th {
+    text-align: left;
+    background: #0f172a;
+    color: #facc15;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 15px;
+    border-bottom: 1px solid #334155;
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+}
+
+.role-admin {
+    background: #422006;
+    color: #fde047;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.role-user {
+    background: #0c4a6e;
+    color: #7dd3fc;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 17px;
+    margin-top: 12px;
+}
+
+.activity-icon {
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.activity-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.activity-title {
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.activity-description {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+}
+
+.module-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.module-card:hover {
+    border-color: #facc15;
+}
+
+.module-icon {
+    font-size: 32px;
+}
+
+.module-card h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 12px 0 8px;
+}
+
+.module-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+    flex: 1;
+}
+
+.module-count {
+    color: #facc15;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.module-link {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.module-link:hover {
+    background: #facc15;
+    color: #0f172a;
+}
+
+.admin-warning {
+    background: #422006;
+    border: 1px solid #a16207;
+    border-radius: 12px;
+    color: #fde68a;
+    padding: 18px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.admin-empty {
+    color: #94a3b8;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.integration-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.integration-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 20px;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.integration-item strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.integration-value {
+    color: #22c55e;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.storage-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.storage-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.storage-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #facc15;
+    margin-bottom: 10px;
+}
+
+.scope-label {
+    display: inline-block;
+    background: #0c4a6e;
+    color: #bae6fd;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.legacy-selection {
+    max-height: 340px;
+    overflow-y: auto;
+    margin-top: 15px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.legacy-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #334155;
+    overflow-wrap: anywhere;
+}
+
+.legacy-option:last-child {
+    border-bottom: none;
+}
+
+.legacy-option input {
+    accent-color: #facc15;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.legacy-option label {
+    flex: 1;
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.confirmation-input {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid #475569;
+    color: white;
+    border-radius: 9px;
+    padding: 13px;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.confirmation-input:focus {
+    outline: 2px solid #facc15;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width:1100px) {
+
+    .admin-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .module-grid,
+    .integration-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .hero-banner {
+        padding: 24px;
+    }
+
+    .hero-banner h1 {
+        font-size: 26px;
+    }
+
+    .admin-card,
+    .admin-stat {
+        padding: 18px;
+    }
+
+    .stat-value {
+        font-size: 28px;
+    }
+
+    .module-grid,
+    .integration-grid,
+    .storage-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-toolbar .admin-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+}
+
+@media(max-width:380px) {
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .chart-fill {
+        transition: none;
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
 </head>
 
 <body>
 
-<div class="admin-container">
+<header>
+    <a href="index.html">← Back to Dashboard</a>
+</header>
 
-    <div class="admin-header">
-        <div>
-            <h1>🌻 Admin Dashboard</h1>
-            <p>Smart Sunflower Care and Seed Monitoring System</p>
+<main class="container" id="adminMain">
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-banner">
+
+        <div class="hero-icon">🛡️🌻</div>
+
+        <p class="page-label">
+            SYSTEM ADMINISTRATION
+        </p>
+
+        <h1>Admin Dashboard</h1>
+
+        <p class="subtitle">
+            Manage registered accounts, monitor system
+            integration, review administrator cultivation
+            records and manage account storage.
+        </p>
+
+        <p id="adminWelcome">
+            Welcome, System Administrator!
+        </p>
+
+        <span class="admin-status">
+            ● Administrator Session
+        </span>
+
+        <div class="admin-toolbar">
+
+            <a href="users.html" class="admin-btn">
+                👥 Manage Users
+            </a>
+
+            <button id="refreshButton"
+                class="admin-btn secondary">
+                🔄 Refresh Data
+            </button>
+
+            <button id="downloadButton"
+                class="admin-btn secondary">
+                ↓ Download Summary
+            </button>
+
         </div>
 
-        <a href="index.html">Back to Home</a>
-    </div>
+    </section>
 
-    <div class="cards">
+    <!-- ACCOUNT STATISTICS -->
 
-        <div class="card">
-            <h3>Registered Users</h3>
-            <p id="userCount">0</p>
+    <section class="admin-stats">
+
+        <div class="admin-stat">
+
+            <div class="stat-icon">👥</div>
+
+            <div class="stat-value"
+                id="userCount">0</div>
+
+            <div class="stat-label">
+                Registered Accounts
+            </div>
+
+            <p class="small">
+                All accounts registered in this browser
+            </p>
+
         </div>
 
-        <div class="card">
-            <h3>System Status</h3>
-            <p>Active</p>
+        <div class="admin-stat">
+
+            <div class="stat-icon">🛡️</div>
+
+            <div class="stat-value"
+                id="adminCount"
+                style="color:#38bdf8;">0</div>
+
+            <div class="stat-label">
+                Administrators
+            </div>
+
+            <p class="small">
+                Registered administrator accounts
+            </p>
+
         </div>
 
-        <div class="card">
-            <h3>System Type</h3>
-            <p style="font-size:20px;">Web Prototype</p>
+        <div class="admin-stat">
+
+            <div class="stat-icon">👤</div>
+
+            <div class="stat-value"
+                id="regularUserCount"
+                style="color:#22c55e;">0</div>
+
+            <div class="stat-label">
+                Standard Users
+            </div>
+
+            <p class="small">
+                Registered non-administrator accounts
+            </p>
+
         </div>
 
+        <div class="admin-stat">
+
+            <div class="stat-icon">📊</div>
+
+            <div class="stat-value"
+                id="recordCount">0</div>
+
+            <div class="stat-label">
+                My Cultivation Records
+            </div>
+
+            <p class="small">
+                Records belonging to this administrator
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SYSTEM INTEGRATION -->
+
+    <section class="admin-card">
+
+        <h2>🔗 System Integration Status</h2>
+
+        <p class="subtitle">
+            Review the shared account storage service,
+            current session and notification engine.
+        </p>
+
+        <div class="integration-grid">
+
+            <div class="integration-item">
+
+                <strong>Account Storage</strong>
+
+                <div class="integration-value"
+                    id="storageStatus">
+                    Checking...
+                </div>
+
+                <p class="small">
+                    Shared account storage service
+                </p>
+
+            </div>
+
+            <div class="integration-item">
+
+                <strong>User Session</strong>
+
+                <div class="integration-value"
+                    id="sessionStatus">
+                    Checking...
+                </div>
+
+                <p class="small">
+                    Registered administrator validation
+                </p>
+
+            </div>
+
+            <div class="integration-item">
+
+                <strong>Data Namespace</strong>
+
+                <div class="integration-value"
+                    id="isolationStatus">
+                    Checking...
+                </div>
+
+                <p class="small">
+                    Account-specific storage keys
+                </p>
+
+            </div>
+
+            <div class="integration-item">
+
+                <strong>Notification Engine</strong>
+
+                <div class="integration-value"
+                    id="engineStatus">
+                    Checking...
+                </div>
+
+                <p class="small">
+                    Automatic alerts and reminders
+                </p>
+
+            </div>
+
+            <div class="integration-item">
+
+                <strong>Storage Version</strong>
+
+                <div class="integration-value"
+                    id="storageVersion">
+                    Unknown
+                </div>
+
+                <p class="small">
+                    Account storage service version
+                </p>
+
+            </div>
+
+            <div class="integration-item">
+
+                <strong>Current Access</strong>
+
+                <div class="integration-value">
+                    Administrator
+                </div>
+
+                <p class="small">
+                    Client-side administration access
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="admin-info">
+
+            <strong>Current Account</strong>
+
+            <p id="adminIdentity"></p>
+
+            <p class="small">
+                Account registration statistics include
+                all locally registered users. Cultivation
+                statistics below are limited to your
+                current administrator account.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ACTIVITY OVERVIEW -->
+
+    <div class="admin-grid">
+
+        <section class="admin-card">
+
+            <span class="scope-label">
+                CURRENT ACCOUNT ONLY
+            </span>
+
+            <h2>📊 Cultivation Activity Overview</h2>
+
+            <p class="small">
+                Distribution of your saved cultivation
+                records across connected modules.
+            </p>
+
+            <div id="activityChart"></div>
+
+            <p class="small">
+                Chart values represent saved records,
+                not the number of individual plants.
+            </p>
+
+        </section>
+
+        <section class="admin-card">
+
+            <h2>⚙️ System Information</h2>
+
+            <div class="system-row">
+                <span>Dashboard Status</span>
+                <span class="admin-status">Loaded</span>
+            </div>
+
+            <div class="system-row">
+                <span>System Type</span>
+                <span class="system-value">
+                    Web Prototype
+                </span>
+            </div>
+
+            <div class="system-row">
+                <span>Main System Modules</span>
+                <span class="system-value">14</span>
+            </div>
+
+            <div class="system-row">
+                <span>My High Priority Alerts</span>
+                <span class="system-value"
+                    id="alertCount">0</span>
+            </div>
+
+            <div class="system-row">
+                <span>My Pending Reminders</span>
+                <span class="system-value"
+                    id="pendingReminderCount">0</span>
+            </div>
+
+            <div class="system-row">
+                <span>My Pending Maintenance</span>
+                <span class="system-value"
+                    id="pendingMaintenanceCount">0</span>
+            </div>
+
+            <div class="system-row">
+                <span>My Available Seed Stock</span>
+                <span class="system-value"
+                    id="seedStock">0 kg</span>
+            </div>
+
+            <div class="system-row">
+                <span>Data Storage</span>
+                <span class="system-value">
+                    Account-Scoped LocalStorage
+                </span>
+            </div>
+
+            <div class="system-row">
+                <span>Weather Provider</span>
+                <span class="system-value">
+                    Open-Meteo
+                </span>
+            </div>
+
+            <div class="system-row">
+                <span>Chat Assistant</span>
+                <span class="system-value">
+                    Rule-Based
+                </span>
+            </div>
+
+            <div class="admin-info">
+
+                <strong>Last Dashboard Refresh</strong>
+
+                <p id="lastRefresh" class="small">
+                    Not refreshed
+                </p>
+
+            </div>
+
+        </section>
+
     </div>
 
-    <div class="admin-section">
-        <h2>User Management</h2>
-        <p>View and manage registered system users.</p>
+    <!-- ACCOUNT STORAGE STATISTICS -->
 
-        <a href="users.html">Manage Users</a>
-        <button class="secondary" onclick="refreshData()">Refresh Data</button>
-    </div>
+    <section class="admin-card">
 
-    <div class="admin-section">
-        <h2>System Management</h2>
-        <p>Access the main system management pages.</p>
+        <span class="scope-label">
+            CURRENT ACCOUNT ONLY
+        </span>
 
-        <a href="settings.html">Settings</a>
-        <a href="history.html">Monitoring History</a>
-        <a href="about.html">About System</a>
-    </div>
+        <h2>💾 Account Storage Statistics</h2>
 
-    <p id="adminMessage"></p>
+        <p class="subtitle">
+            Monitor the storage categories and saved
+            data associated with your administrator account.
+        </p>
 
-</div>
+        <div class="storage-grid">
+
+            <div class="storage-item">
+
+                <div class="storage-number"
+                    id="supportedKeys">0</div>
+
+                <strong>Supported Storage Keys</strong>
+
+                <p class="small">
+                    Account-specific storage categories
+                </p>
+
+            </div>
+
+            <div class="storage-item">
+
+                <div class="storage-number"
+                    id="usedKeys">0</div>
+
+                <strong>Used Storage Keys</strong>
+
+                <p class="small">
+                    Categories containing saved data
+                </p>
+
+            </div>
+
+            <div class="storage-item">
+
+                <div class="storage-number"
+                    id="storedItems">0</div>
+
+                <strong>Stored Array Entries</strong>
+
+                <p class="small">
+                    Includes records, messages, reminders
+                    and internal tracking entries
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrap"
+            style="margin-top:20px;">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Storage Category</th>
+                        <th>Saved Entries</th>
+                    </tr>
+                </thead>
+
+                <tbody id="storageTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- REGISTERED USERS -->
+
+    <section class="admin-card">
+
+        <span class="scope-label">
+            ALL LOCALLY REGISTERED ACCOUNTS
+        </span>
+
+        <h2>👥 Registered User Overview</h2>
+
+        <p class="subtitle">
+            Review registered accounts and assigned roles.
+            Private cultivation records are not displayed
+            in this account overview.
+        </p>
+
+        <div class="table-wrap">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+                        <th>No.</th>
+                        <th>Full Name</th>
+                        <th>Email Address</th>
+                        <th>Account Role</th>
+                        <th>Session</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="recentUsers"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="admin-toolbar">
+
+            <a href="users.html" class="admin-btn">
+                Manage All Users →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- RECENT ACTIVITIES -->
+
+    <section class="admin-card">
+
+        <span class="scope-label">
+            CURRENT ACCOUNT ONLY
+        </span>
+
+        <h2>🕒 My Recent Cultivation Activities</h2>
+
+        <p class="subtitle">
+            Review your recently saved cultivation
+            assessments, plans and maintenance activities.
+        </p>
+
+        <div id="recentActivities"></div>
+
+        <div class="admin-toolbar">
+
+            <a href="history.html" class="admin-btn">
+                View Activity History →
+            </a>
+
+            <a href="notifications.html"
+                class="admin-btn secondary">
+                View Notifications
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- LEGACY DATA MANAGEMENT -->
+
+    <section class="admin-card">
+
+        <h2>📂 Legacy Data Management</h2>
+
+        <p class="subtitle">
+            Detect cultivation records created before
+            account-specific storage was introduced.
+        </p>
+
+        <div class="storage-grid">
+
+            <div class="storage-item">
+
+                <div class="storage-number"
+                    id="legacyKeys">0</div>
+
+                <strong>Legacy Storage Keys</strong>
+
+            </div>
+
+            <div class="storage-item">
+
+                <div class="storage-number"
+                    id="legacyRecords">0</div>
+
+                <strong>Legacy Array Entries</strong>
+
+            </div>
+
+            <div class="storage-item">
+
+                <div class="storage-number"
+                    id="legacyStatus"
+                    style="font-size:20px;">
+                    Checking
+                </div>
+
+                <strong>Legacy Data Status</strong>
+
+            </div>
+
+        </div>
+
+        <div class="admin-warning">
+
+            <strong>⚠️ Important Migration Notice</strong>
+
+            <p>
+                Legacy records do not contain reliable
+                account ownership information.
+            </p>
+
+            <p>
+                Import only categories that you have
+                independently confirmed belong entirely
+                to your current administrator account.
+                Do not import categories containing
+                another user's records.
+            </p>
+
+            <p>
+                Existing account storage will not be
+                overwritten. Original legacy records
+                will remain in the browser.
+            </p>
+
+        </div>
+
+        <div id="legacyControls" hidden>
+
+            <h3>Select Legacy Categories</h3>
+
+            <p class="small">
+                Categories are unselected by default.
+                Importing copies an entire selected category,
+                not individual records.
+            </p>
+
+            <div id="legacySelection"
+                class="legacy-selection">
+            </div>
+
+            <p class="small">
+                Linked plans, reminders and activity records
+                may depend on other storage categories.
+                Partial imports may leave incomplete links.
+            </p>
+
+            <label for="importConfirmation">
+
+                Type <strong>IMPORT MY DATA</strong>
+                to confirm ownership of selected categories.
+
+            </label>
+
+            <input type="text"
+                id="importConfirmation"
+                class="confirmation-input"
+                autocomplete="off"
+                placeholder="IMPORT MY DATA">
+
+            <div class="admin-toolbar">
+
+                <button id="importLegacyButton"
+                    class="admin-btn" disabled>
+                    Import Selected Categories
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="legacyMessage"
+            class="admin-info"
+            role="status"
+            aria-live="polite">
+
+            Checking for legacy records...
+
+        </div>
+
+    </section>
+
+    <!-- ACCOUNT BACKUP -->
+
+    <section class="admin-card">
+
+        <span class="scope-label">
+            CURRENT ACCOUNT ONLY
+        </span>
+
+        <h2>📦 Account Backup Management</h2>
+
+        <p class="subtitle">
+            Export your administrator account's saved
+            cultivation data for personal backup purposes.
+        </p>
+
+        <div class="module-grid">
+
+            <div class="module-card">
+
+                <div class="module-icon">💾</div>
+
+                <h3>Account Data Backup</h3>
+
+                <p>
+                    Download a JSON backup containing
+                    your account-specific storage data,
+                    settings and cultivation records.
+                </p>
+
+                <button id="backupButton"
+                    class="admin-btn">
+                    Download Account Backup
+                </button>
+
+            </div>
+
+            <div class="module-card">
+
+                <div class="module-icon">📄</div>
+
+                <h3>Administration Summary</h3>
+
+                <p>
+                    Export registered account counts
+                    and your cultivation statistics
+                    as a text report.
+                </p>
+
+                <button id="downloadTool"
+                    class="admin-btn">
+                    Download Summary
+                </button>
+
+            </div>
+
+            <div class="module-card">
+
+                <div class="module-icon">🔐</div>
+
+                <h3>Backup Privacy</h3>
+
+                <p>
+                    Account backups may contain personal
+                    information, chat messages and
+                    cultivation details. Store downloaded
+                    backups in a private location.
+                </p>
+
+                <span class="module-count">
+                    JSON export available
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="admin-info">
+
+            <strong>Backup Information</strong>
+
+            <p id="backupStatus" class="small">
+                No backup requested during this page session.
+            </p>
+
+            <p class="small">
+                The export does not include the registered
+                user database or account passwords.
+                Automatic backup restoration is not
+                currently available.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- MODULE OVERVIEW -->
+
+    <section class="admin-card">
+
+        <h2>🌻 System Module Overview</h2>
+
+        <p class="subtitle">
+            Access all 14 main system modules.
+            Record counts refer to your current account.
+        </p>
+
+        <div id="moduleGrid" class="module-grid"></div>
+
+    </section>
+
+    <!-- ADMINISTRATION TOOLS -->
+
+    <section class="admin-card">
+
+        <h2>🔧 Administration Tools</h2>
+
+        <div class="module-grid">
+
+            <div class="module-card">
+
+                <div class="module-icon">👥</div>
+
+                <h3>User Management</h3>
+
+                <p>
+                    Review and manage locally
+                    registered accounts.
+                </p>
+
+                <a href="users.html" class="module-link">
+                    Manage Users →
+                </a>
+
+            </div>
+
+            <div class="module-card">
+
+                <div class="module-icon">⚙️</div>
+
+                <h3>Account Settings</h3>
+
+                <p>
+                    Manage your notification and
+                    cultivation preferences.
+                </p>
+
+                <a href="settings.html" class="module-link">
+                    Open Settings →
+                </a>
+
+            </div>
+
+            <div class="module-card">
+
+                <div class="module-icon">👤</div>
+
+                <h3>Administrator Profile</h3>
+
+                <p>
+                    Manage your administrator
+                    profile information.
+                </p>
+
+                <a href="profile.html" class="module-link">
+                    Open Profile →
+                </a>
+
+            </div>
+
+            <div class="module-card">
+
+                <div class="module-icon">🔐</div>
+
+                <h3>Change Password</h3>
+
+                <p>
+                    Update your current
+                    administrator password.
+                </p>
+
+                <a href="change-password.html"
+                    class="module-link">
+                    Change Password →
+                </a>
+
+            </div>
+
+            <div class="module-card">
+
+                <div class="module-icon">ℹ️</div>
+
+                <h3>About System</h3>
+
+                <p>
+                    Review system objectives,
+                    capabilities and limitations.
+                </p>
+
+                <a href="about.html" class="module-link">
+                    About System →
+                </a>
+
+            </div>
+
+            <div class="module-card">
+
+                <div class="module-icon">📋</div>
+
+                <h3>Activity History</h3>
+
+                <p>
+                    Review your account's saved
+                    cultivation activity records.
+                </p>
+
+                <a href="history.html" class="module-link">
+                    Open History →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECURITY INFORMATION -->
+
+    <section class="admin-card">
+
+        <h2>🔐 System Security Information</h2>
+
+        <div class="admin-info">
+
+            <strong>Account Data Separation</strong>
+
+            <p>
+                Supported cultivation storage keys are
+                associated with the registered email
+                address of the current account.
+            </p>
+
+            <p class="small">
+                This separates records during normal
+                use of integrated system pages.
+            </p>
+
+        </div>
+
+        <div class="admin-warning">
+
+            <strong>⚠️ Prototype Security Notice</strong>
+
+            <p>
+                This system uses client-side authentication
+                and browser LocalStorage. Account-specific
+                storage is a prototype data separation
+                mechanism, not secure authorization.
+            </p>
+
+            <p>
+                Browser developer tools can access locally
+                stored data. Records are not encrypted
+                or synchronized across devices.
+            </p>
+
+            <p>
+                Production deployment requires secure
+                authentication, password hashing,
+                server-side authorization and a database.
+            </p>
+
+        </div>
+
+    </section>
+
+    <p id="adminMessage"
+        class="small"
+        role="status"
+        aria-live="polite">
+    </p>
+
+</main>
+
+<footer>
+    Smart Sunflower Care System | Admin Dashboard
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-    function refreshData() {
-        const users = JSON.parse(
-            localStorage.getItem("sunflowerUsers")
-        ) || [];
+(function () {
 
-        document.getElementById("userCount").textContent = users.length;
+    "use strict";
 
-        document.getElementById("adminMessage").textContent =
-            "Dashboard data refreshed successfully!";
+    const get = id => document.getElementById(id);
+
+    const accountStorage =
+        window.SunflowerAccountStorage;
+
+    let redirecting = false;
+
+    let importing = false;
+
+    let legacySignature = "";
+
+    let refreshTimer = null;
+
+    /* ========================================
+       ADMIN ACCOUNT VALIDATION
+    ======================================== */
+
+    function verifyAdmin() {
+
+        if (redirecting) return null;
+
+        const account = accountStorage
+            ? accountStorage.getCurrentAccount()
+            : null;
+
+        if (!account || account.role !== "admin") {
+
+            redirecting = true;
+
+            get("adminMain").hidden = true;
+
+            const engine =
+                window.SunflowerNotificationEngine;
+
+            if (
+                engine &&
+                typeof engine.stop === "function"
+            ) {
+
+                engine.stop();
+
+            }
+
+            window.location.replace(
+
+                account ? "index.html" : "login.html"
+
+            );
+
+            return null;
+
+        }
+
+        return account;
+
     }
 
-    window.onload = refreshData;
+    const initialAdmin = verifyAdmin();
+
+    if (!initialAdmin) return;
+
+    /* ========================================
+       GENERAL UTILITIES
+    ======================================== */
+
+    function normalizeEmail(email) {
+
+        return String(email || "")
+            .trim()
+            .toLowerCase();
+
+    }
+
+    function readStorage(key, fallback) {
+
+    try {
+
+        const raw = localStorage.getItem(key);
+
+        return raw === null
+            ? fallback
+            : JSON.parse(raw);
+
+    } catch {
+
+        throw new Error(
+            "Unable to read saved data: " + key
+        );
+
+    }
+
+}
+
+function readArray(key) {
+
+    const data = readStorage(key, []);
+
+    if (!Array.isArray(data)) {
+
+        throw new Error(
+            "Invalid saved record structure: " + key
+        );
+
+    }
+
+    if (data.some(item =>
+        !item ||
+        typeof item !== "object" ||
+        Array.isArray(item)
+    )) {
+
+        throw new Error(
+            "Invalid saved record entry: " + key
+        );
+
+    }
+
+    return data;
+
+}
+
+    function displayValue(
+        value,
+        fallback = "Not recorded"
+    ) {
+
+        return value === undefined ||
+            value === null ||
+            value === ""
+
+            ? fallback
+
+            : String(value);
+
+    }
+
+    function element(tag, className, text) {
+
+        const node = document.createElement(tag);
+
+        if (className) {
+
+            node.className = className;
+
+        }
+
+        if (text !== undefined) {
+
+            node.textContent = text;
+
+        }
+
+        return node;
+
+    }
+
+    function notify(title, message, icon) {
+
+        if (window.Swal) {
+
+            return Swal.fire({
+
+                titleText: title,
+
+                text: message,
+
+                icon,
+
+                background: "#1e293b",
+
+                color: "#ffffff",
+
+                confirmButtonColor: "#ca8a04"
+
+            });
+
+        }
+
+        window.alert(title + "\n" + message);
+
+        return Promise.resolve();
+
+    }
+
+    async function confirmAction(title, message) {
+
+        if (window.Swal) {
+
+            const result = await Swal.fire({
+
+                titleText: title,
+
+                text: message,
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonText: "Confirm",
+
+                cancelButtonText: "Cancel",
+
+                confirmButtonColor: "#ca8a04",
+
+                cancelButtonColor: "#475569",
+
+                background: "#1e293b",
+
+                color: "#ffffff",
+
+                allowOutsideClick: false
+
+            });
+
+            return result.isConfirmed;
+
+        }
+
+        return window.confirm(
+
+            title + "\n\n" + message
+
+        );
+
+    }
+
+    /* ========================================
+       STORAGE CATEGORY LABELS
+    ======================================== */
+
+    const storageLabels = {
+
+        sunflowerSunlightHistory:
+            "Sunlight Assessments",
+
+        sunflowerDiseaseHistory:
+            "Pest & Disease Assessments",
+
+        sunflowerWateringAssessments:
+            "Watering Assessments",
+
+        sunflowerWateringHistory:
+            "Watering Activities",
+
+        sunflowerWateringSchedules:
+            "Watering Schedules",
+
+        sunflowerMaintenanceTasks:
+            "Maintenance Tasks",
+
+        sunflowerCareHistory:
+            "Care Recommendations",
+
+        sunflowerCareTasks:
+            "Care Checklist Tasks",
+
+        sunflowerSeedHistory:
+            "Seed Recommendations",
+
+        sunflowerFavouriteSeeds:
+            "Favourite Seed Varieties",
+
+        sunflowerSelectedSeed:
+            "Selected Seed Transfer",
+
+        sunflowerPlantingPlans:
+            "Planting Plans",
+
+        sunflowerActivePlantingPlanId:
+            "Active Planting Plan",
+
+        sunflowerSoilHistory:
+            "Soil Assessments",
+
+        sunflowerFertilizerHistory:
+            "Fertilizer Calculations",
+
+        sunflowerWeatherHistory:
+            "Weather Assessments",
+
+        sunflowerActiveWeatherAssessmentId:
+            "Active Weather Assessment",
+
+        sunflowerHarvestHistory:
+            "Harvest Assessments",
+
+        sunflowerYieldHistory:
+            "Seed Yield Estimates",
+
+        sunflowerSeedInventory:
+            "Seed Inventory",
+
+        sunflowerNotifications:
+            "Notifications",
+
+        sunflowerProcessedNotifications:
+            "Notification Processing Records",
+
+        sunflowerReminders:
+            "Scheduled Reminders",
+
+        sunflowerNotificationSettings:
+            "Notification Preferences",
+
+        sunflowerChatHistory:
+            "Chat Messages",
+
+        sunflowerSettings:
+            "Account Settings"
+
+    };
+
+    /* ========================================
+       CULTIVATION DATA SOURCES
+    ======================================== */
+
+    const sources = [
+
+        {
+            key: "sunflowerSunlightHistory",
+            group: "Sunlight",
+            icon: "☀️",
+            title: "Sunlight Assessment",
+            describe: r =>
+                displayValue(r.location || r.area) +
+                " | " + displayValue(r.hours) +
+                " hours | " + displayValue(r.risk)
+        },
+
+        {
+            key: "sunflowerDiseaseHistory",
+            group: "Pest & Disease",
+            icon: "🐛",
+            title: "Pest & Disease Assessment",
+            describe: r =>
+                displayValue(r.area) +
+                " | " + displayValue(r.diagnosis)
+        },
+
+        {
+            key: "sunflowerWateringAssessments",
+            group: "Watering & Maintenance",
+            icon: "💧",
+            title: "Watering Assessment",
+            describe: r =>
+                displayValue(r.area) +
+                " | " + displayValue(r.status)
+        },
+
+        {
+            key: "sunflowerWateringHistory",
+            group: "Watering & Maintenance",
+            icon: "💧",
+            title: "Watering Activity",
+            describe: r =>
+                displayValue(r.area) +
+                " | " + displayValue(r.volume) +
+                " litres"
+        },
+
+        {
+            key: "sunflowerMaintenanceTasks",
+            group: "Watering & Maintenance",
+            icon: "🛠️",
+            title: "Maintenance Task",
+            describe: r =>
+                displayValue(r.name) +
+                " | " +
+                (r.completed ? "Completed" : "Pending")
+        },
+
+        {
+            key: "sunflowerWateringSchedules",
+            group: "Watering & Maintenance",
+            icon: "📅",
+            title: "Watering Schedule",
+            describe: r =>
+                displayValue(r.area) +
+                " | " + displayValue(r.volume) +
+                " litres"
+        },
+
+        {
+            key: "sunflowerCareHistory",
+            group: "Care Recommendations",
+            icon: "📋",
+            title: "Care Recommendation",
+            describe: r =>
+                displayValue(r.name) +
+                " | " + displayValue(r.focus)
+        },
+
+        {
+            key: "sunflowerCareTasks",
+            group: "Care Recommendations",
+            icon: "✅",
+            title: "Care Checklist Task",
+            describe: r =>
+                displayValue(r.title) +
+                " | " +
+                (r.completed ? "Completed" : "Pending")
+        },
+
+        {
+            key: "sunflowerSeedHistory",
+            group: "Seed Selection",
+            icon: "🌱",
+            title: "Seed Recommendation",
+            describe: r =>
+                displayValue(r.name) +
+                " | Compatibility: " +
+                displayValue(r.score) + "%"
+        },
+
+        {
+            key: "sunflowerPlantingPlans",
+            group: "Planting Planner",
+            icon: "📐",
+            title: "Planting Plan",
+            describe: r =>
+                displayValue(r.planName) +
+                " | Capacity: " +
+                displayValue(r.capacity) + " plants"
+        },
+
+        {
+            key: "sunflowerSoilHistory",
+            group: "Fertilizer & Soil",
+            icon: "🪴",
+            title: "Soil Assessment",
+            describe: r =>
+                displayValue(r.areaName) +
+                " | " + displayValue(r.status)
+        },
+
+        {
+            key: "sunflowerFertilizerHistory",
+            group: "Fertilizer & Soil",
+            icon: "🧪",
+            title: "Fertilizer Calculation",
+            describe: r =>
+                displayValue(r.name) +
+                " | " + displayValue(r.quantity) + " kg"
+        },
+
+        {
+            key: "sunflowerWeatherHistory",
+            group: "Weather Advisory",
+            icon: "🌦️",
+            title: "Saved Weather Assessment",
+            describe: r =>
+                displayValue(r.location) +
+                " | " + displayValue(r.status)
+        },
+
+        {
+            key: "sunflowerHarvestHistory",
+            group: "Harvest & Seed Collection",
+            icon: "🌻",
+            title: "Harvest Assessment",
+            describe: r =>
+                displayValue(r.batchName) +
+                " | " + displayValue(r.status)
+        },
+
+        {
+            key: "sunflowerYieldHistory",
+            group: "Harvest & Seed Collection",
+            icon: "⚖️",
+            title: "Seed Yield Estimate",
+            describe: r =>
+                "Estimated yield: " +
+                displayValue(r.totalWeight) + " kg"
+        },
+
+        {
+            key: "sunflowerSeedInventory",
+            group: "Harvest & Seed Collection",
+            icon: "📦",
+            title: "Seed Inventory Batch",
+            describe: r =>
+                displayValue(r.name) +
+                " | Remaining: " +
+                displayValue(r.remaining) + " kg"
+        }
+
+    ];
+
+    /* ========================================
+       MAIN SYSTEM MODULES
+    ======================================== */
+
+    const modules = [
+
+        {
+            name: "Smart Dashboard",
+            icon: "🏠",
+            file: "index.html",
+            description:
+                "View cultivation statistics and system overview."
+        },
+
+        {
+            name: "Smart Sunlight Advisor",
+            icon: "☀️",
+            file: "sunlight.html",
+            group: "Sunlight",
+            description:
+                "Assess sunlight exposure and potential risks."
+        },
+
+        {
+            name: "Smart Pest & Disease Control",
+            icon: "🐛",
+            file: "pest-disease.html",
+            group: "Pest & Disease",
+            description:
+                "Review symptoms and possible plant diseases."
+        },
+
+        {
+            name: "Watering & Maintenance",
+            icon: "💧",
+            file: "watering.html",
+            group: "Watering & Maintenance",
+            description:
+                "Manage irrigation, schedules and maintenance tasks."
+        },
+
+        {
+            name: "Care Recommendations",
+            icon: "📋",
+            file: "recommendations.html",
+            group: "Care Recommendations",
+            description:
+                "Generate care advice and manage cultivation checklists."
+        },
+
+        {
+            name: "Smart Seed Selection",
+            icon: "🌱",
+            file: "seed-selection.html",
+            group: "Seed Selection",
+            description:
+                "Compare sunflower varieties and seed compatibility."
+        },
+
+        {
+            name: "Smart Planting Planner",
+            icon: "📐",
+            file: "planting-planner.html",
+            group: "Planting Planner",
+            description:
+                "Calculate planting capacity, seed requirements and costs."
+        },
+
+        {
+            name: "Smart Fertilizer & Soil Assistant",
+            icon: "🧪",
+            file: "fertilizer-soil.html",
+            group: "Fertilizer & Soil",
+            description:
+                "Assess soil suitability and fertilizer application."
+        },
+
+        {
+            name: "Live Weather & Risk Advisory",
+            icon: "🌦️",
+            file: "weather.html",
+            group: "Weather Advisory",
+            description:
+                "Access weather forecasts and cultivation risk advice."
+        },
+
+        {
+            name: "Smart Harvest & Seed Collection",
+            icon: "🌻",
+            file: "harvest.html",
+            group: "Harvest & Seed Collection",
+            description:
+                "Assess harvest readiness and manage seed inventory."
+        },
+
+        {
+            name: "Smart Notification Centre",
+            icon: "🔔",
+            file: "notifications.html",
+            key: "sunflowerNotifications",
+            description:
+                "Review notifications and cultivation reminders."
+        },
+
+        {
+            name: "Smart Chat Assistant",
+            icon: "🤖",
+            file: "chatbox.html",
+            key: "sunflowerChatHistory",
+            description:
+                "Access rule-based sunflower cultivation assistance."
+        },
+
+        {
+            name: "Activity History",
+            icon: "📊",
+            file: "history.html",
+            description:
+                "Review saved activities across connected modules."
+        },
+
+        {
+            name: "Admin Dashboard",
+            icon: "🛡️",
+            file: "admin.html",
+            description:
+                "Manage accounts and review administration statistics."
+        }
+
+    ];
+
+    /* ========================================
+       COLLECT ACCOUNT STATISTICS
+    ======================================== */
+
+    function collectData() {
+
+        const users = readArray("sunflowerUsers")
+            .filter(user =>
+                typeof user.email === "string" &&
+                user.email.trim()
+            );
+
+        const notifications = readArray(
+            "sunflowerNotifications"
+        );
+
+        const reminders = readArray(
+            "sunflowerReminders"
+        );
+
+        const maintenance = readArray(
+            "sunflowerMaintenanceTasks"
+        );
+
+        const inventory = readArray(
+            "sunflowerSeedInventory"
+        );
+
+        const groups = {};
+
+        const activities = [];
+
+        let totalRecords = 0;
+
+        sources.forEach(source => {
+
+            const records = readArray(source.key);
+
+            groups[source.group] =
+
+                (groups[source.group] || 0) +
+                records.length;
+
+            totalRecords += records.length;
+
+            records.forEach(record => {
+
+                const dates = [
+    record.createdAt,
+    record.savedAt,
+    record.retrievedAt,
+    record.timestamp,
+    record.date,
+    record.time,
+    record.collectionDate
+];
+
+const toTimestamp = value => {
+
+    if (
+        value == null ||
+        String(value).trim() === ""
+    ) return NaN;
+
+    return typeof value === "number"
+        ? new Date(value).getTime()
+        : Date.parse(value);
+
+};
+
+const rawDate = dates.find(value =>
+    Number.isFinite(toTimestamp(value))
+) ?? "";
+
+const timestamp = toTimestamp(rawDate);
+
+                activities.push({
+
+                    title: source.title,
+
+                    icon: source.icon,
+
+                    description: source.describe(record),
+
+                    date: rawDate,
+
+                    timestamp: Number.isFinite(timestamp)
+                        ? timestamp
+                        : 0
+
+                });
+
+            });
+
+        });
+
+        activities.sort(
+
+            (a,b) => b.timestamp - a.timestamp
+
+        );
+
+        const admins = users.filter(
+
+            user => user.role === "admin"
+
+        ).length;
+
+        const highAlerts = notifications.filter(
+
+            item => item.read !== true &&
+                item.priority === "high"
+
+        ).length;
+
+        const stock = inventory.reduce((sum,item) => {
+
+            const amount = Number(item.remaining);
+
+            return sum + (
+
+                Number.isFinite(amount)
+
+                    ? Math.max(0,amount)
+
+                    : 0
+
+            );
+
+        },0);
+
+        return {
+
+            users,
+
+            admins,
+
+            regularUsers: users.length - admins,
+
+            totalRecords,
+
+            groups,
+
+            activities,
+
+            highAlerts,
+
+            notificationCount: notifications.length,
+
+            reminderCount: reminders.length,
+
+            chatCount: readArray(
+                "sunflowerChatHistory"
+            ).length,
+
+            pendingReminders: reminders.filter(
+
+                item => item.completed !== true
+
+            ).length,
+
+            pendingMaintenance: maintenance.filter(
+
+                item => item.completed !== true
+
+            ).length,
+
+            stock
+
+        };
+
+    }
+
+    /* ========================================
+       RENDER ACCOUNT STATISTICS
+    ======================================== */
+
+    function renderStatistics(data) {
+
+        get("userCount").textContent =
+            data.users.length;
+
+        get("adminCount").textContent =
+            data.admins;
+
+        get("regularUserCount").textContent =
+            data.regularUsers;
+
+        get("recordCount").textContent =
+            data.totalRecords;
+
+        get("alertCount").textContent =
+            data.highAlerts;
+
+        get("pendingReminderCount").textContent =
+            data.pendingReminders;
+
+        get("pendingMaintenanceCount").textContent =
+            data.pendingMaintenance;
+
+        get("seedStock").textContent =
+
+            data.stock.toLocaleString(undefined,{
+
+                maximumFractionDigits:3
+
+            }) + " kg";
+
+    }
+
+    /* ========================================
+       SYSTEM INTEGRATION STATUS
+    ======================================== */
+
+    function setStatus(id, text, success) {
+
+        const node = get(id);
+
+        node.textContent = text;
+
+        node.style.color = success
+            ? "#22c55e"
+            : "#facc15";
+
+    }
+
+    function renderIntegrationStatus() {
+
+        const account = verifyAdmin();
+
+        if (!account) return;
+
+        setStatus(
+
+            "storageStatus",
+
+            "Connected",
+
+            true
+
+        );
+
+        setStatus(
+
+            "sessionStatus",
+
+            accountStorage.hasValidSession()
+
+                ? "Valid Session"
+
+                : "Invalid Session",
+
+            accountStorage.hasValidSession()
+
+        );
+
+        let scoped = false;
+
+        try {
+
+            scoped = accountStorage.getScopedKey(
+
+                "sunflowerPlantingPlans"
+
+            ).startsWith("sunflowerAccount:");
+
+        } catch {}
+
+        setStatus(
+
+            "isolationStatus",
+
+            scoped
+                ? "Namespace Configured"
+                : "Unavailable",
+
+            scoped
+
+        );
+
+        get("storageVersion").textContent =
+
+            "v" + accountStorage.version;
+
+        const engine =
+            window.SunflowerNotificationEngine;
+
+        if (
+            !engine ||
+            typeof engine.getStatus !== "function"
+        ) {
+
+            setStatus(
+
+                "engineStatus",
+
+                "Waiting for Engine",
+
+                false
+
+            );
+
+            return;
+
+        }
+
+        try {
+
+            const status = engine.getStatus();
+
+            if (status.lastError) {
+
+                setStatus(
+                    "engineStatus",
+                    "Engine Error",
+                    false
+                );
+
+            } else if (status.validSession === false) {
+
+                setStatus(
+                    "engineStatus",
+                    "Session Unavailable",
+                    false
+                );
+
+            } else if (status.running) {
+
+                setStatus(
+                    "engineStatus",
+                    "Running",
+                    true
+                );
+
+            } else {
+
+                setStatus(
+                    "engineStatus",
+                    "Connected / Idle",
+                    true
+                );
+
+            }
+
+        } catch {
+
+            setStatus(
+                "engineStatus",
+                "Status Unavailable",
+                false
+            );
+
+        }
+
+    }
+
+    /* ========================================
+       CULTIVATION ACTIVITY CHART
+    ======================================== */
+
+    function renderChart(data) {
+
+        const chart = get("activityChart");
+
+        chart.replaceChildren();
+
+        const max = Math.max(
+
+            1,
+
+            ...Object.values(data.groups)
+
+        );
+
+        Object.entries(data.groups).forEach(
+
+            ([name,count]) => {
+
+                const row = element(
+                    "div","chart-row"
+                );
+
+                const label = element(
+                    "div","chart-label"
+                );
+
+                label.append(
+
+                    element("span","",name),
+
+                    element(
+                        "strong","",
+                        count + " records"
+                    )
+
+                );
+
+                const track = element(
+                    "div","chart-track"
+                );
+
+                const fill = element(
+                    "div","chart-fill"
+                );
+
+                fill.style.width =
+
+                    (count / max * 100) + "%";
+
+                track.appendChild(fill);
+
+                row.append(label,track);
+
+                chart.appendChild(row);
+
+            }
+
+        );
+
+    }
+
+    /* ========================================
+       ACCOUNT STORAGE STATISTICS
+    ======================================== */
+
+    function renderStorageStatistics() {
+
+        const stats = accountStorage.getStatistics();
+
+        get("supportedKeys").textContent =
+            stats.supportedKeys;
+
+        get("usedKeys").textContent =
+            stats.usedKeys;
+
+        get("storedItems").textContent =
+            stats.totalRecords;
+
+        const table = get("storageTable");
+
+        table.replaceChildren();
+
+        accountStorage.getSupportedKeys()
+            .forEach(key => {
+
+                const raw = accountStorage.getItem(key);
+
+                let countText = "Not saved";
+
+                if (raw !== null) {
+
+                    if (
+
+                        Object.prototype.hasOwnProperty.call(
+
+                            stats.categories,
+
+                            key
+
+                        )
+
+                    ) {
+
+                        countText =
+
+                            stats.categories[key] +
+                            " entries";
+
+                    } else {
+
+                        countText = "Saved value";
+
+                    }
+
+                }
+
+                const row = element("tr");
+
+                row.append(
+
+                    element(
+
+                        "td","",
+
+                        storageLabels[key] || key
+
+                    ),
+
+                    element(
+
+                        "td","",
+
+                        countText
+
+                    )
+
+                );
+
+                table.appendChild(row);
+
+            });
+
+    }
+
+    /* ========================================
+       REGISTERED USER OVERVIEW
+    ======================================== */
+
+    function renderUsers(data) {
+
+        const table = get("recentUsers");
+
+        table.replaceChildren();
+
+        const users = data.users
+            .slice()
+            .reverse()
+            .slice(0,10);
+
+        if (!users.length) {
+
+            const row = element("tr");
+
+            const cell = element(
+
+                "td",
+
+                "admin-empty",
+
+                "No registered accounts found."
+
+            );
+
+            cell.colSpan = 5;
+
+            row.appendChild(cell);
+
+            table.appendChild(row);
+
+            return;
+
+        }
+
+        users.forEach((user,index) => {
+
+            const row = element("tr");
+
+            const role = element("td");
+
+            const isAdmin = user.role === "admin";
+
+            const current =
+
+                normalizeEmail(user.email) ===
+                normalizeEmail(initialAdmin.email);
+
+            role.appendChild(
+
+                element(
+
+                    "span",
+
+                    isAdmin ? "role-admin" : "role-user",
+
+                    isAdmin ? "Administrator" : "User"
+
+                )
+
+            );
+
+            const sessionCell = element("td");
+
+            if (current) {
+
+                sessionCell.appendChild(
+
+                    element(
+
+                        "span",
+
+                        "admin-status",
+
+                        "Current Account"
+
+                    )
+
+                );
+
+            } else {
+
+                sessionCell.textContent = "Not monitored";
+
+            }
+
+            row.append(
+
+                element("td","",index + 1),
+
+                element(
+                    "td","",
+                    displayValue(user.name)
+                ),
+
+                element(
+                    "td","",
+                    displayValue(user.email)
+                ),
+
+                role,
+
+                sessionCell
+
+            );
+
+            table.appendChild(row);
+
+        });
+
+    }
+
+    /* ========================================
+       RECENT CULTIVATION ACTIVITIES
+    ======================================== */
+
+    function renderActivities(data) {
+
+        const list = get("recentActivities");
+
+        list.replaceChildren();
+
+        const activities = data.activities.slice(0,8);
+
+        if (!activities.length) {
+
+            list.appendChild(
+
+                element(
+
+                    "div",
+
+                    "admin-empty",
+
+                    "📭 No cultivation records saved in this account."
+
+                )
+
+            );
+
+            return;
+
+        }
+
+        activities.forEach(activity => {
+
+            const card = element(
+                "div","activity-item"
+            );
+
+            const icon = element(
+                "div","activity-icon",activity.icon
+            );
+
+            const content = element(
+                "div","activity-content"
+            );
+
+            const title = element(
+                "div","activity-title",activity.title
+            );
+
+            const description = element(
+
+                "div",
+
+                "activity-description",
+
+                activity.description
+
+            );
+
+            const date = element(
+
+                "p",
+
+                "small",
+
+                "Recorded: " +
+
+                (activity.timestamp
+
+                    ? new Date(
+                        activity.timestamp
+                    ).toLocaleString()
+
+                    : displayValue(activity.date))
+
+            );
+
+            content.append(title,description,date);
+
+            card.append(icon,content);
+
+            list.appendChild(card);
+
+        });
+
+    }
+
+    /* ========================================
+       MODULE OVERVIEW
+    ======================================== */
+
+    function renderModules(data) {
+
+        const grid = get("moduleGrid");
+
+        grid.replaceChildren();
+
+        modules.forEach(module => {
+
+            const card = element(
+                "div","module-card"
+            );
+
+            const icon = element(
+                "div","module-icon",module.icon
+            );
+
+            const title = element(
+                "h3","",module.name
+            );
+
+            const description = element(
+                "p","",module.description
+            );
+
+            let countText = "System page";
+
+            if (module.group) {
+
+                countText =
+
+                    (data.groups[module.group] || 0) +
+
+                    " saved records";
+
+            } else if (module.key) {
+
+                const count =
+                    readArray(module.key).length;
+
+                countText = count +
+
+                    (module.key === "sunflowerChatHistory"
+
+                        ? " saved messages"
+
+                        : " saved notifications");
+
+            } else if (module.file === "history.html") {
+
+                countText =
+
+                    (
+
+                        data.totalRecords +
+
+                        data.notificationCount +
+
+                        data.reminderCount +
+
+                        data.chatCount
+
+                    ) +
+
+                    " activity entries";
+
+            } else if (module.file === "admin.html") {
+
+                countText = "Administrator access";
+
+            }
+
+            const count = element(
+
+                "div",
+
+                "module-count",
+
+                countText
+
+            );
+
+            const link = element(
+
+                "a",
+
+                "module-link",
+
+                "Open Module →"
+
+            );
+
+            link.href = module.file;
+
+            card.append(
+
+                icon,
+
+                title,
+
+                description,
+
+                count,
+
+                link
+
+            );
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+    /* ========================================
+       LEGACY DATA DETECTION
+    ======================================== */
+
+    function updateImportButton() {
+
+        const selected = get("legacySelection")
+            .querySelectorAll(
+
+                "input[type='checkbox']:checked"
+
+            );
+
+        get("importLegacyButton").disabled =
+
+            importing ||
+
+            selected.length === 0 ||
+
+            get("importConfirmation").value.trim() !==
+                "IMPORT MY DATA";
+
+    }
+
+    function renderLegacyData(force = false) {
+
+        const summary =
+            accountStorage.getLegacyDataSummary();
+
+        get("legacyKeys").textContent =
+            summary.totalKeys;
+
+        get("legacyRecords").textContent =
+            summary.totalRecords;
+
+        get("legacyStatus").textContent =
+
+            summary.available
+                ? "Detected"
+                : "No Legacy Data";
+
+        get("legacyStatus").style.color =
+
+            summary.available
+                ? "#facc15"
+                : "#22c55e";
+
+        get("legacyControls").hidden =
+            !summary.available;
+
+        const signature = JSON.stringify(
+
+            summary.categories.map(item => ({
+
+                key: item.key,
+
+                records: item.records,
+
+                existing:
+
+                    accountStorage.getItem(item.key)
+                        !== null
+
+            }))
+
+        );
+
+        if (
+            !force &&
+            signature === legacySignature
+        ) {
+
+            updateImportButton();
+
+            return;
+
+        }
+
+        legacySignature = signature;
+
+        const selection = get("legacySelection");
+
+        selection.replaceChildren();
+
+        get("importConfirmation").value = "";
+
+        if (!summary.available) {
+
+            get("legacyMessage").textContent =
+
+                "No legacy storage categories were detected.";
+
+            updateImportButton();
+
+            return;
+
+        }
+
+        summary.categories.forEach((item,index) => {
+
+            const row = element(
+
+                "div",
+
+                "legacy-option"
+
+            );
+
+            const input =
+                document.createElement("input");
+
+            input.type = "checkbox";
+
+            input.id = "legacy-category-" + index;
+
+            input.value = item.key;
+
+            const existing =
+
+                accountStorage.getItem(item.key)
+                    !== null;
+
+            input.disabled = existing;
+
+            const label =
+                document.createElement("label");
+
+            label.htmlFor = input.id;
+
+            const title = element(
+
+                "strong",
+
+                "",
+
+                storageLabels[item.key] || item.key
+
+            );
+
+            const description = element(
+
+                "div",
+
+                "small",
+
+                existing
+
+                    ? "Skipped: account already contains this category."
+
+                    : item.records === null
+
+                        ? "Saved configuration or value"
+
+                        : item.records + " legacy entries"
+
+            );
+
+            label.append(title,description);
+
+            row.append(input,label);
+
+            selection.appendChild(row);
+
+        });
+
+        get("legacyMessage").textContent =
+
+            "Legacy categories detected. No data has been imported automatically.";
+
+        updateImportButton();
+
+    }
+
+    /* ========================================
+       MANUAL LEGACY DATA IMPORT
+    ======================================== */
+
+    async function importLegacyData() {
+
+        if (importing || !verifyAdmin()) return;
+
+        const keys = Array.from(
+
+            get("legacySelection")
+                .querySelectorAll(
+
+                    "input[type='checkbox']:checked:not(:disabled)"
+
+                )
+
+        ).map(input => input.value);
+
+        if (!keys.length) {
+
+            notify(
+
+                "No Categories Selected",
+
+                "Select the legacy categories that belong to your account.",
+
+                "warning"
+
+            );
+
+            return;
+
+        }
+
+        if (
+
+            get("importConfirmation").value.trim() !==
+                "IMPORT MY DATA"
+
+        ) {
+
+            notify(
+
+                "Confirmation Required",
+
+                "Type IMPORT MY DATA to continue.",
+
+                "warning"
+
+            );
+
+            return;
+
+        }
+
+        importing = true;
+
+        updateImportButton();
+
+        try {
+
+            const confirmed = await confirmAction(
+
+                "Import Legacy Data?",
+
+                "Copy " + keys.length +
+
+                " selected categories into your administrator account? Continue only if all selected data belongs to you."
+
+            );
+
+            if (!confirmed || !verifyAdmin()) return;
+
+            const result =
+                accountStorage.importLegacyData({
+
+                    confirmed: true,
+
+                    keys
+
+                });
+
+            refreshData(false,true);
+
+            const message =
+
+                "Imported: " + result.imported.length +
+
+                " | Skipped: " + result.skipped.length +
+
+                " | Missing: " + result.missing.length +
+
+                " | Failed: " + result.failed.length;
+
+            get("legacyMessage").textContent = message;
+
+            const engine =
+                window.SunflowerNotificationEngine;
+
+            if (
+                engine &&
+                typeof engine.requestSync === "function"
+            ) {
+
+                engine.requestSync();
+
+            }
+
+            await notify(
+
+                result.failed.length
+
+                    ? "Import Completed With Errors"
+
+                    : "Import Finished",
+
+                message +
+
+                ". Original legacy data has been preserved.",
+
+                result.failed.length
+
+                    ? "warning"
+
+                    : "success"
+
+            );
+
+        } catch (error) {
+
+            notify(
+
+                "Import Failed",
+
+                error.message ||
+                    "Unable to import selected categories.",
+
+                "error"
+
+            );
+
+        } finally {
+
+            importing = false;
+
+            updateImportButton();
+
+        }
+
+    }
+
+    /* ========================================
+       ACCOUNT BACKUP
+    ======================================== */
+
+    async function downloadBackup() {
+
+        if (!verifyAdmin()) return;
+
+        const confirmed = await confirmAction(
+
+            "Download Account Backup?",
+
+            "The JSON backup may contain personal information, chat messages and cultivation records. Keep the file private."
+
+        );
+
+        if (!confirmed || !verifyAdmin()) return;
+
+        try {
+
+            accountStorage.downloadBackup();
+
+            get("backupStatus").textContent =
+
+                "Backup download requested: " +
+
+                new Date().toLocaleString();
+
+            notify(
+
+                "Backup Prepared",
+
+                "Your account backup download has been requested. Check your browser downloads.",
+
+                "success"
+
+            );
+
+        } catch (error) {
+
+            notify(
+
+                "Backup Failed",
+
+                error.message ||
+                    "Unable to prepare account backup.",
+
+                "error"
+
+            );
+
+        }
+
+    }
+
+    /* ========================================
+       ADMINISTRATION SUMMARY EXPORT
+    ======================================== */
+
+    function downloadSummary() {
+
+        const account = verifyAdmin();
+
+        if (!account) return;
+
+        try {
+
+            const data = collectData();
+
+            const stats =
+                accountStorage.getStatistics();
+
+            const legacy =
+                accountStorage.getLegacyDataSummary();
+
+            const lines = [
+
+                "SMART SUNFLOWER CARE SYSTEM",
+
+                "ADMINISTRATION SUMMARY",
+
+                "===================================",
+
+                "",
+
+                "Generated: " +
+                    new Date().toLocaleString(),
+
+                "",
+
+                "REGISTERED ACCOUNT STATISTICS",
+
+                "Registered accounts: " +
+                    data.users.length,
+
+                "Administrators: " +
+                    data.admins,
+
+                "Standard users: " +
+                    data.regularUsers,
+
+                "",
+
+                "CURRENT ADMINISTRATOR CULTIVATION DATA",
+
+                "Cultivation records: " +
+                    data.totalRecords,
+
+                "Unread high priority alerts: " +
+                    data.highAlerts,
+
+                "Pending reminders: " +
+                    data.pendingReminders,
+
+                "Pending maintenance: " +
+                    data.pendingMaintenance,
+
+                "Available seed stock: " +
+                    data.stock.toFixed(3) + " kg",
+
+                "",
+
+                "ACCOUNT STORAGE STATISTICS",
+
+                "Supported keys: " +
+                    stats.supportedKeys,
+
+                "Used keys: " +
+                    stats.usedKeys,
+
+                "Stored array entries: " +
+                    stats.totalRecords,
+
+                "Storage version: " +
+                    accountStorage.version,
+
+                "",
+
+                "LEGACY STORAGE SUMMARY",
+
+                "Legacy categories: " +
+                    legacy.totalKeys,
+
+                "Legacy array entries: " +
+                    legacy.totalRecords,
+
+                "",
+
+                "MODULE RECORD COUNTS"
+
+            ];
+
+            Object.entries(data.groups).forEach(
+
+                ([name,count]) => {
+
+                    lines.push(name + ": " + count);
+
+                }
+
+            );
+
+            lines.push(
+
+                "",
+
+                "SYSTEM INFORMATION",
+
+                "System type: Web Prototype",
+
+                "Storage: Account-scoped LocalStorage",
+
+                "Weather provider: Open-Meteo",
+
+                "Chat assistant: Rule-based",
+
+                "",
+
+                "Account counts cover registered accounts",
+
+                "in the current browser.",
+
+                "Cultivation statistics cover only the",
+
+                "current administrator account.",
+
+                "",
+
+                "This report excludes account passwords",
+
+                "and other users' private cultivation records.",
+
+                "",
+
+                "Client-side storage is not secure",
+
+                "server-side authorization."
+
+            );
+
+            const blob = new Blob(
+
+                [lines.join("\n")],
+
+                {
+
+                    type:"text/plain;charset=utf-8"
+
+                }
+
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download =
+
+                "sunflower-admin-summary-" +
+
+                new Date().toISOString().slice(0,10) +
+
+                ".txt";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            setTimeout(
+
+                () => URL.revokeObjectURL(url),
+
+                1000
+
+            );
+
+        } catch (error) {
+
+            notify(
+
+                "Export Failed",
+
+                error.message ||
+                    "Unable to export administration summary.",
+
+                "error"
+
+            );
+
+        }
+
+    }
+
+    /* ========================================
+       REFRESH ADMIN DASHBOARD
+    ======================================== */
+
+    function refreshData(
+        showPopup = false,
+        forceLegacy = false
+    ) {
+
+        const account = verifyAdmin();
+
+        if (!account) return;
+
+        try {
+
+            const data = collectData();
+
+            get("adminWelcome").textContent =
+
+                "Welcome, " +
+
+                displayValue(
+
+                    account.name,
+
+                    "System Administrator"
+
+                ) + "!";
+
+            get("adminIdentity").textContent =
+
+                displayValue(account.name) +
+
+                " | " +
+
+                displayValue(account.email) +
+
+                " | Administrator";
+
+            renderStatistics(data);
+
+            renderIntegrationStatus();
+
+            renderChart(data);
+
+            renderStorageStatistics();
+
+            renderUsers(data);
+
+            renderActivities(data);
+
+            renderModules(data);
+
+            renderLegacyData(forceLegacy);
+
+            get("lastRefresh").textContent =
+
+                new Date().toLocaleString();
+
+            get("adminMessage").textContent =
+
+                "Dashboard refreshed using registered account statistics and current-account cultivation data.";
+
+            if (showPopup) {
+
+                notify(
+
+                    "Dashboard Refreshed",
+
+                    "Administration statistics and account storage information have been updated.",
+
+                    "success"
+
+                );
+
+            }
+
+        } catch (error) {
+
+            get("adminMessage").textContent =
+
+                "Dashboard refresh failed: " +
+
+                displayValue(error.message);
+
+            if (showPopup) {
+
+                notify(
+
+                    "Refresh Failed",
+
+                    displayValue(error.message),
+
+                    "error"
+
+                );
+
+            }
+
+        }
+
+    }
+
+    /* ========================================
+       DEBOUNCED DATA REFRESH
+    ======================================== */
+
+    function requestRefresh() {
+
+        if (redirecting) return;
+
+        clearTimeout(refreshTimer);
+
+        refreshTimer = setTimeout(() => {
+
+            refreshData();
+
+        },150);
+
+    }
+
+    /* ========================================
+       BUTTON EVENT LISTENERS
+    ======================================== */
+
+    get("refreshButton").addEventListener(
+
+        "click",
+
+        () => refreshData(true)
+
+    );
+
+    get("downloadButton").addEventListener(
+
+        "click",
+
+        downloadSummary
+
+    );
+
+    get("downloadTool").addEventListener(
+
+        "click",
+
+        downloadSummary
+
+    );
+
+    get("backupButton").addEventListener(
+
+        "click",
+
+        downloadBackup
+
+    );
+
+    get("legacySelection").addEventListener(
+
+        "change",
+
+        updateImportButton
+
+    );
+
+    get("importConfirmation").addEventListener(
+
+        "input",
+
+        updateImportButton
+
+    );
+
+    get("importLegacyButton").addEventListener(
+
+        "click",
+
+        importLegacyData
+
+    );
+
+    /* ========================================
+       CROSS-TAB SESSION SYNCHRONIZATION
+    ======================================== */
+
+    window.addEventListener(
+
+        "storage",
+
+        event => {
+
+            if (
+
+                event.key === null ||
+
+                event.key === "sunflowerUsers" ||
+
+                event.key === "sunflowerCurrentUser"
+
+            ) {
+
+                if (verifyAdmin()) {
+
+                    requestRefresh();
+
+                }
+
+                return;
+
+            }
+
+            if (
+
+                typeof event.key === "string" &&
+
+                event.key.startsWith("sunflower")
+
+            ) {
+
+                requestRefresh();
+
+            }
+
+        }
+
+    );
+
+    /* ========================================
+       ACCOUNT STORAGE EVENTS
+    ======================================== */
+
+    window.addEventListener(
+
+        "sunflowerAccountSessionUpdated",
+
+        () => {
+
+            if (verifyAdmin()) {
+
+                requestRefresh();
+
+            }
+
+        }
+
+    );
+
+    window.addEventListener(
+
+        "sunflowerAccountDataUpdated",
+
+        requestRefresh
+
+    );
+
+    window.addEventListener(
+
+        "sunflowerNotificationsUpdated",
+
+        requestRefresh
+
+    );
+
+    window.addEventListener(
+
+        "sunflowerRemindersUpdated",
+
+        requestRefresh
+
+    );
+
+    /* ========================================
+       PAGE VISIBILITY
+    ======================================== */
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+            if (!document.hidden) {
+
+                refreshData();
+
+            }
+
+        }
+
+    );
+
+    window.addEventListener(
+
+        "pageshow",
+
+        () => refreshData()
+
+    );
+
+    /* ========================================
+       AUTOMATIC INTEGRATION STATUS REFRESH
+    ======================================== */
+
+    let statusTimer = null;
+
+    function startStatusTimer() {
+
+        if (statusTimer !== null) return;
+
+        statusTimer = window.setInterval(
+
+            () => {
+
+                if (!document.hidden && verifyAdmin()) {
+
+                    renderIntegrationStatus();
+
+                }
+
+            },
+
+            3000
+
+        );
+
+    }
+
+    window.addEventListener(
+
+        "pagehide",
+
+        () => {
+
+            clearTimeout(refreshTimer);
+
+            if (statusTimer !== null) {
+
+                clearInterval(statusTimer);
+
+                statusTimer = null;
+
+            }
+
+        }
+
+    );
+
+    window.addEventListener(
+
+        "pageshow",
+
+        startStatusTimer
+
+    );
+
+    /* ========================================
+       INITIALIZE ADMIN DASHBOARD
+    ======================================== */
+
+    refreshData();
+
+    startStatusTimer();
+
+    console.info(
+
+        "Smart Sunflower Admin Dashboard initialized."
+
+    );
+
+})();
 </script>
+
+<script src="navigation.js"></script>
 
 </body>
 </html>

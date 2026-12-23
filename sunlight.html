@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="account-storage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Sunlight Advisor | Smart Sunflower Care</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #ffffff;
+}
+
+header {
+    background: #1e293b;
+    padding: 20px;
+    border-bottom: 2px solid #facc15;
+}
+
+header a {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* HERO BANNER */
+
+.sun-hero {
+    background: linear-gradient(
+        120deg,
+        #1e293b,
+        #334155,
+        #665421
+    );
+    border: 1px solid #64748b;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.sun-hero-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.sun-page-label {
+    color: #facc15;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.sun-hero h1 {
+    font-size: 34px;
+    color: #facc15;
+    margin: 10px 0 15px;
+}
+
+.sun-hero p {
+    line-height: 1.7;
+}
+
+.sun-hero-note {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.sun-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.sun-stat-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.sun-stat-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.sun-stat-card p {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.sun-stat-card h2 {
+    color: #facc15;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.sun-stat-card small {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* MAIN CONTENT */
+
+.sun-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.sun-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.sun-grid > .sun-card {
+    margin-bottom: 0;
+}
+
+.sun-card h2 {
+    color: #facc15;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.sun-subtitle {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.sun-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.sun-card input,
+.sun-card select {
+    width: 100%;
+    padding: 13px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.sun-card input:focus,
+.sun-card select:focus {
+    outline: none;
+    border-color: #facc15;
+}
+
+.sun-card input::placeholder {
+    color: #94a3b8;
+}
+
+.sun-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 9px;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sun-btn:hover {
+    background: #eab308;
+}
+
+.sun-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sun-secondary {
+    background: #334155;
+    color: #ffffff;
+}
+
+.sun-secondary:hover {
+    background: #475569;
+}
+
+.sun-danger {
+    background: #7f1d1d;
+    color: #ffffff;
+}
+
+.sun-danger:hover {
+    background: #991b1b;
+}
+
+/* ANALYSIS RESULTS */
+
+.sun-score {
+    font-size: 58px;
+    font-weight: bold;
+    color: #facc15;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.sun-progress {
+    height: 14px;
+    background: #0f172a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sun-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #facc15;
+    transition: width 0.5s;
+}
+
+.sun-status {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.sun-info {
+    background: #0f172a;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+    line-height: 1.7;
+    border: 1px solid #334155;
+    overflow-wrap: anywhere;
+}
+
+.sun-info strong {
+    font-size: 14px;
+}
+
+.sun-info p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 0;
+}
+
+.sun-small {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* CARE GUIDE */
+
+.sun-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.sun-guide-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.sun-guide-icon {
+    font-size: 30px;
+}
+
+.sun-guide-card h3 {
+    color: #facc15;
+    font-size: 16px;
+}
+
+.sun-guide-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* HISTORY */
+
+.sun-history-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #facc15;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.sun-history-item strong {
+    color: #facc15;
+    font-size: 16px;
+}
+
+.sun-history-item div {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.sun-history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.sun-history-actions button {
+    width: auto;
+    padding: 9px 15px;
+    margin-top: 0;
+    font-size: 12px;
+}
+
+.sun-empty {
+    background: #0f172a;
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .sun-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sun-guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .sun-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sun-hero {
+        padding: 24px;
+    }
+
+    .sun-hero h1 {
+        font-size: 26px;
+    }
+
+    .sun-card {
+        padding: 20px;
+    }
+
+    .sun-stat-card {
+        padding: 16px;
+    }
+
+    .sun-stat-card h2 {
+        font-size: 25px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .sun-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <!-- HERO BANNER -->
+
+    <section class="sun-hero">
+
+        <div class="sun-hero-icon">
+            ☀️ 🌻
+        </div>
+
+        <div class="sun-page-label">
+            SMART CULTIVATION MANAGEMENT
+        </div>
+
+        <h1>Smart Sunlight Advisor</h1>
+
+        <p>
+            Analyze sunlight availability, assess planting
+            conditions and identify sunlight-related risks
+            across your sunflower cultivation areas.
+        </p>
+
+        <p class="sun-hero-note">
+            Recommendations are based on user-entered
+            sunlight observations. No physical light
+            sensors are connected.
+        </p>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="sun-stats">
+
+        <div class="sun-stat-card">
+
+            <div class="sun-stat-icon">📋</div>
+
+            <p>Total Assessments</p>
+
+            <h2 id="totalAssessments">0</h2>
+
+            <small>
+                All saved sunlight assessments
+            </small>
+
+        </div>
+
+        <div class="sun-stat-card">
+
+            <div class="sun-stat-icon">☀️</div>
+
+            <p>Average Daily Sunlight</p>
+
+            <h2 id="averageSunlight">—</h2>
+
+            <small>
+                Average across saved records
+            </small>
+
+        </div>
+
+        <div class="sun-stat-card">
+
+            <div class="sun-stat-icon">⚠️</div>
+
+            <p>High Risk Records</p>
+
+            <h2 id="highRiskCount" style="color:#f87171;">
+                0
+            </h2>
+
+            <small>
+                Recorded assessments below 4 hours
+            </small>
+
+        </div>
+
+        <div class="sun-stat-card">
+
+            <div class="sun-stat-icon">📊</div>
+
+            <p>Latest Suitability Score</p>
+
+            <h2 id="latestScore">—</h2>
+
+            <small>
+                Most recently saved assessment
+            </small>
+
+        </div>
+
+    </section>
+
+    <!-- ASSESSMENT AND RESULTS -->
+
+    <div class="sun-grid">
+
+        <section class="sun-card">
+
+            <h2>☀️ Sunlight Assessment</h2>
+
+            <p class="sun-subtitle">
+                Enter your planting area information
+                to evaluate sunlight suitability.
+            </p>
+
+            <form id="sunlightForm">
+
+                <label for="location">
+                    Planting Area Name
+                </label>
+
+                <input
+                    type="text"
+                    id="location"
+                    maxlength="100"
+                    placeholder="Example: Farm Area A"
+                    required
+                >
+
+                <label for="hours">
+                    Daily Direct Sunlight (Hours)
+                </label>
+
+                <input
+                    type="number"
+                    id="hours"
+                    min="0"
+                    max="24"
+                    step="0.5"
+                    placeholder="Example: 7"
+                    required
+                >
+
+                <p class="sun-small">
+                    Enter estimated hours of direct sunlight,
+                    not total daylight duration.
+                </p>
+
+                <label for="area">
+                    Planting Location
+                </label>
+
+                <select id="area">
+
+                    <option value="garden">
+                        Outdoor Garden
+                    </option>
+
+                    <option value="farm">
+                        Open Farm
+                    </option>
+
+                    <option value="balcony">
+                        Balcony
+                    </option>
+
+                    <option value="greenhouse">
+                        Greenhouse
+                    </option>
+
+                    <option value="indoor">
+                        Indoor Area
+                    </option>
+
+                </select>
+
+                <label for="shade">
+                    Shade Conditions
+                </label>
+
+                <select id="shade">
+
+                    <option value="none">
+                        No Shade
+                    </option>
+
+                    <option value="partial">
+                        Partial Shade
+                    </option>
+
+                    <option value="heavy">
+                        Heavy Shade
+                    </option>
+
+                </select>
+
+                <label for="stage">
+                    Plant Development Stage
+                </label>
+
+                <select id="stage">
+
+                    <option value="seedling">
+                        Seedling
+                    </option>
+
+                    <option value="vegetative">
+                        Vegetative Stage
+                    </option>
+
+                    <option value="flowering">
+                        Flowering Stage
+                    </option>
+
+                    <option value="mature">
+                        Mature Plant
+                    </option>
+
+                </select>
+
+                <button
+                    type="submit"
+                    class="sun-btn"
+                >
+                    Analyze Sunlight
+                </button>
+
+                <button
+                    type="reset"
+                    class="sun-btn sun-secondary"
+                >
+                    Reset Assessment
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ANALYSIS RESULTS -->
+
+        <section class="sun-card">
+
+            <h2>📊 Analysis Results</h2>
+
+            <p class="sun-subtitle">
+                Review your estimated sunlight suitability
+                and recommended cultivation actions.
+            </p>
+
+            <div class="sun-score" id="score">
+                --%
+            </div>
+
+            <div class="sun-progress">
+
+                <div
+                    class="sun-progress-bar"
+                    id="progressBar"
+                ></div>
+
+            </div>
+
+            <div class="sun-status" id="status">
+                Waiting for Assessment
+            </div>
+
+            <div class="sun-info">
+
+                <strong>⚠️ Sunlight Risk Level</strong>
+
+                <p id="risk">
+                    Not analyzed yet.
+                </p>
+
+            </div>
+
+            <div class="sun-info">
+
+                <strong>🕒 Recommended Sunlight</strong>
+
+                <p id="sunlightTarget">
+                    Most sunflowers require approximately
+                    6 to 8 hours of direct sunlight daily.
+                </p>
+
+            </div>
+
+            <div class="sun-info">
+
+                <strong>✨ Smart Recommendations</strong>
+
+                <p id="recommendation">
+                    Complete the assessment to receive
+                    personalized recommendations.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="sun-btn"
+                id="saveButton"
+                disabled
+            >
+                💾 Save Assessment
+            </button>
+
+            <p class="sun-small">
+
+                The suitability score is an estimated,
+                rule-based indicator. It is not a scientific
+                measurement of plant health.
+
+            </p>
+
+        </section>
+
+    </div>
+
+    <!-- SUNLIGHT CARE GUIDE -->
+
+    <section class="sun-card">
+
+        <h2>📚 Sunlight Care Guide</h2>
+
+        <p class="sun-subtitle">
+            Understand essential sunlight requirements
+            for successful sunflower cultivation.
+        </p>
+
+        <div class="sun-guide-grid">
+
+            <div class="sun-guide-card">
+
+                <div class="sun-guide-icon">☀️</div>
+
+                <h3>Ideal Sunlight</h3>
+
+                <p>
+                    Most sunflowers grow best with
+                    at least six hours of direct sunlight
+                    daily. Select an open planting area
+                    with minimal obstruction.
+                </p>
+
+            </div>
+
+            <div class="sun-guide-card">
+
+                <div class="sun-guide-icon">🌥️</div>
+
+                <h3>Insufficient Sunlight</h3>
+
+                <p>
+                    Insufficient sunlight may contribute
+                    to weak stems, slower development
+                    and reduced flowering.
+                </p>
+
+            </div>
+
+            <div class="sun-guide-card">
+
+                <div class="sun-guide-icon">🌡️</div>
+
+                <h3>Hot Weather Protection</h3>
+
+                <p>
+                    During extreme heat, inspect soil
+                    moisture regularly and protect
+                    vulnerable seedlings when necessary.
+                </p>
+
+            </div>
+
+            <div class="sun-guide-card">
+
+                <div class="sun-guide-icon">🌳</div>
+
+                <h3>Shade Management</h3>
+
+                <p>
+                    Identify nearby trees, buildings
+                    and other structures that may block
+                    direct sunlight during the day.
+                </p>
+
+            </div>
+
+            <div class="sun-guide-card">
+
+                <div class="sun-guide-icon">🌱</div>
+
+                <h3>Seedling Adaptation</h3>
+
+                <p>
+                    Gradually introduce indoor-raised
+                    seedlings to outdoor sunlight
+                    before permanent transplantation.
+                </p>
+
+            </div>
+
+            <div class="sun-guide-card">
+
+                <div class="sun-guide-icon">🌻</div>
+
+                <h3>Flowering Support</h3>
+
+                <p>
+                    Maintain suitable sunlight,
+                    soil conditions and watering
+                    throughout the flowering period.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ASSESSMENT HISTORY -->
+
+    <section class="sun-card">
+
+        <h2>📋 Assessment History</h2>
+
+        <p class="sun-subtitle">
+            Review and manage previously saved
+            sunlight assessments.
+        </p>
+
+        <label for="historySearch">
+            Search Assessment Records
+        </label>
+
+        <input
+            type="search"
+            id="historySearch"
+            placeholder="Search planting area..."
+        >
+
+        <label for="historyFilter">
+            Filter by Risk Level
+        </label>
+
+        <select id="historyFilter">
+
+            <option value="all">
+                All Assessments
+            </option>
+
+            <option value="low">
+                Low Risk
+            </option>
+
+            <option value="moderate">
+                Moderate Risk
+            </option>
+
+            <option value="high">
+                High Risk
+            </option>
+
+        </select>
+
+        <div id="historyList" style="margin-top:20px;">
+
+            <div class="sun-empty">
+                No assessment records available.
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="sun-btn sun-danger"
+            id="clearButton"
+        >
+            Clear Assessment History
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+
+    🌻 Smart Sunflower Care System
+    | Smart Sunlight Advisor
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+let currentAssessment = null;
+
+const storageKey = "sunflowerSunlightHistory";
+
+const sunElement = function(id) {
+    return document.getElementById(id);
+};
+
+/* POPUP FUNCTIONS */
+
+function notify(title, message, icon) {
+
+    if (typeof Swal !== "undefined") {
+
+        return Swal.fire({
+            title: title,
+            text: message,
+            icon: icon,
+            background: "#1e293b",
+            color: "#ffffff",
+            confirmButtonColor: "#ca8a04"
+        });
+
+    }
+
+    alert(title + "\n" + message);
+
+    return Promise.resolve();
+
+}
+
+async function confirmSunAction(title, message) {
+
+    if (typeof Swal !== "undefined") {
+
+        const result = await Swal.fire({
+            title: title,
+            text: message,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, continue",
+            confirmButtonColor: "#ef4444",
+            background: "#1e293b",
+            color: "#ffffff"
+        });
+
+        return result.isConfirmed;
+
+    }
+
+    return confirm(message);
+
+}
+
+/* STORAGE */
+
+function getHistory() {
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem(storageKey) || "[]"
+        );
+
+        return Array.isArray(data)
+            ? data.filter(record =>
+                record && typeof record === "object"
+            )
+            : [];
+
+    } catch {
+
+        return [];
+
+    }
+
+}
+
+function saveSunHistory(history) {
+
+    try {
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(history)
+        );
+
+        return true;
+
+    } catch {
+
+        notify(
+            "Storage Error",
+            "Unable to update assessment records.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+}
+
+/* RISK CLASSIFICATION */
+
+function getSunRisk(hours) {
+
+    if (!Number.isFinite(hours) ||
+        hours < 0 || hours > 24) {
+
+        return "unknown";
+
+    }
+
+    if (hours < 4) {
+        return "high";
+    }
+
+    if (hours < 6) {
+        return "moderate";
+    }
+
+    return "low";
+
+}
+
+/* UPDATE STATISTICS */
+
+function updateStatistics() {
+
+    const history = getHistory();
+
+    const validRecords = history.filter(function(record) {
+
+        return record.hours !== null &&
+            record.hours !== "" &&
+            getSunRisk(Number(record.hours)) !== "unknown";
+
+    });
+
+    sunElement("totalAssessments").textContent =
+        history.length;
+
+    const totalHours = validRecords.reduce(
+        function(total, record) {
+
+            return total + Number(record.hours);
+
+        }, 0
+    );
+
+    sunElement("averageSunlight").textContent =
+        validRecords.length
+        ? (totalHours / validRecords.length).toFixed(1) + " h"
+        : "—";
+
+    const highRisk = validRecords.filter(
+        function(record) {
+
+            return getSunRisk(
+                Number(record.hours)
+            ) === "high";
+
+        }
+    ).length;
+
+    sunElement("highRiskCount").textContent =
+        highRisk;
+
+    const latest = history[0];
+
+    sunElement("latestScore").textContent =
+        latest &&
+        latest.score !== null &&
+        Number.isFinite(Number(latest.score))
+        ? latest.score + "%"
+        : "—";
+
+}
+
+/* RESET RESULTS */
+
+function resetSunResults(message) {
+
+    currentAssessment = null;
+
+    sunElement("score").textContent = "--%";
+
+    sunElement("score").style.color = "#facc15";
+
+    sunElement("progressBar").style.width = "0%";
+
+    sunElement("status").textContent =
+        message || "Waiting for Assessment";
+
+    sunElement("status").style.color = "#ffffff";
+
+    sunElement("risk").textContent =
+        "Not analyzed yet.";
+
+    sunElement("sunlightTarget").textContent =
+        "Most sunflowers require approximately " +
+        "6 to 8 hours of direct sunlight daily.";
+
+    sunElement("recommendation").textContent =
+        "Complete the assessment to receive recommendations.";
+
+    sunElement("saveButton").disabled = true;
+
+}
+
+/* SUNLIGHT ANALYSIS */
+
+sunElement("sunlightForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const location =
+        sunElement("location").value.trim();
+
+    const hoursInput =
+        sunElement("hours").value;
+
+    const hours = Number(hoursInput);
+
+    const area = sunElement("area").value;
+
+    const shade = sunElement("shade").value;
+
+    const stage = sunElement("stage").value;
+
+    if (!location ||
+        hoursInput === "" ||
+        !Number.isFinite(hours) ||
+        hours < 0 ||
+        hours > 24) {
+
+        notify(
+            "Invalid Input",
+            "Please enter valid assessment details.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (hours > 13) {
+
+        const proceed = await confirmSunAction(
+            "Unusually Long Sunlight Duration",
+            "More than 13 hours of direct sunlight is " +
+            "unusual in Malaysia. Please verify your " +
+            "observation before continuing."
+        );
+
+        if (!proceed) return;
+
+        if (
+            sunElement("location").value.trim() !== location ||
+            sunElement("hours").value !== hoursInput ||
+            sunElement("area").value !== area ||
+            sunElement("shade").value !== shade ||
+            sunElement("stage").value !== stage
+        ) {
+
+            resetSunResults("Please Analyze Again");
+
+            return;
+
+        }
+
+    }
+
+    const score = Math.min(
+        100,
+        Math.round(hours / 8 * 100)
+    );
+
+    let status;
+    let risk;
+    let color;
+    let recommendation;
+
+    if (hours >= 6) {
+
+        status = "Suitable Sunlight";
+
+        risk = "Low sunlight deficiency risk";
+
+        color = "#22c55e";
+
+        recommendation =
+            "Your planting area receives a generally " +
+            "suitable amount of direct sunlight. " +
+            "Maintain appropriate watering and soil care.";
+
+    } else if (hours >= 4) {
+
+        status = "Needs Improvement";
+
+        risk = "Moderate sunlight deficiency risk";
+
+        color = "#facc15";
+
+        recommendation =
+            "Consider selecting a brighter planting " +
+            "location to achieve at least six hours " +
+            "of direct sunlight daily.";
+
+    } else {
+
+        status = "Insufficient Sunlight";
+
+        risk = "High sunlight deficiency risk";
+
+        color = "#ef4444";
+
+        recommendation =
+            "Consider relocating your sunflowers " +
+            "to a sunnier area. Insufficient light " +
+            "may reduce flowering and development.";
+
+    }
+
+    if (area === "indoor") {
+
+        recommendation +=
+            " Indoor plants may require a suitable " +
+            "horticultural grow light.";
+
+    }
+
+    if (area === "balcony") {
+
+        recommendation +=
+            " Check whether nearby buildings block " +
+            "direct sunlight during the day.";
+
+    }
+
+    if (area === "farm") {
+
+        recommendation +=
+            " Assess sunlight across different " +
+            "sections of the planting area.";
+
+    }
+
+    if (area === "greenhouse") {
+
+        recommendation +=
+            " Check whether greenhouse coverings " +
+            "reduce available sunlight.";
+
+    }
+
+    if (shade === "heavy") {
+
+        recommendation +=
+            " Review nearby trees and structures " +
+            "that may cause excessive shade.";
+
+    }
+
+    if (shade === "partial") {
+
+        recommendation +=
+            " Observe when shade covers your planting " +
+            "area and confirm actual direct sunlight hours.";
+
+    }
+
+    if (stage === "seedling") {
+
+        recommendation +=
+            " Gradually introduce indoor-raised " +
+            "seedlings to strong outdoor sunlight.";
+
+    }
+
+    if (stage === "vegetative") {
+
+        recommendation +=
+            " Maintain suitable light conditions " +
+            "to support leaf and stem development.";
+
+    }
+
+    if (stage === "flowering") {
+
+        recommendation +=
+            " Maintain adequate sunlight throughout " +
+            "the flowering period.";
+
+    }
+
+    if (stage === "mature") {
+
+        recommendation +=
+            " Continue monitoring plant condition " +
+            "as the sunflower approaches harvest.";
+
+    }
+
+    const additionalHours = Math.max(0, 6 - hours);
+
+    sunElement("score").textContent =
+        score + "%";
+
+    sunElement("score").style.color = color;
+
+    sunElement("progressBar").style.width =
+        score + "%";
+
+    sunElement("progressBar").style.background =
+        color;
+
+    sunElement("status").textContent = status;
+
+    sunElement("status").style.color = color;
+
+    sunElement("risk").textContent = risk;
+
+    sunElement("sunlightTarget").textContent =
+        additionalHours > 0
+        ? "Aim for approximately " +
+          additionalHours.toFixed(1) +
+          " additional hours of direct sunlight " +
+          "to reach the general six-hour target."
+        : "Your recorded sunlight meets the " +
+          "general minimum six-hour target.";
+
+    sunElement("recommendation").textContent =
+        recommendation;
+
+    currentAssessment = {
+
+        location,
+        hours,
+        area,
+        shade,
+        stage,
+        score,
+        status,
+        risk,
+        recommendation,
+
+        date: new Date().toLocaleString()
+
+    };
+
+    sunElement("saveButton").disabled = false;
+
+    if (hours < 4) {
+
+        notify(
+            "Sunlight Warning",
+            "Your planting area may receive " +
+            "insufficient direct sunlight.",
+            "warning"
+        );
+
+    }
+
+});
+
+/* SAVE ASSESSMENT */
+
+sunElement("saveButton")
+.addEventListener("click", function() {
+
+    if (!currentAssessment) return;
+
+    const history = getHistory();
+
+    history.unshift(currentAssessment);
+
+    if (!saveSunHistory(history)) return;
+
+    currentAssessment = null;
+
+    this.disabled = true;
+
+    displayHistory();
+
+    updateStatistics();
+
+    notify(
+        "Assessment Saved",
+        "Your sunlight assessment has been saved.",
+        "success"
+    );
+
+});
+
+/* FORM CHANGES */
+
+sunElement("sunlightForm")
+.addEventListener("input", function() {
+
+    resetSunResults("Waiting for Assessment");
+
+});
+
+sunElement("sunlightForm")
+.addEventListener("reset", function() {
+
+    resetSunResults();
+
+});
+
+/* DISPLAY HISTORY */
+
+function displayHistory() {
+
+    const history = getHistory();
+
+    const search = sunElement("historySearch")
+        .value.trim().toLowerCase();
+
+    const filter = sunElement("historyFilter").value;
+
+    const list = sunElement("historyList");
+
+    list.replaceChildren();
+
+    const filteredHistory = history.map(
+        function(record, index) {
+
+            return {
+                record: record,
+                originalIndex: index
+            };
+
+        }
+    ).filter(function(entry) {
+
+        const record = entry.record;
+
+        const matchesSearch = String(
+            record.location || ""
+        ).toLowerCase().includes(search);
+
+        const risk = getSunRisk(
+            Number(record.hours)
+        );
+
+        const matchesFilter =
+            filter === "all" || filter === risk;
+
+        return matchesSearch && matchesFilter;
+
+    });
+
+    if (filteredHistory.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "sun-empty";
+
+        empty.textContent = history.length
+            ? "No matching assessment records."
+            : "No assessment records available.";
+
+        list.appendChild(empty);
+
+        return;
+
+    }
+
+    filteredHistory.forEach(function(entry) {
+
+        const record = entry.record;
+
+        const item = document.createElement("div");
+
+        item.className = "sun-history-item";
+
+        const riskLevel = getSunRisk(
+            Number(record.hours)
+        );
+
+        item.style.borderLeftColor =
+            riskLevel === "high"
+            ? "#ef4444"
+            : riskLevel === "moderate"
+            ? "#facc15"
+            : riskLevel === "low"
+            ? "#22c55e"
+            : "#64748b";
+
+        const title = document.createElement("strong");
+
+        title.textContent =
+            record.location || "Unnamed Planting Area";
+
+        item.appendChild(title);
+
+        const details = [
+
+            "Direct Sunlight: " + record.hours + " hours",
+
+            "Suitability Score: " + record.score + "%",
+
+            "Status: " + record.status,
+
+            "Risk: " + record.risk,
+
+            "Planting Location: " + record.area,
+
+            "Shade Conditions: " + record.shade,
+
+            "Development Stage: " + record.stage,
+
+            "Date: " + record.date
+
+        ];
+
+        details.forEach(function(detail) {
+
+            const line = document.createElement("div");
+
+            line.textContent = detail;
+
+            item.appendChild(line);
+
+        });
+
+        const actions = document.createElement("div");
+
+        actions.className = "sun-history-actions";
+
+        const viewButton = document.createElement("button");
+
+        viewButton.type = "button";
+
+        viewButton.className = "sun-btn sun-secondary";
+
+        viewButton.textContent = "View Recommendation";
+
+        viewButton.addEventListener("click", function() {
+
+            notify(
+                record.location || "Assessment",
+                record.recommendation ||
+                "No recommendation available.",
+                "info"
+            );
+
+        });
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className = "sun-btn sun-danger";
+
+        deleteButton.textContent = "Delete Record";
+
+        deleteButton.addEventListener(
+            "click",
+            async function() {
+
+                const confirmed = await confirmSunAction(
+                    "Delete Assessment?",
+                    "This saved assessment will be removed."
+                );
+
+                if (!confirmed) return;
+
+                const latestHistory = getHistory();
+
+                const index = latestHistory.findIndex(
+                    function(savedRecord) {
+
+                        return JSON.stringify(savedRecord) ===
+                            JSON.stringify(record);
+
+                    }
+                );
+
+                if (index === -1) {
+
+                    displayHistory();
+
+                    updateStatistics();
+
+                    return;
+
+                }
+
+                latestHistory.splice(index, 1);
+
+                if (!saveSunHistory(latestHistory)) return;
+
+                displayHistory();
+
+                updateStatistics();
+
+                notify(
+                    "Record Deleted",
+                    "The assessment has been removed.",
+                    "success"
+                );
+
+            }
+        );
+
+        actions.appendChild(viewButton);
+
+        actions.appendChild(deleteButton);
+
+        item.appendChild(actions);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+/* SEARCH AND FILTER */
+
+sunElement("historySearch")
+.addEventListener("input", displayHistory);
+
+sunElement("historyFilter")
+.addEventListener("change", displayHistory);
+
+/* CLEAR ALL HISTORY */
+
+sunElement("clearButton")
+.addEventListener("click", async function() {
+
+    if (getHistory().length === 0) {
+
+        notify(
+            "No Records",
+            "There are no saved assessments to clear.",
+            "info"
+        );
+
+        return;
+
+    }
+
+    const confirmed = await confirmSunAction(
+        "Clear Assessment History?",
+        "All saved sunlight assessments will be deleted."
+    );
+
+    if (!confirmed) return;
+
+    if (!saveSunHistory([])) return;
+
+    displayHistory();
+
+    updateStatistics();
+
+    notify(
+        "History Cleared",
+        "All sunlight assessment records have been removed.",
+        "success"
+    );
+
+});
+
+/* UPDATE FROM OTHER TABS */
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === storageKey || event.key === null) {
+
+        displayHistory();
+
+        updateStatistics();
+
+    }
+
+});
+
+/* INITIALIZE */
+
+displayHistory();
+
+updateStatistics();
+
+</script>
+
+<script src="navigation.js"></script>
+
+</body>
+</html>

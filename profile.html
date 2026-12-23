@@ -1,322 +1,2889 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Profile | Smart Sunflower Care</title>
+<script src="account-storage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style.css">
+<title>My Profile | Smart Sunflower Care</title>
 
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #101827;
-            color: white;
-            font-family: Arial, sans-serif;
+<script>
+(function () {
+    try {
+        const session = JSON.parse(
+            localStorage.getItem("sunflowerCurrentUser")
+        );
+
+        if (!session || !session.email) {
+            document.documentElement.style.visibility = "hidden";
+            window.location.replace("login.html");
         }
+    } catch {
+        window.location.replace("login.html");
+    }
+})();
+</script>
 
-        .profile-container {
-            width: 90%;
-            max-width: 450px;
-            padding: 35px;
-            background: #1c293b;
-            border-radius: 20px;
-            box-sizing: border-box;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-        }
+<style>
 
-        .profile-avatar {
-            width: 85px;
-            height: 85px;
-            margin: 0 auto 20px;
-            background: #f5c542;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 40px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        h1 {
-            color: #f5c542;
-            text-align: center;
-        }
+body {
+    margin: 0;
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        .description {
-            text-align: center;
-            color: #cbd5e1;
-            margin-bottom: 25px;
-        }
+header {
+    padding: 20px;
+    background: #1e293b;
+    border-bottom: 2px solid #facc15;
+}
 
-        label {
-            display: block;
-            margin: 18px 0 8px;
-            font-weight: bold;
-        }
+header a {
+    color: #facc15;
+    text-decoration: none;
+}
 
-        input {
-            width: 100%;
-            padding: 13px;
-            background: #101827;
-            color: white;
-            border: 1px solid #475569;
-            border-radius: 10px;
-            box-sizing: border-box;
-        }
+.profile-main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
 
-        input[readonly] {
-            color: #94a3b8;
-        }
+.profile-hero {
+    background: linear-gradient(120deg,#1e293b,#164e63);
+    border: 1px solid #475569;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
 
-        .save-btn {
-            width: 100%;
-            padding: 14px;
-            margin-top: 25px;
-            background: #f5c542;
-            color: #101827;
-            border: none;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.hero-icon {
+    font-size: 48px;
+}
 
-        .save-btn:hover {
-            background: #ffd95c;
-        }
+.page-label {
+    color: #facc15;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
 
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #f5c542;
-            text-decoration: none;
-        }
-    </style>
+.profile-hero h1 {
+    color: #facc15;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.profile-hero p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.profile-stat {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat-value {
+    color: #facc15;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 16px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.stat-label {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.6fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.profile-panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.profile-panel h2 {
+    color: #facc15;
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.profile-panel h3 {
+    color: #facc15;
+}
+
+.description {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.muted {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.identity-card {
+    text-align: center;
+}
+
+.profile-photo {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    border: 4px solid #facc15;
+    background: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto 20px;
+    overflow: hidden;
+    font-size: 48px;
+    color: #facc15;
+    font-weight: bold;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.identity-name {
+    font-size: 24px;
+    color: #facc15;
+    margin: 15px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.identity-email {
+    color: #94a3b8;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.role-label {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: #164e63;
+    color: #67e8f9;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.role-label.admin-role {
+    background: #422006;
+    color: #fde68a;
+}
+
+.profile-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.profile-btn {
+    display: inline-block;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #facc15;
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.profile-btn:hover {
+    background: #eab308;
+}
+
+.profile-btn.secondary {
+    background: #334155;
+    color: white;
+}
+
+.profile-btn.secondary:hover {
+    background: #475569;
+}
+
+.profile-btn.danger {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.profile-btn.danger:hover {
+    background: #991b1b;
+}
+
+.profile-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.identity-card .profile-buttons {
+    justify-content: center;
+}
+
+.profile-divider {
+    border: none;
+    border-top: 1px solid #334155;
+    margin: 25px 0;
+}
+
+.account-detail {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #334155;
+    font-size: 13px;
+    text-align: left;
+}
+
+.account-detail span:first-child {
+    color: #94a3b8;
+}
+
+.account-detail span:last-child {
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.account-detail:last-child {
+    border-bottom: none;
+}
+
+.progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.progress-heading strong {
+    color: #facc15;
+}
+
+.profile-progress {
+    height: 12px;
+    border-radius: 20px;
+    background: #0f172a;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.profile-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#ca8a04,#facc15);
+    transition: width .3s;
+}
+
+.completion-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin: 14px 0;
+}
+
+.form-field {
+    margin-top: 22px;
+}
+
+.form-field label {
+    display: block;
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.profile-input {
+    width: 100%;
+    padding: 14px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+}
+
+.profile-input:focus {
+    outline: 1px solid #facc15;
+}
+
+.profile-input[readonly] {
+    background: #172033;
+    color: #94a3b8;
+}
+
+.field-help {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.form-counter {
+    text-align: right;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.info-notice {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 22px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.info-notice strong {
+    color: #facc15;
+}
+
+.warning-notice {
+    background: #422006;
+    border: 1px solid #a16207;
+    border-radius: 12px;
+    padding: 18px;
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.security-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.security-item:last-child {
+    border-bottom: none;
+}
+
+.security-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.security-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.security-content h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.security-content p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.activity-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 13px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.activity-card:hover {
+    border-color: #64748b;
+}
+
+.activity-icon {
+    font-size: 28px;
+}
+
+.activity-number {
+    color: #facc15;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 14px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.activity-name {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.activity-link {
+    display: inline-block;
+    color: #38bdf8;
+    font-size: 12px;
+    text-decoration: none;
+    margin-top: 14px;
+}
+
+.activity-link:hover {
+    color: #facc15;
+}
+
+.activity-bar-track {
+    height: 7px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.activity-bar-fill {
+    height: 100%;
+    background: #facc15;
+    border-radius: 10px;
+}
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+
+.quick-access-card {
+    display: block;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 13px;
+    padding: 22px;
+    text-decoration: none;
+    color: white;
+}
+
+.quick-access-card:hover {
+    border-color: #facc15;
+}
+
+.quick-access-card h3 {
+    color: #facc15;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.quick-access-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.logout-panel {
+    border-color: #7f1d1d;
+}
+
+.logout-panel h2 {
+    color: #fca5a5;
+}
+
+.profile-footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.swal2-popup {
+    background: #1e293b !important;
+    color: white !important;
+}
+
+.swal2-container {
+    z-index: 99999 !important;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:1100px) {
+
+    .profile-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .activity-grid,
+    .quick-access-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:800px) {
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .profile-main {
+        padding: 15px;
+    }
+
+    .profile-hero {
+        padding: 24px;
+    }
+
+    .profile-hero h1 {
+        font-size: 27px;
+    }
+
+    .profile-panel {
+        padding: 20px;
+    }
+
+    .profile-panel h2 {
+        font-size: 21px;
+    }
+
+    .profile-stat {
+        padding: 18px;
+    }
+
+    .stat-value {
+        font-size: 23px;
+    }
+
+    .profile-buttons .profile-btn {
+        flex: 1;
+    }
+
+}
+
+@media(max-width:450px) {
+
+    .activity-grid,
+    .quick-access-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-photo {
+        width: 115px;
+        height: 115px;
+    }
+
+}
+
+@media(max-width:350px) {
+
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .profile-progress-fill {
+        transition: none;
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="navigation.css">
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="popup.js"></script>
+
 </head>
 
 <body>
 
-    <div class="profile-container">
+<header>
+    <a href="index.html">← Back to Dashboard</a>
+</header>
 
-        <div class="profile-avatar" id="profileAvatar"
-     style="overflow: hidden;">
-    👤
-</div>
+<main class="profile-main">
 
-<div style="text-align: center; margin-bottom: 20px;">
+    <!-- HERO BANNER -->
 
-    <label for="profilePicture"
-           style="color: #f5c542; cursor: pointer;">
-        📷 Upload Profile Picture
-    </label>
+    <section class="profile-hero">
 
-    <input type="file"
-           id="profilePicture"
-           accept="image/jpeg,image/png,image/webp"
-           style="display: none;">
+        <div class="hero-icon">👤🌻</div>
 
-    <button type="button"
-            id="removePicture"
-            style="background: transparent;
-                   color: #ff6b6b;
-                   border: none;
-                   cursor: pointer;
-                   margin-top: 10px;">
-        Remove Picture
-    </button>
+        <div class="page-label">
+            PERSONAL ACCOUNT MANAGEMENT
+        </div>
 
-</div>
+        <h1>My Profile</h1>
 
-        <h1>Edit Profile</h1>
-
-        <p class="description">
-            Manage your personal account information.
+        <p>
+            Manage your personal information,
+            profile picture, account preferences
+            and security settings from one place.
         </p>
 
-        <form id="profileForm">
+        <p>
+            Welcome,
+            <strong id="welcomeName">Sunflower User</strong>!
+        </p>
 
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" required>
+        <div class="profile-buttons">
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email" readonly>
+            <a href="#personalInformation"
+                class="profile-btn">
+                ✏️ Edit Profile
+            </a>
 
-            <label for="role">Account Type</label>
-            <input type="text" id="role" readonly>
+            <a href="settings.html"
+                class="profile-btn secondary">
+                ⚙️ Account Settings
+            </a>
 
-            <button type="submit" class="save-btn">
-                Save Changes
-            </button>
+        </div>
 
-        </form>
-<a href="change-password.html" class="back-link">
-    🔒 Change Password
-</a>
-        <a href="index.html" class="back-link">
-            ← Back to Dashboard
-        </a>
+    </section>
+
+    <!-- ACCOUNT STATISTICS -->
+
+    <section class="profile-stats">
+
+        <div class="profile-stat">
+
+            <div class="stat-icon">👤</div>
+
+            <div class="stat-value"
+                id="statRole">User</div>
+
+            <div class="stat-label">
+                Account Type
+            </div>
+
+        </div>
+
+        <div class="profile-stat">
+
+            <div class="stat-icon">📋</div>
+
+            <div class="stat-value"
+                id="statCompletion"
+                style="color:#38bdf8;">0%</div>
+
+            <div class="stat-label">
+                Profile Completion
+            </div>
+
+        </div>
+
+        <div class="profile-stat">
+
+            <div class="stat-icon">📊</div>
+
+            <div class="stat-value"
+                id="statRecords"
+                style="color:#22c55e;">0</div>
+
+            <div class="stat-label">
+                Local Cultivation Records
+            </div>
+
+        </div>
+
+        <div class="profile-stat">
+
+            <div class="stat-icon">🔔</div>
+
+            <div class="stat-value"
+                id="statNotifications"
+                style="color:#c084fc;">0</div>
+
+            <div class="stat-label">
+                Local Unread Notifications
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROFILE LAYOUT -->
+
+    <div class="profile-layout">
+
+        <div>
+
+            <!-- PROFILE IDENTITY -->
+
+            <section class="profile-panel identity-card">
+
+                <div class="profile-photo"
+                    id="profileAvatar">
+
+                    👤
+
+                </div>
+
+                <h2 class="identity-name"
+                    id="identityName">
+                    Sunflower User
+                </h2>
+
+                <p class="identity-email"
+                    id="identityEmail"></p>
+
+                <span class="role-label"
+                    id="roleBadge">
+
+                    Regular User
+
+                </span>
+
+                <input type="file"
+                    id="profilePicture"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden>
+
+                <div class="profile-buttons">
+
+                    <button type="button"
+                        class="profile-btn"
+                        id="uploadPicture">
+
+                        📷 Upload Picture
+
+                    </button>
+
+                    <button type="button"
+                        class="profile-btn danger"
+                        id="removePicture">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+                <p class="muted">
+
+                    Supported formats: JPG, PNG and WEBP.
+                    Maximum file size: 1 MB.
+
+                </p>
+
+                <hr class="profile-divider">
+
+                <div class="account-detail">
+
+                    <span>Account Status</span>
+
+                    <span style="color:#22c55e;">
+                        Signed In
+                    </span>
+
+                </div>
+
+                <div class="account-detail">
+
+                    <span>Account Role</span>
+
+                    <span id="detailRole">User</span>
+
+                </div>
+
+                <div class="account-detail">
+
+                    <span>Account Storage</span>
+
+                    <span>Local Browser</span>
+
+                </div>
+
+                <div class="account-detail">
+
+                    <span>Platform</span>
+
+                    <span>Web Application</span>
+
+                </div>
+
+            </section>
+
+            <!-- PROFILE COMPLETION -->
+
+            <section class="profile-panel">
+
+                <h2>📋 Profile Completion</h2>
+
+                <div class="progress-heading">
+
+                    <span class="description">
+                        Profile information
+                    </span>
+
+                    <strong id="completionText">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="profile-progress"
+                    role="progressbar"
+                    id="completionProgress"
+                    aria-label="Profile completion"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
+                    <div class="profile-progress-fill"
+                        id="completionBar"></div>
+
+                </div>
+
+                <div class="completion-item">
+
+                    <span id="nameCheck">⬜</span>
+
+                    Full name
+
+                </div>
+
+                <div class="completion-item">
+
+                    <span id="emailCheck">⬜</span>
+
+                    Email address
+
+                </div>
+
+                <div class="completion-item">
+
+                    <span id="roleCheck">⬜</span>
+
+                    Account role
+
+                </div>
+
+                <div class="completion-item">
+
+                    <span id="pictureCheck">⬜</span>
+
+                    Profile picture
+
+                </div>
+
+                <p class="muted">
+
+                    Adding a profile picture is optional.
+                    Profile completion does not measure
+                    account security.
+
+                </p>
+
+            </section>
+
+        </div>
+
+        <div>
+
+            <!-- PERSONAL INFORMATION -->
+
+            <section class="profile-panel"
+                id="personalInformation">
+
+                <div class="page-label">
+                    ACCOUNT DETAILS
+                </div>
+
+                <h2>✏️ Personal Information</h2>
+
+                <p class="description">
+
+                    Review your account details
+                    and update your display name.
+
+                </p>
+
+                <form id="profileForm">
+
+                    <div class="form-field">
+
+                        <label for="fullName">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                            id="fullName"
+                            class="profile-input"
+                            maxlength="80"
+                            autocomplete="name"
+                            required>
+
+                        <div class="form-counter"
+                            id="nameCounter">
+
+                            0 / 80
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+    id="email"
+    class="profile-input"
+    autocomplete="email"
+    readonly>
+                        <div class="field-help">
+
+                            Your registered email is used
+                            to identify your local account.
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="role">
+                            Account Type
+                        </label>
+
+                        <input type="text"
+                            id="role"
+                            class="profile-input"
+                            readonly>
+
+                        <div class="field-help">
+
+                            Account roles cannot be
+                            modified through this page.
+
+                        </div>
+
+                    </div>
+
+                    <div class="profile-buttons">
+
+                        <button type="submit"
+                            class="profile-btn"
+                            id="saveProfile">
+
+                            💾 Save Changes
+
+                        </button>
+
+                        <button type="button"
+                            class="profile-btn secondary"
+                            id="resetProfile">
+
+                            Reset Changes
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div class="info-notice">
+
+                    <strong>
+                        ℹ️ Profile Information
+                    </strong>
+
+                    <p>
+
+                        Your updated name will be saved
+                        to your registered local account
+                        and current login session.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- ACCOUNT SECURITY -->
+
+            <section class="profile-panel">
+
+                <div class="page-label">
+                    ACCOUNT PROTECTION
+                </div>
+
+                <h2>🔐 Account Security</h2>
+
+                <div class="security-item">
+
+                    <div class="security-icon">
+                        🔑
+                    </div>
+
+                    <div class="security-content">
+
+                        <h3>Account Password</h3>
+
+                        <p>
+
+                            Update your demonstration
+                            account password using the
+                            Change Password page.
+
+                        </p>
+
+                        <a href="change-password.html"
+                            class="profile-btn secondary">
+
+                            Change Password →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="security-item">
+
+                    <div class="security-icon">
+                        🛡️
+                    </div>
+
+                    <div class="security-content">
+
+                        <h3>Account Role</h3>
+
+                        <p id="roleDescription">
+
+                            Your account role determines
+                            which prototype administration
+                            interfaces are available.
+
+                        </p>
+
+                        <a href="admin.html"
+                            id="adminAccess"
+                            class="profile-btn secondary"
+                            hidden>
+
+                            Open Admin Dashboard →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="security-item">
+
+                    <div class="security-icon">
+                        💾
+                    </div>
+
+                    <div class="security-content">
+
+                        <h3>Local Data Storage</h3>
+
+                        <p>
+
+                            Your account and application
+                            records are stored in the
+                            current browser environment.
+
+                        </p>
+
+                        <a href="settings.html"
+                            class="profile-btn secondary">
+
+                            Manage Settings →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="warning-notice">
+
+                    <strong>
+                        ⚠️ Prototype Security Notice
+                    </strong>
+
+                    <p>
+
+                        This application uses client-side
+                        demonstration authentication.
+
+                        It does not provide secure
+                        server-side authorization or
+                        encrypted account credential
+                        storage.
+
+                        Do not use real or sensitive
+                        passwords in this prototype.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
 
     </div>
 
-    <script>
-        const profileUser = JSON.parse(
-            localStorage.getItem("sunflowerCurrentUser")
-        );
+    <!-- CULTIVATION ACTIVITY -->
 
-        if (!profileUser) {
-           showWarning("Please login first.")
-    .then(() => {
-        window.location.replace("login.html");
-    }); 
-        } else {
+    <section class="profile-panel">
 
-            document.getElementById("fullName").value =
-                profileUser.name;
+        <div class="page-label">
+            CULTIVATION INFORMATION
+        </div>
 
-            document.getElementById("email").value =
-                profileUser.email;
+        <h2>📊 Cultivation Activity Overview</h2>
 
-            document.getElementById("role").value =
-                profileUser.role === "admin" ? "Administrator" : "User";
+        <p class="description">
 
-            document.getElementById("profileForm")
-                .addEventListener("submit", function(event) {
+            Review available cultivation records
+            stored within the current browser.
 
-                event.preventDefault();
+        </p>
 
-                const newName = document
-                    .getElementById("fullName").value.trim();
+        <div class="info-notice">
 
-                if (!newName) {
-                    showWarning("Please enter your name.");
-                    return;
-                }
+            <strong>
+                Local Browser Activity
+            </strong>
 
-                const users = JSON.parse(
-                    localStorage.getItem("sunflowerUsers")
-                ) || [];
+            <p>
 
-                const userIndex = users.findIndex(
-                    user => user.email.toLowerCase() ===
-                    profileUser.email.toLowerCase()
-                );
+                These statistics represent shared
+                browser records, not verified personal
+                activity belonging exclusively to
+                the current account.
 
-                if (userIndex === -1) {
-                    showError("Account not found.");
-                    return;
-                }
+            </p>
 
-                users[userIndex].name = newName;
+        </div>
 
-                localStorage.setItem(
-                    "sunflowerUsers",
-                    JSON.stringify(users)
-                );
+        <div class="profile-buttons">
 
-                profileUser.name = newName;
+            <button type="button"
+                class="profile-btn secondary"
+                id="refreshActivity">
 
-                localStorage.setItem(
-                    "sunflowerCurrentUser",
-                    JSON.stringify(profileUser)
-                );
+                🔄 Refresh Activity
 
-                showSuccess("Profile updated successfully!")
-    .then(() => {
-        window.location.href = "index.html";
-    });
-});
-}    </script>
+            </button>
+
+            <a href="history.html"
+                class="profile-btn">
+
+                View Activity History →
+
+            </a>
+
+        </div>
+
+        <div class="activity-grid"
+            id="activityGrid"></div>
+
+        <p class="muted"
+            id="lastRefresh"></p>
+
+    </section>
+
+    <!-- QUICK ACCESS -->
+
+    <section class="profile-panel">
+
+        <div class="page-label">
+            ACCOUNT SHORTCUTS
+        </div>
+
+        <h2>⚡ Quick Access</h2>
+
+        <div class="quick-access-grid">
+
+            <a href="index.html"
+                class="quick-access-card">
+
+                <div class="activity-icon">🏠</div>
+
+                <h3>Smart Dashboard</h3>
+
+                <p>
+                    Return to the main cultivation
+                    management dashboard.
+                </p>
+
+            </a>
+
+            <a href="settings.html"
+                class="quick-access-card">
+
+                <div class="activity-icon">⚙️</div>
+
+                <h3>System Settings</h3>
+
+                <p>
+                    Manage application preferences
+                    and available system options.
+                </p>
+
+            </a>
+
+            <a href="change-password.html"
+                class="quick-access-card">
+
+                <div class="activity-icon">🔐</div>
+
+                <h3>Change Password</h3>
+
+                <p>
+                    Update your demonstration
+                    account password.
+                </p>
+
+            </a>
+
+            <a href="notifications.html"
+                class="quick-access-card">
+
+                <div class="activity-icon">🔔</div>
+
+                <h3>Notification Centre</h3>
+
+                <p>
+                    Review saved cultivation alerts
+                    and scheduled reminders.
+                </p>
+
+            </a>
+
+            <a href="chatbox.html"
+                class="quick-access-card">
+
+                <div class="activity-icon">🤖</div>
+
+                <h3>Smart Chat Assistant</h3>
+
+                <p>
+                    Access rule-based sunflower
+                    cultivation assistance.
+                </p>
+
+            </a>
+
+            <a href="about.html"
+                class="quick-access-card">
+
+                <div class="activity-icon">ℹ️</div>
+
+                <h3>About System</h3>
+
+                <p>
+                    Explore system features,
+                    technologies and project information.
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- LOGOUT -->
+
+    <section class="profile-panel logout-panel">
+
+        <h2>🚪 Account Session</h2>
+
+        <p class="description">
+
+            Sign out of your current account
+            when you have finished using
+            Smart Sunflower Care.
+
+        </p>
+
+        <p class="muted">
+
+            Signing out removes the current login
+            session. Your saved local cultivation
+            records will not be deleted.
+
+        </p>
+
+        <button type="button"
+            class="profile-btn danger"
+            id="logoutButton">
+
+            🚪 Logout Account
+
+        </button>
+
+    </section>
+
+    <footer class="profile-footer">
+
+        Smart Sunflower Care and Seed Monitoring System
+
+        <p>
+            Personal Account Management
+            | Academic Web-Based Prototype
+        </p>
+
+    </footer>
+
+</main>
+
 <script>
-    const pictureAccount = JSON.parse(
-        localStorage.getItem("sunflowerCurrentUser")
-    );
 
-    if (pictureAccount) {
+(function () {
 
-        const pictureKey = "sunflowerPicture_" +
-            pictureAccount.email.toLowerCase();
+"use strict";
 
-        const avatar = document.getElementById("profileAvatar");
-        const pictureInput = document.getElementById("profilePicture");
-        const removeButton = document.getElementById("removePicture");
+const get = id => document.getElementById(id);
 
-        function displayPicture(source) {
+const SESSION_KEY = "sunflowerCurrentUser";
 
-            avatar.textContent = "";
+const USERS_KEY = "sunflowerUsers";
 
-            if (source) {
-                const image = document.createElement("img");
+let savedUser = null;
 
-                image.src = source;
-                image.style.width = "100%";
-                image.style.height = "100%";
-                image.style.objectFit = "cover";
+let pictureSource = null;
 
-                avatar.appendChild(image);
-            } else {
-                avatar.textContent = "👤";
-            }
-        }
+let pictureKey = "";
 
-        displayPicture(localStorage.getItem(pictureKey));
+let saving = false;
 
-        pictureInput.addEventListener("change", function() {
+// STORAGE HELPERS
 
-            const file = this.files[0];
+function readJSON(key,fallback) {
 
-            if (!file) return;
+    try {
 
-            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-                showWarning("Please select a JPG, PNG or WEBP image.");
-                return;
-            }
+        const value = localStorage.getItem(key);
 
-            if (file.size > 1024 * 1024) {
-                showWarning("Image size must be below 1MB.");
-                return;
-            }
+        return value === null
+            ? fallback
+            : JSON.parse(value);
 
-            const reader = new FileReader();
+    } catch {
 
-            reader.onload = function(event) {
+        return fallback;
 
-                try {
-                    localStorage.setItem(
-                        pictureKey,
-                        event.target.result
-                    );
+    }
 
-                    displayPicture(event.target.result);
+}
 
-                    showSuccess("Profile picture updated successfully!");
-                } catch (error) {
-                    ShowError("Unable to save picture. Storage may be full.");
-                }
-            };
+function readArray(key) {
 
-            reader.readAsDataURL(file);
+    const value = readJSON(key,[]);
+
+    return Array.isArray(value)
+        ? value
+        : [];
+
+}
+
+function normalizeEmail(email) {
+
+    return String(email || "")
+        .trim()
+        .toLowerCase();
+
+}
+
+// POPUP HELPERS
+
+function notify(type,message) {
+
+    if (window.Swal) {
+
+        return Swal.fire({
+
+            icon: type,
+
+            title: type === "success"
+                ? "Success"
+                : type === "error"
+                ? "Error"
+                : "Notice",
+
+            text: message,
+
+            confirmButtonColor: "#ca8a04"
+
         });
 
-       removeButton.addEventListener("click", async function() {
+    }
 
-    if (await showConfirm("Remove your profile picture?", "Yes, Remove")) {
+    window.alert(message);
+
+    return Promise.resolve();
+
+}
+
+async function confirmAction(message,buttonText) {
+
+    if (window.Swal) {
+
+        const result = await Swal.fire({
+
+            icon: "warning",
+
+            title: "Are you sure?",
+
+            text: message,
+
+            showCancelButton: true,
+
+            confirmButtonText: buttonText,
+
+            cancelButtonText: "Cancel",
+
+            confirmButtonColor: "#dc2626",
+
+            cancelButtonColor: "#475569"
+
+        });
+
+        return result.isConfirmed;
+
+    }
+
+    return window.confirm(message);
+
+}
+
+// SESSION VALIDATION
+function getCurrentAccount() {
+
+    return window.SunflowerAccountStorage
+        ?.getCurrentAccount() || null;
+
+}
+
+function requireAccount() {
+
+    const account = getCurrentAccount();
+
+    if (!account) {
+
+        window.location.replace("login.html");
+
+        return null;
+
+    }
+
+    return account;
+
+}
+
+function sameAccount() {
+
+    const current = requireAccount();
+
+    if (!current || !savedUser) {
+
+        return false;
+
+    }
+
+    if (
+
+        normalizeEmail(current.email) !==
+
+        normalizeEmail(savedUser.email)
+
+    ) {
+
+        window.location.reload();
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+// PROFILE IMAGE VALIDATION
+
+function validPicture(source) {
+
+    return typeof source === "string" &&
+
+        /^data:image\/(?:jpeg|png|webp);base64,/i
+
+        .test(source);
+
+}
+
+function readPicture() {
+
+    try {
+
+        const source = localStorage.getItem(
+            pictureKey
+        );
+
+        return validPicture(source)
+            ? source
+            : null;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+function initials(name) {
+
+    const parts = String(name || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+    if (!parts.length) {
+
+        return "👤";
+
+    }
+
+    return parts
+
+        .slice(0,2)
+
+        .map(part =>
+            Array.from(part)[0] || ""
+        )
+
+        .join("")
+
+        .toUpperCase();
+
+}
+
+function displayPicture(source) {
+
+    const avatar = get("profileAvatar");
+
+    avatar.replaceChildren();
+
+    if (validPicture(source)) {
+
+        const image = document.createElement(
+            "img"
+        );
+
+        image.src = source;
+
+        image.alt = "Account profile picture";
+
+        image.onerror = function () {
+
+            avatar.textContent =
+                initials(savedUser.name);
+
+            pictureSource = null;
+
+            updateCompletion();
+
+        };
+
+        avatar.appendChild(image);
+
+    } else {
+
+        avatar.textContent =
+            initials(savedUser.name);
+
+    }
+
+    get("removePicture").disabled =
+        !validPicture(source);
+
+    get("uploadPicture").textContent =
+        validPicture(source)
+
+        ? "📷 Change Picture"
+
+        : "📷 Upload Picture";
+
+}
+
+// PROFILE COMPLETION
+
+function updateCompletion() {
+
+    const checks = [
+
+        {
+
+            id: "nameCheck",
+
+            complete: Boolean(
+                savedUser.name.trim()
+            )
+
+        },
+
+        {
+
+            id: "emailCheck",
+
+            complete: Boolean(
+                savedUser.email.trim()
+            )
+
+        },
+
+        {
+
+            id: "roleCheck",
+
+            complete: ["admin","user"]
+                .includes(savedUser.role)
+
+        },
+
+        {
+
+            id: "pictureCheck",
+
+            complete: validPicture(
+                pictureSource
+            )
+
+        }
+
+    ];
+
+    let completed = 0;
+
+    checks.forEach(check => {
+
+        get(check.id).textContent =
+            check.complete ? "✅" : "⬜";
+
+        if (check.complete) {
+
+            completed++;
+
+        }
+
+    });
+
+    const percentage = Math.round(
+
+        completed / checks.length * 100
+
+    );
+
+    get("statCompletion").textContent =
+        percentage + "%";
+
+    get("completionText").textContent =
+        percentage + "%";
+
+    get("completionBar").style.width =
+        percentage + "%";
+
+    get("completionProgress").setAttribute(
+
+        "aria-valuenow",
+
+        percentage
+
+    );
+
+}
+
+// RENDER ACCOUNT
+
+function renderAccount() {
+
+    const admin = savedUser.role === "admin";
+
+    const roleName = admin
+
+        ? "Administrator"
+
+        : "Regular User";
+
+    get("welcomeName").textContent =
+        savedUser.name || "Sunflower User";
+
+    get("identityName").textContent =
+        savedUser.name || "Sunflower User";
+
+    get("identityEmail").textContent =
+        savedUser.email;
+
+    get("fullName").value =
+        savedUser.name;
+
+    get("email").value =
+        savedUser.email;
+
+    get("role").value =
+        roleName;
+
+    get("detailRole").textContent =
+        roleName;
+
+    get("statRole").textContent =
+        admin ? "Admin" : "User";
+
+    get("roleBadge").textContent =
+        admin ? "🛡️ Administrator" : "👤 Regular User";
+
+    get("roleBadge").classList.toggle(
+
+        "admin-role",
+
+        admin
+
+    );
+
+    get("adminAccess").hidden =
+        !admin;
+
+    get("roleDescription").textContent =
+        admin
+
+        ? "Your local account has access to the prototype administration dashboard and user management tools."
+
+        : "Your local account has access to regular cultivation management modules.";
+
+    pictureKey =
+
+        "sunflowerPicture_" +
+
+        normalizeEmail(savedUser.email);
+
+    pictureSource = readPicture();
+
+    displayPicture(pictureSource);
+
+    updateCompletion();
+
+    updateNameCounter();
+
+    updateFormState();
+
+}
+
+// NAME COUNTER
+
+function updateNameCounter() {
+
+    get("nameCounter").textContent =
+
+        get("fullName").value.length +
+
+        " / 80";
+
+}
+
+function updateFormState() {
+
+    const changed =
+
+        get("fullName").value.trim() !==
+
+        savedUser.name;
+
+    get("saveProfile").disabled =
+
+        !changed || saving;
+
+    get("resetProfile").disabled =
+
+        !changed || saving;
+
+}
+
+// SAVE PERSONAL INFORMATION
+
+async function saveProfile(event) {
+
+    event.preventDefault();
+
+    if (saving || !sameAccount()) {
+
+        return;
+
+    }
+
+    const newName = get("fullName")
+        .value.trim();
+
+    if (!newName || newName.length > 80) {
+
+        await notify(
+
+            "warning",
+
+            "Please enter a valid name between 1 and 80 characters."
+
+        );
+
+        return;
+
+    }
+
+    const users = readArray(USERS_KEY);
+
+    const userIndex = users.findIndex(user =>
+
+        user &&
+
+        normalizeEmail(user.email) ===
+
+        normalizeEmail(savedUser.email)
+
+    );
+
+    if (userIndex === -1) {
+
+        await notify(
+
+            "error",
+
+            "Your registered account could not be found."
+
+        );
+
+        return;
+
+    }
+
+    saving = true;
+
+    updateFormState();
+
+    let previousUsers;
+
+    let previousSession;
+
+    let usersWritten = false;
+
+    let sessionWritten = false;
+
+    try {
+
+        previousUsers =
+            localStorage.getItem(USERS_KEY);
+
+        previousSession =
+            localStorage.getItem(SESSION_KEY);
+
+        users[userIndex].name = newName;
+
+        const updatedSession = {
+
+    ...JSON.parse(previousSession),
+
+            name: newName,
+
+            email: users[userIndex].email,
+
+            role: users[userIndex].role === "admin"
+
+                ? "admin"
+
+                : "user"
+
+        };
+
+        localStorage.setItem(
+
+            USERS_KEY,
+
+            JSON.stringify(users)
+
+        );
+
+        usersWritten = true;
+
+        localStorage.setItem(
+
+            SESSION_KEY,
+
+            JSON.stringify(updatedSession)
+
+        );
+
+        sessionWritten = true;
+
+    } catch (error) {
+
+        let restored = true;
+
+        try {
+
+            if (usersWritten) {
+
+                localStorage.setItem(
+
+                    USERS_KEY,
+
+                    previousUsers
+
+                );
+
+            }
+
+            if (sessionWritten) {
+
+                localStorage.setItem(
+
+                    SESSION_KEY,
+
+                    previousSession
+
+                );
+
+            }
+
+        } catch {
+
+            restored = false;
+
+        }
+
+        saving = false;
+
+        updateFormState();
+
+        await notify(
+
+            "error",
+
+            restored
+
+                ? "Unable to save your profile. Please check browser storage."
+
+                : "Profile update could not be fully restored. Please reload and review your account."
+
+        );
+
+        return;
+
+    }
+
+    saving = false;
+
+    savedUser = requireAccount();
+
+    if (!savedUser) return;
+
+    renderAccount();
+
+    await notify(
+
+        "success",
+
+        "Your profile has been updated successfully."
+
+    );
+
+    // Reload to refresh the shared navigation name.
+
+    window.location.reload();
+
+}
+
+// UPLOAD PROFILE PICTURE
+
+function uploadPicture(file) {
+
+    if (!file || !sameAccount()) {
+
+        return;
+
+    }
+
+    const allowedTypes = [
+
+        "image/jpeg",
+
+        "image/png",
+
+        "image/webp"
+
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+
+        notify(
+
+            "warning",
+
+            "Please select a JPG, PNG or WEBP image."
+
+        );
+
+        return;
+
+    }
+
+    if (file.size > 1024 * 1024) {
+
+        notify(
+
+            "warning",
+
+            "Profile picture must not exceed 1 MB."
+
+        );
+
+        return;
+
+    }
+
+    const reader = new FileReader();
+
+    get("uploadPicture").disabled = true;
+
+    get("removePicture").disabled = true;
+
+    reader.onerror = function () {
+
+        get("uploadPicture").disabled = false;
+
+        get("removePicture").disabled =
+            !pictureSource;
+
+        notify(
+
+            "error",
+
+            "Unable to read the selected image."
+
+        );
+
+    };
+
+    reader.onload = function () {
+
+        const source = reader.result;
+
+        if (!validPicture(source)) {
+
+            get("uploadPicture").disabled = false;
+
+            get("removePicture").disabled =
+                !pictureSource;
+
+            notify(
+
+                "error",
+
+                "The selected image is invalid."
+
+            );
+
+            return;
+
+        }
+
+        const preview = new Image();
+
+        preview.onerror = function () {
+
+            get("uploadPicture").disabled = false;
+
+            get("removePicture").disabled =
+                !pictureSource;
+
+            notify(
+
+                "error",
+
+                "The selected file could not be displayed as an image."
+
+            );
+
+        };
+
+        preview.onload = async function () {
+
+            if (!sameAccount()) return;
+
+            try {
+
+                localStorage.setItem(
+
+                    pictureKey,
+
+                    source
+
+                );
+
+            } catch {
+
+                get("uploadPicture").disabled = false;
+
+                get("removePicture").disabled =
+                    !pictureSource;
+
+                await notify(
+
+                    "error",
+
+                    "Unable to save your picture. Browser storage may be full."
+
+                );
+
+                return;
+
+            }
+
+            pictureSource = source;
+
+            displayPicture(source);
+
+            updateCompletion();
+
+            get("uploadPicture").disabled = false;
+
+            await notify(
+
+                "success",
+
+                "Profile picture updated successfully."
+
+            );
+
+            window.location.reload();
+
+        };
+
+        preview.src = source;
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+// REMOVE PROFILE PICTURE
+
+async function removePicture() {
+
+    if (!pictureSource || !sameAccount()) {
+
+        return;
+
+    }
+
+    const confirmed = await confirmAction(
+
+        "Remove your current profile picture?",
+
+        "Yes, Remove"
+
+    );
+
+    if (!confirmed || !sameAccount()) {
+
+        return;
+
+    }
+
+    try {
 
         localStorage.removeItem(pictureKey);
 
-        pictureInput.value = "";
+    } catch {
 
-        displayPicture(null);
+        await notify(
 
-        showSuccess("Profile picture removed successfully!");
+            "error",
+
+            "Unable to remove your profile picture."
+
+        );
+
+        return;
+
     }
-});
+
+    pictureSource = null;
+
+    get("profilePicture").value = "";
+
+    displayPicture(null);
+
+    updateCompletion();
+
+    await notify(
+
+        "success",
+
+        "Profile picture removed successfully."
+
+    );
+
+    window.location.reload();
+
+}
+
+// ACTIVITY DATA SOURCES
+
+const activitySources = [
+
+    {
+
+        icon: "☀️",
+
+        name: "Sunlight Assessments",
+
+        keys: ["sunflowerSunlightHistory"],
+
+        file: "sunlight.html"
+
+    },
+
+    {
+
+        icon: "🐛",
+
+        name: "Pest & Disease Assessments",
+
+        keys: ["sunflowerDiseaseHistory"],
+
+        file: "pest-disease.html"
+
+    },
+
+    {
+
+        icon: "💧",
+
+        name: "Watering & Maintenance",
+
+        keys: [
+
+            "sunflowerWateringAssessments",
+
+            "sunflowerWateringHistory",
+
+            "sunflowerWateringSchedules",
+
+            "sunflowerMaintenanceTasks"
+
+        ],
+
+        file: "watering.html"
+
+    },
+
+    {
+
+        icon: "📋",
+
+        name: "Care Recommendations",
+
+        keys: [
+
+            "sunflowerCareHistory",
+
+            "sunflowerCareTasks"
+
+        ],
+
+        file: "recommendations.html"
+
+    },
+
+    {
+
+        icon: "🌱",
+
+        name: "Seed Recommendations",
+
+        keys: ["sunflowerSeedHistory"],
+
+        file: "seed-selection.html"
+
+    },
+
+    {
+
+        icon: "📐",
+
+        name: "Planting Plans",
+
+        keys: ["sunflowerPlantingPlans"],
+
+        file: "planting-planner.html"
+
+    },
+
+    {
+
+        icon: "🧪",
+
+        name: "Soil & Fertilizer Records",
+
+        keys: [
+
+            "sunflowerSoilHistory",
+
+            "sunflowerFertilizerHistory"
+
+        ],
+
+        file: "fertilizer-soil.html"
+
+    },
+
+    {
+
+        icon: "🌦️",
+
+        name: "Weather Assessments",
+
+        keys: ["sunflowerWeatherHistory"],
+
+        file: "weather.html"
+
+    },
+
+    {
+
+        icon: "🌻",
+
+        name: "Harvest & Seed Records",
+
+        keys: [
+
+            "sunflowerHarvestHistory",
+
+            "sunflowerYieldHistory",
+
+            "sunflowerSeedInventory"
+
+        ],
+
+        file: "harvest.html"
+
     }
+
+];
+
+// ELEMENT HELPER
+
+function createElement(tag,className,text) {
+
+    const node = document.createElement(tag);
+
+    if (className) {
+
+        node.className = className;
+
+    }
+
+    if (text !== undefined) {
+
+        node.textContent = text;
+
+    }
+
+    return node;
+
+}
+
+// RENDER CULTIVATION ACTIVITY
+
+function renderActivity() {
+
+    const grid = get("activityGrid");
+
+    grid.replaceChildren();
+
+    const records = activitySources.map(
+
+        source => ({
+
+            ...source,
+
+            count: source.keys.reduce(
+
+                (total,key) =>
+
+                    total + readArray(key)
+
+                    .filter(item =>
+
+                        item &&
+
+                        typeof item === "object"
+
+                    ).length,
+
+                0
+
+            )
+
+        })
+
+    );
+
+    const total = records.reduce(
+
+        (sum,record) => sum + record.count,
+
+        0
+
+    );
+
+    const maximum = Math.max(
+
+        1,
+
+        ...records.map(record => record.count)
+
+    );
+
+    get("statRecords").textContent =
+
+        total.toLocaleString();
+
+    const notifications = readArray(
+
+        "sunflowerNotifications"
+
+    );
+
+    const unread = notifications.filter(
+
+        item => item && item.read === false
+
+    ).length;
+
+    get("statNotifications").textContent =
+
+        unread.toLocaleString();
+
+    records.forEach(record => {
+
+        const card = createElement(
+
+            "article",
+
+            "activity-card"
+
+        );
+
+        const icon = createElement(
+
+            "div",
+
+            "activity-icon",
+
+            record.icon
+
+        );
+
+        const count = createElement(
+
+            "div",
+
+            "activity-number",
+
+            record.count.toLocaleString()
+
+        );
+
+        const name = createElement(
+
+            "div",
+
+            "activity-name",
+
+            record.name
+
+        );
+
+        const track = createElement(
+
+            "div",
+
+            "activity-bar-track"
+
+        );
+
+        const fill = createElement(
+
+            "div",
+
+            "activity-bar-fill"
+
+        );
+
+        fill.style.width =
+
+            (record.count / maximum * 100) + "%";
+
+        track.appendChild(fill);
+
+        const link = createElement(
+
+            "a",
+
+            "activity-link",
+
+            "Open Module →"
+
+        );
+
+        link.href = record.file;
+
+        card.append(
+
+            icon,
+
+            count,
+
+            name,
+
+            track,
+
+            link
+
+        );
+
+        grid.appendChild(card);
+
+    });
+
+    get("lastRefresh").textContent =
+
+        "Last refreshed: " +
+
+        new Date().toLocaleString() +
+
+        " | Counts include saved assessments, tasks, plans and inventory entries.";
+
+}
+
+// LOGOUT
+
+async function logoutAccount() {
+
+    if (!sameAccount()) return;
+
+    const confirmed = await confirmAction(
+
+        "Do you want to sign out of your current account?",
+
+        "Yes, Logout"
+
+    );
+
+    if (!confirmed || !sameAccount()) {
+
+        return;
+
+    }
+
+    try {
+
+        localStorage.removeItem(
+
+            SESSION_KEY
+
+        );
+
+        window.location.replace(
+
+            "login.html"
+
+        );
+
+    } catch {
+
+        await notify(
+
+            "error",
+
+            "Unable to sign out. Please try again."
+
+        );
+
+    }
+
+}
+
+// INITIALIZATION
+
+savedUser = requireAccount();
+
+if (!savedUser) return;
+
+renderAccount();
+
+renderActivity();
+
+// EVENT LISTENERS
+
+get("profileForm").addEventListener(
+
+    "submit",
+
+    saveProfile
+
+);
+
+get("fullName").addEventListener(
+
+    "input",
+
+    function () {
+
+        updateNameCounter();
+
+        updateFormState();
+
+    }
+
+);
+
+get("resetProfile").addEventListener(
+
+    "click",
+
+    function () {
+
+        get("fullName").value =
+            savedUser.name;
+
+        updateNameCounter();
+
+        updateFormState();
+
+    }
+
+);
+
+get("uploadPicture").addEventListener(
+
+    "click",
+
+    function () {
+
+        get("profilePicture").click();
+
+    }
+
+);
+
+get("profilePicture").addEventListener(
+
+    "change",
+
+    function () {
+
+        const file = this.files[0];
+
+        this.value = "";
+
+        uploadPicture(file);
+
+    }
+
+);
+
+get("removePicture").addEventListener(
+
+    "click",
+
+    removePicture
+
+);
+
+get("refreshActivity").addEventListener(
+
+    "click",
+
+    renderActivity
+
+);
+
+get("logoutButton").addEventListener(
+
+    "click",
+
+    logoutAccount
+
+);
+
+// REFRESH WHEN BROWSER DATA CHANGES
+
+window.addEventListener(
+
+    "storage",
+
+    function (event) {
+
+        if (!sameAccount()) return;
+
+        if (
+
+            event.key === SESSION_KEY ||
+
+            event.key === USERS_KEY ||
+
+            event.key === pictureKey ||
+
+            event.key === null
+
+        ) {
+
+            window.location.reload();
+
+            return;
+
+        }
+
+        renderActivity();
+
+    }
+
+);
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    function () {
+
+        if (document.hidden) return;
+
+        if (!sameAccount()) return;
+
+        const latest = getCurrentAccount();
+
+        if (
+
+            latest.name !== savedUser.name ||
+
+            latest.role !== savedUser.role ||
+
+            readPicture() !== pictureSource
+
+        ) {
+
+            window.location.reload();
+
+            return;
+
+        }
+
+        renderActivity();
+
+    }
+
+);
+
+window.addEventListener(
+
+    "pageshow",
+
+    function (event) {
+
+        if (event.persisted && sameAccount()) {
+
+            window.location.reload();
+
+        }
+
+    }
+
+);
+
+})();
+
 </script>
+
+<script src="navigation.js"></script>
+
 </body>
 </html>
