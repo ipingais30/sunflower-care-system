@@ -92,3 +92,101 @@ else{
  ready.observe(document.documentElement,{attributes:true,attributeFilter:['data-sunflower-loading']});
 }
 })();
+
+/* Signature 3.1 — visual-only interaction; authorization stays unchanged. */
+(() => {
+    "use strict";
+    if(document.body?.dataset.sfPage!=="index")return;
+    function install(){
+        const img=document.querySelector(".sf-premium-hero .signature-flower");
+        const holder=img?.closest(".sf-hero-illustration");
+        const hero=holder?.closest(".sf-premium-hero");
+        if(!img||!holder||!hero||img.parentElement.classList.contains("sig-flower-button"))return;
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="sig-flower-button";
+        button.setAttribute("aria-label","Sunflower — release a gentle breeze");
+        button.title="Tap for a sunflower breeze";
+        holder.removeAttribute("aria-hidden");
+        holder.querySelectorAll(".sf-hero-particle").forEach(el=>el.setAttribute("aria-hidden","true"));
+        img.replaceWith(button);
+        button.append(img);
+        const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+        const rand=(min,max)=>min+Math.random()*(max-min);
+        let busy=false,layer=null,timer=null;
+        function clear(){
+            if(timer!==null){clearTimeout(timer);timer=null;}
+            if(layer){layer.remove();layer=null;}
+            button.classList.remove("sig-gust-active");
+            busy=false;
+        }
+        function gust(){
+            if(busy)return;
+            busy=true;
+            if(reduced.matches){
+                button.classList.add("sig-gust-active");
+                timer=setTimeout(clear,500);
+                return;
+            }
+            // Locate the displayed flower head, accounting for contain sizing.
+            const b=img.getBoundingClientRect(), h=hero.getBoundingClientRect();
+            const aspect=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:1;
+            const imageHeight=Math.min(b.height,b.width/aspect);
+            const imageWidth=imageHeight*aspect;
+            const x=b.left-h.left+(b.width-imageWidth)/2+imageWidth*.50;
+            const y=b.top-h.top+(b.height-imageHeight)/2+imageHeight*.25;
+            layer=document.createElement("div");
+            layer.className="sig-gust-layer";layer.setAttribute("aria-hidden","true");
+            const fragment=document.createDocumentFragment();
+            const travel=Math.min(260,h.width*.43);
+            const fall=Math.max(90,h.height-y+24);
+            const count=h.width<620?13:21;
+            for(let i=0;i<count;i++){
+                const p=document.createElement("span");
+                p.className="sig-gust-petal";
+                const speed=rand(.55,1.05), swing=rand(-12,18);
+                Object.entries({
+                    left:(x+rand(-imageWidth*.20,imageWidth*.18))+"px",
+                    top:(y+rand(-imageHeight*.12,imageHeight*.12))+"px",
+                    "--petal-size":rand(7,14)+"px",
+                    "--petal-duration":rand(2.05,3.05)+"s",
+                    "--petal-delay":rand(.08,.6)+"s",
+                    "--petal-x1":(-travel*.38*speed)+"px",
+                    "--petal-y1":rand(-48,-8)+"px",
+                    "--petal-x2":(-travel*.71*speed+swing)+"px",
+                    "--petal-y2":(fall*.36+rand(0,20))+"px",
+                    "--petal-x3":(-travel*speed)+"px",
+                    "--petal-y3":fall+"px",
+                    "--petal-r0":rand(-45,45)+"deg",
+                    "--petal-r1":rand(-155,180)+"deg",
+                    "--petal-r2":rand(-260,330)+"deg",
+                    "--petal-r3":rand(-430,480)+"deg"
+                }).forEach(([k,v])=>p.style.setProperty(k,v));
+                fragment.append(p);
+            }
+            for(let i=0;i<4;i++){
+                const w=document.createElement("span");
+                w.className="sig-gust-wisp";
+                w.style.left=(x+rand(-20,20))+"px";
+                w.style.top=(y+rand(-35,48))+"px";
+                w.style.setProperty("--wisp-width",rand(68,125)+"px");
+                w.style.setProperty("--wisp-delay",(i*.16)+"s");
+                fragment.append(w);
+            }
+            layer.append(fragment);hero.append(layer);
+            button.classList.add("sig-gust-active");
+            timer=setTimeout(clear,3750);
+        }
+        button.addEventListener("click",gust);
+        window.addEventListener("pagehide",clear);
+        reduced.addEventListener?.("change",clear);
+    }
+    const root=document.documentElement;
+    if(!root.hasAttribute("data-sunflower-loading"))install();
+    else{
+        const ready=new MutationObserver(()=>{
+            if(!root.hasAttribute("data-sunflower-loading")){ready.disconnect();install();}
+        });
+        ready.observe(root,{attributes:true,attributeFilter:["data-sunflower-loading"]});
+    }
+})();
