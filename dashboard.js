@@ -285,7 +285,9 @@ function updateProfilePicture(user) {
 
     const button = get("profileButton");
 
-    const email = normalizeEmail(user.email);
+    const initials = String(user.name || "User").trim().split(/\s+/).slice(0,2)
+                .map(part => Array.from(part)[0] || "").join("").toUpperCase() || "U";
+            const email = normalizeEmail(user.email);
 
     try {
 
@@ -297,7 +299,7 @@ function updateProfilePicture(user) {
 
         if (
             picture === pictureCache &&
-            email === pictureEmail
+            email === pictureEmail && (button.querySelector("img") || button.textContent === initials)
         ) {
 
             return;
@@ -308,7 +310,7 @@ function updateProfilePicture(user) {
 
         pictureEmail = email;
 
-        button.textContent = "👤";
+        button.textContent = initials;
 
         if (
             picture &&
@@ -324,7 +326,7 @@ function updateProfilePicture(user) {
 
                 if (button.contains(image)) {
 
-                    button.textContent = "👤";
+                    button.textContent = initials;
 
                 }
 
@@ -338,7 +340,7 @@ function updateProfilePicture(user) {
 
     } catch {
 
-        button.textContent = "👤";
+        button.textContent = initials;
 
         pictureCache = undefined;
 

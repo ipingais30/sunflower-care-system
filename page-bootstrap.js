@@ -12,7 +12,7 @@ function showError(message) {
     blocked = true;
     root.setAttribute("data-sunflower-loading", "");
     const overlay = document.getElementById("sunflower-page-loading");
-    if (overlay) overlay.hidden = false;
+    if (overlay) { overlay.hidden = false; overlay.classList.remove("sunflower-loader-exit"); overlay.classList.add("sunflower-loader-error"); }
     const status = document.getElementById("sunflower-page-message");
     if (status) status.textContent = message;
     for (const id of ["sunflower-page-retry", "sunflower-page-login"]) {
@@ -97,8 +97,12 @@ async function start() {
         if (!accountStorage.hasValidSession()) { redirectToLogin(); return; }
         if (blocked) return;
         const overlay = document.getElementById("sunflower-page-loading");
-        if (overlay) overlay.hidden = true;
+        // Only uncover protected content after all authorization checks succeed.
         root.removeAttribute("data-sunflower-loading");
+        if (overlay) {
+            overlay.classList.add("sunflower-loader-exit");
+            setTimeout(() => { if (!blocked) overlay.hidden = true; }, 240);
+        }
 
     } catch (error) {
         if (error?.code === "account/not-signed-in" ||

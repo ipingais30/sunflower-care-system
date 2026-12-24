@@ -1,0 +1,305 @@
+/* Smart Sunflower Care — Premium UI/UX Enhancement
+   Stage 2, Step 4: Animated Sidebar Sunflower Logo.
+   Dashboard has its own sidebar; the other pages share navigation.js. */
+#sidebar .brand-icon,
+#sn-sidebar .sn-brand-icon {
+    flex: 0 0 auto;
+    transform-origin: 50% 70%;
+    animation: sf-premium-brand-breathe 3.4s ease-in-out infinite;
+    transition: scale .25s ease;
+}
+@keyframes sf-premium-brand-breathe {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 2px rgba(250, 204, 21, .20));
+    }
+    50% {
+        transform: scale(1.085);
+        filter: drop-shadow(0 0 8px rgba(250, 204, 21, .50));
+    }
+}
+@media (hover: hover) and (pointer: fine) {
+    #sidebar .brand:hover .brand-icon,
+    #sn-sidebar .sn-brand:hover .sn-brand-icon {
+        scale: 1.08;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #sidebar .brand-icon,
+    #sn-sidebar .sn-brand-icon {
+        animation: none;
+        transition: none;
+        transform: none;
+        filter: none;
+        scale: 1;
+    }
+}
+
+/* Stage 2, Step 5 — Animated Welcome Banner (dashboard only). */
+.sf-premium-hero {
+    background:
+        radial-gradient(ellipse at 87% 42%, rgba(250,204,21,.13), transparent 56%),
+        linear-gradient(115deg,#1e293b,#263749,#35412c);
+    background-size: 140% 140%;
+    animation: sf-hero-gradient 14s ease-in-out infinite;
+}
+.sf-hero-illustration {
+    position: relative;
+    line-height: 1.22;
+    isolation: isolate;
+    padding: .10em .14em;
+}
+.sf-hero-flower {
+    display: inline-block;
+    transform-origin: 50% 88%;
+    filter: drop-shadow(0 0 14px rgba(250,204,21,.35));
+    animation: sf-hero-float 4.8s ease-in-out infinite;
+}
+.sf-hero-particle {
+    position: absolute;
+    font-size: .13em;
+    color: #fde68a;
+    pointer-events: none;
+    text-shadow: 0 0 7px rgba(250,204,21,.65);
+    animation: sf-hero-sparkle 3.6s ease-in-out infinite;
+}
+.sf-hero-particle-one { top: 6%; left: 4%; }
+.sf-hero-particle-two { top: 16%; right: 1%; animation-delay: -.9s; }
+.sf-hero-particle-three { bottom: 12%; right: 10%; animation-delay: -1.8s; }
+@keyframes sf-hero-gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+@keyframes sf-hero-float {
+    0%, 100% { transform: translateY(2px) rotate(-5deg); }
+    50% { transform: translateY(-7px) rotate(5deg); }
+}
+@keyframes sf-hero-sparkle {
+    0%, 100% { opacity: .2; transform: translateY(2px) scale(.8); }
+    50% { opacity: 1; transform: translateY(-5px) scale(1.1); }
+}
+/* The old mobile layout hid the flower completely. Keep a compact,
+   non-overlapping flower above the content instead. */
+@media (max-width:600px) {
+    .sf-premium-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .sf-premium-hero .sf-hero-illustration {
+        display: block;
+        order: -1;
+        font-size: 58px;
+        align-self: flex-start;
+    }
+    .sf-premium-hero .hero-content { width: 100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .sf-premium-hero, .sf-hero-flower, .sf-hero-particle {
+        animation: none !important;
+        transform: none !important;
+    }
+    .sf-hero-particle { opacity: .65; }
+}
+
+/* Stage 2, Steps 6–8 — dashboard cards, navigation, notification & avatar. */
+html:not([data-sunflower-loading]) body[data-sf-page] main {
+    animation: sf-page-in .30s ease-out;
+}
+@keyframes sf-page-in {
+    from { opacity: .72; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+body[data-sf-page="index"] .stats-grid > .stat-card,
+body[data-sf-page="admin"] .admin-stats > .admin-stat,
+body[data-sf-page="users"] .user-stats > .user-stat {
+    background: linear-gradient(145deg,#253349,#1e293b 74%);
+    transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+html:not([data-sunflower-loading]) body[data-sf-page="index"] .stats-grid > .stat-card,
+html:not([data-sunflower-loading]) body[data-sf-page="admin"] .admin-stats > .admin-stat,
+html:not([data-sunflower-loading]) body[data-sf-page="users"] .user-stats > .user-stat {
+    animation: sf-card-in .44s ease-out backwards;
+}
+@keyframes sf-card-in {
+    from { opacity: .1; translate: 0 11px; }
+    to { opacity: 1; translate: 0 0; }
+}
+.sf-count-animating { position:relative; color:transparent !important; }
+.sf-count-animating::after {
+    content: attr(data-sf-count);
+    position:absolute; inset:0;
+    color:var(--sf-count-color,#facc15);
+    pointer-events:none;
+    font:inherit; letter-spacing:inherit; text-align:inherit;
+    overflow-wrap:anywhere;
+}
+body[data-sf-page="index"] .stats-grid > :nth-child(2),
+body[data-sf-page="admin"] .admin-stats > :nth-child(2),
+body[data-sf-page="users"] .user-stats > :nth-child(2) { animation-delay:.055s !important; }
+body[data-sf-page="index"] .stats-grid > :nth-child(3),
+body[data-sf-page="admin"] .admin-stats > :nth-child(3),
+body[data-sf-page="users"] .user-stats > :nth-child(3) { animation-delay:.11s !important; }
+body[data-sf-page="index"] .stats-grid > :nth-child(4),
+body[data-sf-page="admin"] .admin-stats > :nth-child(4),
+body[data-sf-page="users"] .user-stats > :nth-child(4) { animation-delay:.165s !important; }
+body[data-sf-page="index"] .stats-grid > :nth-child(n+5),
+body[data-sf-page="users"] .user-stats > :nth-child(n+5) { animation-delay:.22s !important; }
+#sidebar .nav-link, #sn-sidebar .sn-link {
+    transition: background .20s ease, color .20s ease, box-shadow .20s ease, transform .20s ease;
+}
+#sidebar .nav-link.active, #sn-sidebar .sn-link.sn-active {
+    background:linear-gradient(105deg,#facc15,#eab308);
+    box-shadow:0 3px 15px #facc1528;
+}
+#sidebar, #sn-sidebar {
+    scrollbar-width:thin;
+    scrollbar-color:#64748b transparent;
+}
+#sidebar::-webkit-scrollbar, #sn-sidebar::-webkit-scrollbar { width:5px; }
+#sidebar::-webkit-scrollbar-thumb, #sn-sidebar::-webkit-scrollbar-thumb { background:#64748b; border-radius:8px; }
+#sidebar::-webkit-scrollbar-track, #sn-sidebar::-webkit-scrollbar-track { background:transparent; }
+#profileButton, #sn-topbar #sn-profile-button {
+    font-size:16px; font-weight:750; letter-spacing:.3px;
+    box-shadow:0 0 0 2px rgba(250,204,21,.25);
+    transition:box-shadow .2s ease, transform .2s ease;
+}
+#profileDropdown:not([hidden]), #sn-profile-dropdown:not([hidden]) {
+    transform-origin:top right;
+    animation:sf-menu-appear .24s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes sf-menu-appear {
+    from { opacity:0; transform:translateY(-7px) scale(.98); }
+    to { opacity:1; transform:translateY(0) scale(1); }
+}
+#notificationBadge:not([hidden]), #sn-notification-count:not([hidden]) {
+    animation:sf-badge-pulse 2.6s ease-in-out 2;
+}
+@keyframes sf-badge-pulse { 50% { scale:1.10; box-shadow:0 0 0 5px #ef444420; } }
+.sf-bell-ring { animation:sf-bell-nudge .55s ease-in-out; }
+@keyframes sf-bell-nudge { 20%,60% { rotate:8deg; } 40%,80% { rotate:-8deg; } }
+@media (hover:hover) and (pointer:fine) {
+    body[data-sf-page="index"] .stat-card:hover,
+    body[data-sf-page="admin"] .admin-stat:hover,
+    body[data-sf-page="users"] .user-stat:hover,
+    body[data-sf-page="users"] .account-card:hover {
+        transform:translateY(-3px); border-color:#facc15;
+        box-shadow:0 9px 24px rgba(250,204,21,.10);
+    }
+    #sidebar .nav-link:not(.active):hover, #sn-sidebar .sn-link:not(.sn-active):hover { transform:translateX(3px); }
+    #profileButton:hover, #sn-topbar #sn-profile-button:hover { box-shadow:0 0 0 3px #facc1555; transform:scale(1.04); }
+}
+
+/* Stage 3 Steps 9–12 — actions, dialogs, auth pages, page reveal.
+   No event handlers are changed. Native dialog and SweetAlert semantics remain. */
+body[data-sf-page] :is(button:not([disabled]),a.primary-btn,a.secondary-btn,a.action-btn) {
+    transition:background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, scale .16s ease;
+}
+body[data-sf-page] :is(button:not([disabled]),a.primary-btn,a.secondary-btn,a.action-btn):active { scale:.975; }
+body[data-sf-page] :is(button,a,input,select,textarea):focus-visible {
+    outline:2px solid #facc15; outline-offset:3px;
+}
+@media (hover:hover) and (pointer:fine) {
+    body[data-sf-page] :is(.primary-btn,.action-btn,.save-btn,.submit-btn):not([disabled]):hover { box-shadow:0 4px 16px #facc1529; }
+}
+body[data-sf-page] dialog {
+    border:1px solid #475569;
+    border-radius:16px;
+    box-shadow:0 20px 55px #0008;
+    max-width:calc(100vw - 28px);
+}
+body[data-sf-page] dialog[open] { animation:sf-dialog-in .23s ease-out both; }
+body[data-sf-page] dialog::backdrop { background:rgba(2,6,23,.70); }
+body[data-sf-page] .swal2-popup {
+    border:1px solid #475569;
+    border-radius:18px;
+    box-shadow:0 18px 48px #0007;
+    font-family:inherit;
+}
+body[data-sf-page] .swal2-popup.swal2-show { animation:sf-dialog-in .24s ease-out both; }
+body[data-sf-page] .swal2-styled { border-radius:9px; }
+@keyframes sf-dialog-in { from {opacity:0; scale:.965;} to {opacity:1;scale:1;} }
+body[data-sf-auth] {
+    background:radial-gradient(ellipse at 86% 8%,#33402b80,transparent 45%),radial-gradient(ellipse at 10% 35%,#164e6340,transparent 55%),#0f172a;
+    background-size:130% 130%; animation:sf-hero-gradient 18s ease-in-out infinite;
+}
+body[data-sf-auth] :is(.login-hero,.signup-hero,.recovery-hero) {
+    background:radial-gradient(ellipse at 90% 35%,#eab3081f,transparent 65%),linear-gradient(120deg,#1e293b,#164e63);
+}
+body[data-sf-auth] .hero-icon, body[data-sf-auth] .brand-icon {
+    width:max-content;
+    animation:sf-premium-brand-breathe 3.4s ease-in-out infinite;
+}
+body[data-sf-auth] :is(.login-layout,.signup-layout,.panel form) { animation:sf-page-in .35s ease-out both; }
+
+/* Stage 3 Steps 13–18 — chatbot, progress bars, history, admin and forms. */
+body[data-sf-page="chatbox"] .chat-message { animation:sf-chat-in .24s ease-out both; }
+@keyframes sf-chat-in { from {opacity:.2;translate:0 6px;} to {opacity:1;translate:0 0;} }
+body[data-sf-page="chatbox"] .chat-typing span { background:#facc15; }
+body[data-sf-page] :is(.progress-bar,.progress-fill,.sun-progress-bar,.seed-progress-bar,.profile-progress-fill,.strength-fill,.chart-fill,.bar-fill,.nutrient-fill,.nutrient-bar,.activity-bar-fill,.storage-fill,.stock-bar) {
+    transition:width .55s cubic-bezier(.2,.75,.25,1), background-color .25s ease;
+}
+body[data-sf-page] :is(.chart-fill,.bar-fill,.activity-bar-fill,.storage-fill,.stock-bar) { transform-origin:left center; animation:sf-chart-fill .6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sf-chart-fill { from {scale:0 1;} to {scale:1 1;} }
+body[data-sf-page="history"] #activityList { position:relative; padding-left:12px; }
+body[data-sf-page="history"] #activityList:has(> .activity-item)::before {
+    content:""; position:absolute; top:20px;bottom:20px; left:3px; width:2px;
+    background:linear-gradient(#facc15,#475569 90%);
+}
+body[data-sf-page="history"] #activityList > .activity-item {
+    position:relative; animation:sf-card-in .32s ease-out both;
+}
+body[data-sf-page="history"] #activityList > .activity-item::before {
+    content:"";position:absolute;top:26px;left:-16px;width:8px;height:8px;border-radius:50%;
+    background:#facc15;box-shadow:0 0 0 3px #facc1525;
+}
+body[data-sf-page="history"] #activityList > .activity-item.high::before { background:#ef4444; }
+body[data-sf-page="history"] #activityList > .activity-item.low::before { background:#22c55e; }
+body[data-sf-page="users"] .account-card {
+    transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+    animation:sf-card-in .33s ease-out both;
+}
+body[data-sf-page="admin"] .admin-card { transition:box-shadow .2s ease; }
+body[data-sf-page] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),textarea,select):focus {
+    border-color:#facc15; box-shadow:0 0 0 3px rgba(250,204,21,.15);
+}
+body[data-sf-page] :is(.empty-state,.pest-empty,.sun-empty,.seed-empty,.empty:not(td):not(th)):not(:empty) {
+    animation:sf-page-in .30s ease-out both;
+}
+body[data-sf-page] :is(.empty-state,.pest-empty,.sun-empty,.seed-empty,.empty:not(td):not(th))::before {
+    content:"🌻"; display:block; text-align:center;
+    font-size:32px; margin-bottom:9px;
+    animation:sf-premium-brand-breathe 3.8s ease-in-out infinite;
+}
+body[data-sf-page] :is(.empty-state,.pest-empty,.sun-empty,.seed-empty,.empty) > .empty-icon { display:none; }
+
+/* Stage 4 — responsive and accessibility safeguards */
+@media(max-width:900px) {
+    #sidebar, #sn-sidebar { transition:transform .28s cubic-bezier(.2,.8,.2,1); overscroll-behavior:contain; }
+    #sidebar.open, #sn-sidebar.sn-open { box-shadow:12px 0 35px #0005; }
+    #sidebar .nav-link, #sn-sidebar .sn-link { min-height:44px; }
+    body[data-sf-page] :is(.icon-button,.sn-icon-button) { touch-action:manipulation; }
+}
+@media(max-width:480px) {
+    body[data-sf-page="index"] .stats-grid { gap:10px; }
+    body[data-sf-page="index"] .stats-grid > .stat-card { padding:14px; }
+    body[data-sf-page="index"] .stat-value { font-size:clamp(22px,6vw,30px); }
+}
+@media(prefers-reduced-motion:reduce) {
+    body[data-sf-page], body[data-sf-page] *, body[data-sf-page] *::before, body[data-sf-page] *::after {
+        animation-duration:.001ms !important;
+        animation-iteration-count:1 !important;
+        animation-delay:0ms !important;
+        transition-duration:.001ms !important;
+        scroll-behavior:auto !important;
+    }
+    .sf-count-animating { color:var(--sf-count-color,#facc15)!important; }
+    .sf-count-animating::after { content:none; }
+}
+@media print {
+    body[data-sf-page], body[data-sf-page] *, body[data-sf-page] *::before, body[data-sf-page] *::after {
+        animation:none!important; transition:none!important;
+    }
+    .sf-count-animating { color:var(--sf-count-color,#facc15)!important; }
+    .sf-count-animating::after { content:none; }
+}

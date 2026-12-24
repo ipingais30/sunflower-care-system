@@ -72,7 +72,10 @@ export async function initializeCloudRecords(storage) {
         persist(key,result,hash);
     }
     let status, syncButton;
-    function report(message){if(status)status.textContent=message;}
+    function report(message, warning=false){
+        if(status)status.textContent=message;
+        if(box){box.hidden=!warning;box.style.display=warning?"flex":"none";}
+    }
     function localValue(key){assertAccount();return storage.getItem(key);}
     try {
         const snapshot=await getDocsFromServer(collection(db,"users",uid,"records"));
@@ -127,25 +130,26 @@ export async function initializeCloudRecords(storage) {
             }catch(error){
                 dirty=true;
                 if(error.code==="cloud/conflict")conflict=true;
-                report(conflict?"Cloud conflict — backup locally, then reload":"Not synced — local data preserved; retry");
+                report(conflict?"Cloud conflict — backup locally, then reload":"Not synced — local data preserved; retry",true);
                 throw error;
             }
         })();
         try{await saving;}finally{saving=null;}
     }
     const box=document.createElement("div");
+    box.hidden=true;
     box.id="sunflower-cloud-status";
-    box.style.cssText="position:fixed;bottom:12px;right:12px;z-index:8000;background:#17263b;color:#fff;padding:8px 10px;border:1px solid #64748b;border-radius:10px;font:12px Arial,sans-serif;box-shadow:0 2px 8px #0004;max-width:calc(100vw - 24px);display:flex;gap:8px;align-items:center;flex-wrap:wrap";
-    status=document.createElement("span");status.setAttribute("role","status");status.textContent="Cloud connected";
+    box.style.cssText="position:fixed;bottom:12px;right:12px;z-index:8000;background:#17263b;color:#fff;padding:8px 10px;border:1px solid #64748b;border-radius:10px;font:12px Arial,sans-serif;box-shadow:0 2px 8px #0004;max-width:calc(100vw - 24px);display:none;gap:8px;align-items:center;flex-wrap:wrap";
+    status=document.createElement("span");status.setAttribute("role","alert");status.textContent="Cloud connected";
     syncButton=document.createElement("button");syncButton.type="button";syncButton.textContent="Sync & refresh";
     syncButton.style.cssText="background:#facc15;color:#0f172a;border:0;border-radius:6px;padding:6px;cursor:pointer";
     syncButton.addEventListener("click",async()=>{
         syncButton.disabled=true;
         try{
             await flush();
-            if(dirty){report("More changes waiting — retry");return;}
+            if(dirty){report("More changes waiting — retry",true);return;}
             location.reload();
-        }catch(e){if(conflict)report("Conflict — download backup from Settings before reloading");}
+        }catch(e){if(conflict)report("Conflict — download backup from Settings before reloading",true);}
         finally{syncButton.disabled=false;}
     });
     box.append(status,syncButton);document.body.appendChild(box);

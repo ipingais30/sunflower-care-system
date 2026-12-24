@@ -675,12 +675,18 @@ html[data-sunflower-loading] body > :not(#sunflower-page-loading) { visibility: 
 #sunflower-page-loading { position: fixed; inset: 0; z-index: 100000; background:#0f172a; color:#fff; display:grid; place-content:center; text-align:center; padding:24px; font:16px Arial,sans-serif; }
 #sunflower-page-loading h1 { color:#facc15; font-size:24px; }
 #sunflower-page-loading a { color:#facc15; text-decoration:underline; margin:10px; display:inline-block; }
-#sunflower-page-loading[hidden] { display:none !important; }
+#sunflower-page-loading[hidden], #sunflower-page-loading [hidden] { display:none !important; }
 </style>
+<link rel="stylesheet" href="sunflower-loading.css">
+<link rel="stylesheet" href="sunflower-premium.css">
+<script defer src="sunflower-premium.js"></script>
 </head>
 
-<body><div id="sunflower-page-loading" role="status" aria-live="polite">
-  <h1>🌻 Smart Sunflower Care</h1>
+<body data-sf-page="weather"><div id="sunflower-page-loading" role="status" aria-live="polite">
+  <div class="sunflower-loader-flower" aria-hidden="true"><div class="sunflower-loader-orbit"><i style="--angle:0deg"></i><i style="--angle:30deg"></i><i style="--angle:60deg"></i><i style="--angle:90deg"></i><i style="--angle:120deg"></i><i style="--angle:150deg"></i><i style="--angle:180deg"></i><i style="--angle:210deg"></i><i style="--angle:240deg"></i><i style="--angle:270deg"></i><i style="--angle:300deg"></i><i style="--angle:330deg"></i><b></b></div></div>
+  <h1>Smart Sunflower Care</h1>
+  <p class="sunflower-loader-subtitle">CULTIVATION MANAGEMENT SYSTEM</p>
+  <div class="sunflower-loader-meter" aria-hidden="true"><span></span></div>
   <p id="sunflower-page-message">Verifying your account...</p>
   <div><a href="" id="sunflower-page-retry" hidden>Retry</a><a href="login.html" id="sunflower-page-login" hidden>Return to login</a></div>
 </div>

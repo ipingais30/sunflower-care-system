@@ -1,0 +1,27 @@
+/* Shared protected-page loader — visual only, authorization stays in bootstrap. */
+#sunflower-page-loading {
+    background: radial-gradient(ellipse at 50% 44%, #263441 0%, #151e31 42%, #0f172a 76%);
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    align-content: center; justify-items: center; gap: 0;
+    transition: opacity .22s ease;
+}
+#sunflower-page-loading h1 { margin: 20px 0 4px; font-size: clamp(21px,5vw,27px); font-weight: 750; line-height: 1.3; letter-spacing: -.4px; }
+#sunflower-page-loading .sunflower-loader-subtitle { color:#94a3b8; font-size: 10px; letter-spacing: 1.6px; margin: 3px 0 0; }
+#sunflower-page-message { font-size: 14px; color: #dbe4f1; margin: 15px 0 0; line-height: 1.5; max-width: 420px; }
+.sunflower-loader-flower { width:112px; height:112px; position:relative; animation:sunflower-glow 2.4s ease-in-out infinite; }
+.sunflower-loader-orbit { width:100%;height:100%; position:relative; border:1px dashed #facc1550; border-radius:50%; box-sizing:border-box; animation:sunflower-rotate 9s linear infinite; }
+.sunflower-loader-orbit i { position:absolute; width:18px; height:37px; border-radius:55% 55% 42% 42%; top:calc(50% - 18.5px); left:calc(50% - 9px); transform:rotate(var(--angle)) translateY(-34px); background:linear-gradient(#fff08a,#facc15 55%,#ca8a04); }
+.sunflower-loader-orbit b { position:absolute; width:48px; height:48px; top:calc(50% - 24px); left:calc(50% - 24px); border-radius:50%; box-sizing:border-box; border:3px solid #eab308; background:radial-gradient(circle at 1px 1px,#d99c30 1px,transparent 1.5px) 0 0/5px 5px, radial-gradient(#a16207,#713f12); box-shadow:inset 0 2px 7px #42200680; }
+.sunflower-loader-meter { width:min(180px,60vw); height:4px; border-radius:999px; background:#ffffff1a; overflow:hidden; margin-top:24px; }
+.sunflower-loader-meter span { display:block; height:100%; width:55%; background:linear-gradient(90deg,transparent,#facc15,#fef3a2,transparent); animation:sunflower-slide 1.8s ease-in-out infinite; }
+#sunflower-page-loading.sunflower-loader-exit { opacity:0; pointer-events:none; }
+#sunflower-page-loading.sunflower-loader-error .sunflower-loader-meter { display:none; }
+#sunflower-page-loading.sunflower-loader-error .sunflower-loader-orbit,
+#sunflower-page-loading.sunflower-loader-error .sunflower-loader-flower { animation:none; }
+#sunflower-page-loading [hidden] {display:none!important;}
+#sunflower-page-loading a:not([hidden]) { margin:16px 9px 0; }
+@keyframes sunflower-glow { 0%,100% { transform:scale(1);filter:drop-shadow(0 0 12px #facc1544); } 50% { transform:scale(1.06);filter:drop-shadow(0 0 24px #facc1570); } }
+@keyframes sunflower-rotate { to { transform:rotate(360deg); } }
+@keyframes sunflower-slide { from { transform:translateX(-110%); } to { transform:translateX(200%); } }
+@media(prefers-reduced-motion:reduce) { #sunflower-page-loading, #sunflower-page-loading * { animation:none!important; transition:none!important; } }

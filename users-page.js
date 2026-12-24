@@ -171,7 +171,7 @@ function dateText(value) {
     const date = new Date(value);
 
     return Number.isFinite(date.getTime())
-        ? date.toLocaleString()
+        ? date.toLocaleString("en-MY", {timeZone:"Asia/Kuala_Lumpur", dateStyle:"medium", timeStyle:"medium"})
         : String(value);
 
 }
@@ -200,6 +200,7 @@ function renderStatistics() {
 
     const active = allUsers.filter(isActive).length;
 
+    const month = date => new Intl.DateTimeFormat("en-MY",{timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"numeric"}).format(date);
     const now = new Date();
 
     const newAccounts = allUsers.filter(user => {
@@ -207,8 +208,7 @@ function renderStatistics() {
         const date = new Date(registrationDate(user));
 
         return Number.isFinite(date.getTime()) &&
-            date.getMonth() === now.getMonth() &&
-            date.getFullYear() === now.getFullYear();
+            month(date) === month(now);
 
     }).length;
 
@@ -217,7 +217,7 @@ function renderStatistics() {
     get("regularUsers").textContent = allUsers.length - admins;
     get("activeUsers").textContent = active;
     get("inactiveUsers").textContent = allUsers.length - active;
-    get("newUsers").textContent = "—";
+    get("newUsers").textContent = newAccounts;
 
 }
 
@@ -274,7 +274,7 @@ function applyFilters(resetPage=true) {
 
     });
 
-    if (sort === "latest") filteredUsers.reverse();
+    if (sort === "latest") filteredUsers.sort((a,b) => (Date.parse(registrationDate(b)) || 0) - (Date.parse(registrationDate(a)) || 0));
 
     if (sort === "az" || sort === "za") {
 
@@ -410,6 +410,11 @@ function renderUsers() {
             [
                 "Registered Date",
                 dateText(registrationDate(user))
+            ],
+
+            [
+                "Last Sign In",
+                dateText(user.lastSignInAt)
             ],
 
             [
@@ -571,8 +576,10 @@ async function exportUsers() {
             "Email Address",
             "Account Role",
             "Account Status",
-            "Registration Date",
-            "Status Updated"
+            "Registration Date (MYT)",
+            "Last Sign In (MYT)",
+            "Last Updated (MYT)",
+            "Status Updated (MYT)"
         ],
 
         ...filteredUsers.map(user => [
@@ -589,9 +596,10 @@ async function exportUsers() {
                 ? "Active"
                 : "Deactivated",
 
-            registrationDate(user),
-
-            user.statusUpdatedAt || ""
+            dateText(registrationDate(user)),
+            dateText(user.lastSignInAt),
+            dateText(user.updatedAt),
+            dateText(user.statusUpdatedAt)
 
         ])
 

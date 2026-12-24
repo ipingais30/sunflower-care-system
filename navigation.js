@@ -593,6 +593,8 @@
             const profileButton =
                 get("sn-profile-button");
 
+            const initials = String(account.name || "User").trim().split(/\s+/).slice(0,2)
+                .map(part => Array.from(part)[0] || "").join("").toUpperCase() || "U";
             const email =
                 normalizeEmail(account.email);
 
@@ -614,7 +616,7 @@
 
             if (
                 picture === lastPicture &&
-                email === lastPictureEmail
+                email === lastPictureEmail && (profileButton.querySelector("img") || profileButton.textContent === initials)
             ) {
 
                 return;
@@ -625,7 +627,7 @@
 
             lastPictureEmail = email;
 
-            profileButton.textContent = "👤";
+            profileButton.textContent = initials;
 
             if (
                 picture &&
@@ -644,7 +646,7 @@
                         profileButton.contains(image)
                     ) {
 
-                        profileButton.textContent = "👤";
+                        profileButton.textContent = initials;
 
                     }
 
