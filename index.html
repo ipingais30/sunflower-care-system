@@ -7,11 +7,11 @@
 
 <style>
 :root {
-    --background: #0f172a;
-    --card: #1e293b;
-    --border: #334155;
-    --yellow: #facc15;
-    --muted: #94a3b8;
+    --background: #0b1422;
+    --card: #162334;
+    --border: #2a3a4b;
+    --yellow: #e8c77b;
+    --muted: #a5b2c3;
     --green: #22c55e;
     --red: #ef4444;
     --blue: #38bdf8;
@@ -50,7 +50,7 @@ button {
     bottom: 0;
     left: 0;
     width: 275px;
-    background: #111c30;
+    background: #101d2d;
     border-right: 1px solid var(--border);
     overflow-y: auto;
     z-index: 100;
@@ -95,7 +95,7 @@ button {
     padding: 13px 12px;
     margin: 4px 0;
     border-radius: 9px;
-    color: #cbd5e1;
+    color: #d0dbe7;
     font-size: 13px;
     line-height: 1.5;
     transition: .2s;
@@ -180,7 +180,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #475569;
+    border: 1px solid #415266;
     background: var(--background);
     color: white;
     border-radius: 12px;
@@ -230,7 +230,7 @@ button {
     width: 255px;
     max-width: calc(100vw - 30px);
     background: var(--card);
-    border: 1px solid #475569;
+    border: 1px solid #415266;
     border-radius: 14px;
     box-shadow: 0 12px 30px #0005;
     overflow: hidden;
@@ -282,11 +282,11 @@ button {
 .hero {
     background: linear-gradient(
         120deg,
-        #1e293b,
+        #162334,
         #263749,
         #35412c
     );
-    border: 1px solid #475569;
+    border: 1px solid #415266;
     border-radius: 20px;
     padding: 35px;
     display: flex;
@@ -321,7 +321,7 @@ button {
 }
 
 .hero-text {
-    color: #cbd5e1;
+    color: #d0dbe7;
     line-height: 1.9;
     font-size: 14px;
 }
@@ -357,7 +357,7 @@ button {
 }
 
 .primary-btn:hover {
-    background: #eab308;
+    background: #d6b263;
 }
 
 .secondary-btn {
@@ -426,7 +426,7 @@ button {
 }
 
 .stat-label {
-    color: #cbd5e1;
+    color: #d0dbe7;
     font-size: 13px;
     line-height: 1.6;
 }
@@ -620,8 +620,8 @@ button {
 }
 
 .priority.unknown {
-    background: #334155;
-    color: #cbd5e1;
+    background: #2a3a4b;
+    color: #d0dbe7;
 }
 
 .insight-note {
@@ -718,7 +718,7 @@ footer {
 }
 
 .swal2-popup {
-    background: #1e293b !important;
+    background: #162334 !important;
     color: white !important;
 }
 
@@ -850,14 +850,16 @@ footer {
 </style>
 <style id="sunflower-loading-style">
 html[data-sunflower-loading] body > :not(#sunflower-page-loading) { visibility: hidden !important; }
-#sunflower-page-loading { position: fixed; inset: 0; z-index: 100000; background:#0f172a; color:#fff; display:grid; place-content:center; text-align:center; padding:24px; font:16px Arial,sans-serif; }
-#sunflower-page-loading h1 { color:#facc15; font-size:24px; }
-#sunflower-page-loading a { color:#facc15; text-decoration:underline; margin:10px; display:inline-block; }
+#sunflower-page-loading { position: fixed; inset: 0; z-index: 100000; background:#0b1422; color:#fff; display:grid; place-content:center; text-align:center; padding:24px; font:16px Arial,sans-serif; }
+#sunflower-page-loading h1 { color:#e8c77b; font-size:24px; }
+#sunflower-page-loading a { color:#e8c77b; text-decoration:underline; margin:10px; display:inline-block; }
 #sunflower-page-loading[hidden], #sunflower-page-loading [hidden] { display:none !important; }
 </style>
 <link rel="stylesheet" href="sunflower-loading.css">
 <link rel="stylesheet" href="sunflower-premium.css">
 <script defer src="sunflower-premium.js"></script>
+<link rel="stylesheet" href="sunflower-signature.css">
+<script defer src="sunflower-signature.js"></script>
 </head>
 
 <body data-sf-page="index">
@@ -1180,7 +1182,7 @@ html[data-sunflower-loading] body > :not(#sunflower-page-loading) { visibility: 
 
             <div class="hero-illustration sf-hero-illustration"
                 aria-hidden="true">
-                <span class="sf-hero-flower">🌻</span>
+                <img class="sf-hero-flower signature-flower" src="signature-sunflower.png" alt="" decoding="async">
                 <span class="sf-hero-particle sf-hero-particle-one">✦</span>
                 <span class="sf-hero-particle sf-hero-particle-two">✧</span>
                 <span class="sf-hero-particle sf-hero-particle-three">✦</span>
