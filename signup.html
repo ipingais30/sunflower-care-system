@@ -731,7 +731,7 @@ details p {
 
         <p>
 
-            Create your demonstration account and explore
+            Create your account and explore
             intelligent sunflower cultivation tools for
             planting, maintenance, weather risk management,
             seed selection and harvesting.
@@ -818,8 +818,7 @@ details p {
 
                         <p class="field-help">
 
-                            Use a demonstration email address.
-                            No verification email will be sent.
+                            Use an email address you can access for password recovery. Email verification is not required in this version.
 
                         </p>
 
@@ -978,12 +977,7 @@ details p {
 
                             <span>
 
-                                I understand that this is an
-                                academic demonstration system
-                                using local browser storage.
-
-                                I will not use real personal
-                                passwords or sensitive information.
+                                I understand that this is an academic demonstration system using Firebase. I will use a unique password and avoid storing sensitive information.
 
                             </span>
 
@@ -1005,11 +999,7 @@ details p {
 
                             <p>
 
-                                Account credentials and cultivation
-                                records are stored locally in
-                                the current browser.
-
-                                Passwords are not securely hashed.
+                                Firebase Authentication manages credentials. Account profiles are stored in Cloud Firestore. Passwords are not saved in account profile documents.
 
                             </p>
 
@@ -1022,18 +1012,11 @@ details p {
 
                             <p>
 
-                             Cultivation records are separated
-by individual user accounts within
-the current browser. This data isolation
-is intended for prototype demonstration
-and does not provide production-grade
-security or privacy protection.                              </p>
+                             Cultivation records are associated with individual accounts. This academic prototype should not be used for sensitive or production-critical information.                              </p>
 
                             <p>
 
-                                Clearing browser storage may
-                                permanently remove registered
-                                accounts and saved records.
+                                Clearing browser storage can remove local settings or unsynchronized records, but does not delete your Firebase account.
 
                             </p>
 
@@ -1054,7 +1037,7 @@ security or privacy protection.                              </p>
 
                         <button type="submit"
                             id="signupButton"
-                            class="action-btn">
+                            class="action-btn" disabled>
 
                             🌻 Create Account
 
@@ -1504,8 +1487,7 @@ security or privacy protection.                              </p>
 
                         <p>
 
-                            Complete the demonstration
-                            registration form.
+                            Complete the registration form.
 
                         </p>
 
@@ -1587,26 +1569,19 @@ security or privacy protection.                              </p>
 
                     <p>
 
-                        Registration information is stored
-                        in browser LocalStorage.
+                        Account profiles are stored in Cloud Firestore; sign-in is handled by Firebase Authentication.
 
                     </p>
 
                     <p>
 
-                        Real email verification, secure
-                        password hashing, server-side
-                        authentication and cross-device
-                        synchronization are not implemented.
+                        An email verification step is not currently required. Accounts can be used across devices with the same credentials.
 
                     </p>
 
                     <p>
 
-                        Account roles do not provide
-                        production-grade access control.
-
-                        Use demonstration credentials only.
+                        Public registration creates regular users only. Firestore Security Rules control access to account data. Use a unique password.
 
                     </p>
 
@@ -1643,8 +1618,7 @@ security or privacy protection.                              </p>
 
                     <p>
 
-                        No. Registration is performed locally
-                        without an email verification service.
+                        No. Email verification is not required by this registration flow. A password reset email can be requested separately.
 
                     </p>
 
@@ -1673,11 +1647,7 @@ security or privacy protection.                              </p>
 
                     <p>
 
-                        Accounts are stored in the current
-                        browser and website origin.
-
-                        They do not automatically synchronize
-                        with other devices.
+                        Yes. Sign in on another device with the same Firebase account.
 
                     </p>
 
@@ -1707,12 +1677,7 @@ security or privacy protection.                              </p>
 
                     <p>
 
-                        The designated test account supports
-                        simulated password recovery.
-
-                        Other local accounts may request
-                        a reset from the demonstration
-                        administrator.
+                        Request a password reset email using the Forgot Password page.
 
                     </p>
 
@@ -1746,27 +1711,15 @@ security or privacy protection.                              </p>
 
 </main>
 
-<script>
-
-(function () {
-
+<script type="module">
 "use strict";
-
 const get = id => document.getElementById(id);
-
-const USERS_KEY = "sunflowerUsers";
-
-const SESSION_KEY = "sunflowerCurrentUser";
-
-const RESERVED_EMAIL = "admin@sunflower.com";
-
+let service = null;
 let busy = false;
-
 let storageReady = false;
-
 let existingSession = false;
-
-let registeredUsers = [];
+let checkingSession = false;
+let redirecting = false;
 
 // NORMALIZE EMAIL
 
@@ -1775,38 +1728,6 @@ function normalizeEmail(email) {
     return String(email || "")
         .trim()
         .toLowerCase();
-
-}
-
-// READ REGISTERED ACCOUNTS
-
-function readUsers() {
-
-    const raw = localStorage.getItem(USERS_KEY);
-
-    const users = JSON.parse(raw || "[]");
-
-    if (!Array.isArray(users)) {
-
-        throw new Error("Invalid account storage.");
-
-    }
-
-    return users;
-
-}
-
-// CHECK ACCOUNT EMAIL
-
-function emailExists(email,users) {
-
-    return users.some(user =>
-
-        user &&
-
-        normalizeEmail(user.email) === email
-
-    );
 
 }
 
@@ -2028,7 +1949,7 @@ function formValues() {
 
 // VALIDATE FORM
 
-function validateForm(values,users) {
+function validateForm(values) {
 
     return {
 
@@ -2040,13 +1961,7 @@ function validateForm(values,users) {
 
         email:
 
-            storageReady &&
-
-            validEmail(values.email) &&
-
-            values.email !== RESERVED_EMAIL &&
-
-            !emailExists(values.email,users),
+            storageReady && validEmail(values.email),
 
         password:
 
@@ -2072,74 +1987,24 @@ function validateForm(values,users) {
 
 }
 
-// UPDATE EMAIL STATUS
 
+// Registration checks email ownership format locally, not account availability.
 function updateEmailStatus(email) {
-
     const status = get("emailStatus");
-
     if (!email) {
-
         status.textContent = "";
-
         return;
-
     }
-
     if (!storageReady) {
-
-        status.textContent =
-
-            "Account storage is unavailable.";
-
+        status.textContent = "Registration service is unavailable.";
         status.style.color = "#f87171";
-
-        return;
-
-    }
-
-    if (!validEmail(email)) {
-
-        status.textContent =
-
-            "Enter a valid email address.";
-
+    } else if (!validEmail(email)) {
+        status.textContent = "Enter a valid email address.";
         status.style.color = "#f87171";
-
-        return;
-
+    } else {
+        status.textContent = "✓ Valid email format. Account availability is checked during registration.";
+        status.style.color = "#22c55e";
     }
-
-    if (email === RESERVED_EMAIL) {
-
-        status.textContent =
-
-            "This email is reserved for the system administrator.";
-
-        status.style.color = "#f87171";
-
-        return;
-
-    }
-
-    if (emailExists(email,registeredUsers)) {
-
-        status.textContent =
-
-            "This email is already registered.";
-
-        status.style.color = "#f87171";
-
-        return;
-
-    }
-
-    status.textContent =
-
-        "✓ Email available in local account storage.";
-
-    status.style.color = "#22c55e";
-
 }
 
 // UPDATE FORM INDICATORS
@@ -2148,13 +2013,7 @@ function updateIndicators() {
 
     const values = formValues();
 
-    const checks = validateForm(
-
-        values,
-
-        registeredUsers
-
-    );
+    const checks = validateForm(values);
 
     setRequirement("checkName",checks.name);
 
@@ -2272,7 +2131,7 @@ function updateIndicators() {
 
     get("signupButton").disabled =
 
-        busy ||
+        busy || checkingSession || redirecting ||
 
         !storageReady ||
 
@@ -2366,442 +2225,182 @@ function clearForm() {
 
 }
 
-// CHECK EXISTING SESSION
-
-function checkSession() {
-
-    existingSession = false;
-
-    try {
-
-        const session = JSON.parse(
-
-            localStorage.getItem(SESSION_KEY) || "null"
-
-        );
-
-        if (session && session.email) {
-
-            const account = registeredUsers.find(user =>
-
-                user &&
-
-                normalizeEmail(user.email) ===
-
-                normalizeEmail(session.email)
-
-            );
-
-            if (account && account.status !== "inactive") {
-
-                existingSession = true;
-
-                get("sessionMessage").textContent =
-
-                    "You are currently signed in as " +
-
-                    (account.name || account.email) +
-
-                    ". Sign out before creating another account.";
-
-            } else {
-
-                localStorage.removeItem(SESSION_KEY);
-
-            }
-
-        }
-
-    } catch {
-
-        existingSession = false;
-
-    }
-
+// Check Firebase session before allowing a new registration.
+function displaySession(account) {
+    existingSession = Boolean(account);
     get("existingSession").hidden = !existingSession;
-
     get("signupForm").hidden = existingSession;
-
+    if (account) {
+        get("sessionMessage").textContent = "You are currently signed in as " +
+            (account.name || account.email) +
+            ". Sign out before creating another account.";
+    }
     updateIndicators();
-
 }
-
-// REGISTER ACCOUNT
-
-get("signupForm").addEventListener(
-
-    "submit",
-
-    async function (event) {
-
-        event.preventDefault();
-
-        if (busy || !storageReady) return;
-
-        clearError();
-
-        let accountSaved = false;
-
-        try {
-
-            // Read current storage again before registration.
-
-            registeredUsers = readUsers();
-
-            checkSession();
-
-            if (existingSession) {
-
-                await notify(
-
-                    "warning",
-
-                    "Please sign out before registering another account."
-
-                );
-
-                return;
-
-            }
-
-            const values = formValues();
-
-            const checks = validateForm(
-
-                values,
-
-                registeredUsers
-
-            );
-
-            if (!checks.name) {
-
-                showError("Enter a valid display name.");
-
-                return;
-
-            }
-
-            if (values.email === RESERVED_EMAIL) {
-
-                showError(
-
-                    "This email is reserved for the system administrator."
-
-                );
-
-                return;
-
-            }
-
-            if (emailExists(values.email,registeredUsers)) {
-
-                showError("This email is already registered.");
-
-                updateIndicators();
-
-                await notify(
-
-                    "warning",
-
-                    "This email is already registered. Please sign in or use another demonstration email."
-
-                );
-
-                return;
-
-            }
-
-            if (!checks.email) {
-
-                showError("Enter a valid email address.");
-
-                return;
-
-            }
-
-            if (!checks.password) {
-
-                showError(
-
-                    "Password must contain 8 to 128 characters and cannot contain only spaces."
-
-                );
-
-                return;
-
-            }
-
-            if (!checks.match) {
-
-                showError("Passwords do not match.");
-
-                return;
-
-            }
-
-            if (!checks.terms) {
-
-                showError(
-
-                    "Please accept the prototype terms before registering."
-
-                );
-
-                return;
-
-            }
-
-            busy = true;
-
-            updateIndicators();
-
-            get("signupButton").textContent =
-
-                "Creating Account...";
-
-            const createdAt = new Date().toISOString();
-
-            // Public registration always creates a regular user.
-
-            registeredUsers.push({
-
-                name: values.name,
-
-                email: values.email,
-
-                password: values.password,
-
-                role: "user",
-status: "active",
-
-                createdAt: createdAt,
-
-                updatedAt: createdAt,
-
-                passwordUpdatedAt: createdAt
-
-            });
-
-            localStorage.setItem(
-
-                USERS_KEY,
-
-                JSON.stringify(registeredUsers)
-
-            );
-
-            accountSaved = true;
-
-            clearForm();
-
-            await notify(
-
-                "success",
-
-                "Account created successfully! Welcome to Smart Sunflower Care, " +
-
-                values.name +
-
-                ". Please sign in using your registered account."
-
-            );
-
-            window.location.replace("login.html");
-
-        } catch {
-
-            if (accountSaved) {
-
-                window.location.replace("login.html");
-
-                return;
-
-            }
-
+async function verifySession() {
+    try {
+        const account = await service.getCurrentAccount();
+        displaySession(account);
+        storageReady = true;
+        return !account;
+    } catch (error) {
+        displaySession(null);
+        if (["account/profile-missing", "account/inactive",
+             "account/invalid-role"].includes(error?.code)) {
+            // Do not let a stale or incomplete session grant access.
+            // Incomplete registration can be recovered with its credentials.
             try {
-
-                registeredUsers = readUsers();
-
-            } catch {
-
-                storageReady = false;
-
-            }
-
-            showError(
-
-                "Unable to create your account. Please check browser storage and try again."
-
-            );
-
-            await notify(
-
-                "error",
-
-                "Account registration could not be completed."
-
-            );
-
-        } finally {
-
-            busy = false;
-
-            get("signupButton").textContent =
-
-                "🌻 Create Account";
-
-            updateIndicators();
-
+                await service.logoutAccount();
+                storageReady = true;
+                return true;
+            } catch { /* Keep registration disabled below. */ }
         }
-
-    }
-
-);
-
-// FORM EVENTS
-
-[
-
-    "name",
-
-    "email",
-
-    "password",
-
-    "confirmPassword"
-
-].forEach(id => {
-
-    get(id).addEventListener("input",function () {
-
-        clearError();
-
-        updateIndicators();
-
-    });
-
-});
-
-get("acceptTerms").addEventListener(
-
-    "change",
-
-    updateIndicators
-
-);
-
-get("resetButton").addEventListener(
-
-    "click",
-
-    clearForm
-
-);
-
-// INITIALIZATION
-
-function initialize() {
-
-    try {
-
-        registeredUsers = readUsers();
-
-        storageReady = true;
-
-        checkSession();
-
-    } catch {
-
         storageReady = false;
-
-        showError(
-
-            "Account storage is unavailable or invalid. Registration has been disabled."
-
-        );
-
+        showError("Unable to verify your session. Check the internet connection and reload the page.");
+        return false;
     }
-
+}
+async function checkSession() {
+    if (!service || busy || checkingSession || redirecting) return;
+    checkingSession = true;
     updateIndicators();
-
-}
-
-// REFRESH ACCOUNT DATA
-
-function refreshAccounts() {
-
-    if (busy) return;
-
-    try {
-
-        registeredUsers = readUsers();
-
-        storageReady = true;
-
-        checkSession();
-
-    } catch {
-
-        storageReady = false;
-
-        showError("Unable to read local account storage.");
-
+    try { await verifySession(); }
+    finally {
+        checkingSession = false;
         updateIndicators();
-
     }
-
 }
 
-window.addEventListener("storage",function (event) {
-
-    if (
-
-        event.key === USERS_KEY ||
-
-        event.key === SESSION_KEY ||
-
-        event.key === null
-
-    ) {
-
-        refreshAccounts();
-
+function registrationError(error) {
+    switch (error?.code) {
+        case "auth/email-already-in-use":
+        case "auth/invalid-credential":
+        case "auth/invalid-login-credentials":
+        case "auth/wrong-password":
+            return "Registration could not be completed with these credentials. If you already have an account, sign in or reset your password.";
+        case "auth/invalid-email":
+            return "Enter a valid email address.";
+        case "auth/weak-password":
+        case "auth/password-does-not-meet-requirements":
+            return "Choose a stronger password that meets the password requirements.";
+        case "auth/too-many-requests":
+            return "Too many requests. Please wait before trying again.";
+        case "auth/network-request-failed":
+        case "unavailable":
+        case "deadline-exceeded":
+            return "Network error. Check your internet connection and try again.";
+        case "permission-denied":
+            return "The account profile could not be saved. Please contact the administrator.";
+        case "auth/user-disabled":
+        case "account/inactive":
+            return "This account is inactive. Contact the administrator.";
+        default:
+            return "Account registration could not be completed. If the account was partially created, retry with the same credentials.";
     }
+}
 
-});
+get("signupForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!storageReady || busy || checkingSession || redirecting) return;
+    clearError();
+    const values = formValues();
+    const checks = validateForm(values);
+    if (!checks.name) return showError("Enter a valid display name.");
+    if (!checks.email) return showError("Enter a valid email address.");
+    if (!checks.password) {
+        return showError("Password must contain 8 to 128 characters and cannot contain only spaces.");
+    }
+    if (!checks.match) return showError("Passwords do not match.");
+    if (!checks.terms) return showError("Please accept the prototype terms before registering.");
 
-document.addEventListener(
-
-    "visibilitychange",
-
-    function () {
-
-        if (!document.hidden) {
-
-            refreshAccounts();
-
+    busy = true;
+    updateIndicators();
+    get("signupButton").textContent = "Creating Account...";
+    try {
+        if (!(await verifySession())) {
+            if (existingSession) {
+                await notify("warning", "Please sign out before registering another account.");
+            }
+            return;
         }
 
-    }
-
-);
-
-window.addEventListener("pageshow",function (event) {
-
-    if (event.persisted && !busy) {
-
+        // The shared authentication service assigns the regular user role.
+        const account = await service.registerAccount(values.name, values.email, values.password);
+        redirecting = true;
         clearForm();
-
-        refreshAccounts();
-
+        try {
+            await notify("success", "Account created successfully! Welcome to Smart Sunflower Care, " +
+                account.name + ". Please sign in using your registered account.");
+        } finally {
+            window.location.replace("login.html");
+        }
+    } catch (error) {
+        if (redirecting) {
+            window.location.replace("login.html");
+            return;
+        }
+        const message = registrationError(error);
+        get("password").value = "";
+        get("confirmPassword").value = "";
+        get("password").type = "password";
+        get("confirmPassword").type = "password";
+        document.querySelectorAll(".toggle-password").forEach(button => {
+            button.textContent = "Show";
+            button.setAttribute("aria-pressed", "false");
+            button.setAttribute("aria-label", button.dataset.target === "confirmPassword"
+                ? "Show confirmation password" : "Show password");
+        });
+        showError(message);
+        try { await notify("error", message); }
+        finally { await verifySession(); }
+    } finally {
+        busy = false;
+        get("signupButton").textContent = "🌻 Create Account";
+        updateIndicators();
     }
-
 });
 
-initialize();
+["name", "email", "password", "confirmPassword"].forEach(id => {
+    get(id).addEventListener("input", () => {
+        if (storageReady) clearError();
+        updateIndicators();
+    });
+});
+get("acceptTerms").addEventListener("change", updateIndicators);
+get("resetButton").addEventListener("click", clearForm);
 
-})();
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkSession();
+});
+window.addEventListener("pageshow", event => {
+    if (event.persisted && !busy) {
+        redirecting = false;
+        clearForm();
+        checkSession();
+    }
+});
+
+async function initialize() {
+    updateIndicators();
+    try {
+        service = await import("./firebase-auth-service.js");
+        await checkSession();
+        service.observeAuth(
+            () => { if (!busy && !redirecting) checkSession(); },
+            () => {
+                storageReady = false;
+                displaySession(null);
+                showError("Unable to verify the account session. Reload the page.");
+            }
+        );
+    } catch {
+        storageReady = false;
+        showError("Unable to load Firebase. Check your internet connection and reload the page.");
+    } finally {
+        updateIndicators();
+    }
+}
+initialize();
 
 </script>
 

@@ -765,7 +765,7 @@ details p {
 
                     <button type="submit"
                         id="loginButton"
-                        class="action-btn">
+                        class="action-btn" disabled>
 
                         🔑 Sign In
 
@@ -852,7 +852,7 @@ details p {
 
                     <div class="status-row">
 
-                        <span>Browser Storage</span>
+                        <span>Authentication Service</span>
 
                         <span id="storageStatus">
                             Checking
@@ -865,7 +865,7 @@ details p {
                         <span>Authentication Mode</span>
 
                         <span>
-                            Client-Side Prototype
+                            Firebase Authentication
                         </span>
 
                     </div>
@@ -874,12 +874,7 @@ details p {
 
                 <p class="muted">
 
-                    After five unsuccessful attempts,
-                    the demonstration login form pauses
-                    for 30 seconds.
-
-                    This is a browser-side demonstration
-                    and not a secure server-side rate limit.
+                    After five unsuccessful attempts, this form pauses for 30 seconds. This is a browser-only convenience; Firebase also manages authentication abuse protection.
 
                 </p>
 
@@ -1166,13 +1161,7 @@ details p {
 
                     <p>
 
-                        Use the Forgot Password page
-                        for the designated demonstration
-                        account.
-
-                        Other local accounts may request
-                        a reset from the demonstration
-                        administrator.
+                        Use the Forgot Password page to request a password reset email for your registered account.
 
                     </p>
 
@@ -1193,8 +1182,7 @@ details p {
 
                     <p>
 
-                        Create a new demonstration account
-                        using the registration page.
+                        Create an account using the registration page.
 
                     </p>
 
@@ -1215,13 +1203,7 @@ details p {
 
                     <p>
 
-                        Accounts are stored locally
-                        in the current browser and
-                        website origin.
-
-                        Accounts created on another
-                        device or website address
-                        may not be available here.
+                        Use the email and password registered with Firebase. Accounts from the previous local-only prototype must be registered again. Contact the administrator if your account is inactive.
 
                     </p>
 
@@ -1235,11 +1217,7 @@ details p {
 
                     <p>
 
-                        The interface supports desktop,
-                        tablet and mobile screen sizes.
-
-                        Local account information does not
-                        automatically synchronize between devices.
+                        The interface supports desktop, tablet and mobile screen sizes. Use the same Firebase account on each device.
 
                     </p>
 
@@ -1261,27 +1239,19 @@ details p {
 
                     <p>
 
-                        This application uses browser
-                        LocalStorage for demonstration
-                        accounts and login sessions.
+                        Firebase Authentication manages account sign-in. Cloud Firestore stores account profiles and roles.
 
                     </p>
 
                     <p>
 
-                        Passwords are currently stored
-                        without secure server-side hashing.
-
-                        Account roles and login restrictions
-                        are client-side demonstrations.
+                        The login form does not store passwords in browser account records. Account access to cloud data is controlled by Firestore Security Rules.
 
                     </p>
 
                     <p>
 
-                        Do not use real personal passwords
-                        or store sensitive information
-                        in this prototype.
+                        This is an academic system. Use a unique password and avoid storing sensitive information.
 
                     </p>
 
@@ -1308,1088 +1278,339 @@ details p {
 
 </main>
 
-<script>
-
-(function () {
-
+<script type="module">
 "use strict";
 
 const get = id => document.getElementById(id);
-
-const USERS_KEY = "sunflowerUsers";
-
-const SESSION_KEY = "sunflowerCurrentUser";
-
-const ADMIN_INIT_KEY = "sunflowerAdminInitialized";
-
 const REMEMBER_KEY = "sunflowerRememberedEmail";
-
-const ATTEMPTS_KEY = "sunflowerLoginAttempts";
-
+const ATTEMPTS_KEY = "sunflowerCloudLoginAttempts";
 const MAX_ATTEMPTS = 5;
+const COOLDOWN_DURATION = 30000;
 
-const COOLDOWN_DURATION = 30 * 1000;
-
+let service = null;
+let ready = false;
 let busy = false;
+let checkingSession = false;
+let redirecting = false;
+let memoryAttempts = { count: 0, lockedUntil: 0 };
 
-let storageReady = false;
-
-// NORMALIZE EMAIL
-
-function normalizeEmail(email) {
-
-    return String(email || "")
-        .trim()
-        .toLowerCase();
-
+function readPreference(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
 }
-
-// READ REGISTERED USERS
-
-function readUsers() {
-
-    const raw = localStorage.getItem(USERS_KEY);
-
-    const users = JSON.parse(raw || "[]");
-
-    if (!Array.isArray(users)) {
-
-        throw new Error("Invalid account storage.");
-
-    }
-
-    return users;
-
+function writePreference(key, value) {
+    try {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+    } catch { /* Optional preference only. */ }
 }
-
-// POPUP NOTIFICATIONS
-
-function notify(type,message) {
-
-    if (window.Swal) {
-
-        return Swal.fire({
-
-            icon: type,
-
-            title: type === "success"
-
-                ? "Success"
-
-                : type === "error"
-
-                ? "Error"
-
-                : "Notice",
-
-            text: message,
-
-            confirmButtonColor: "#ca8a04",
-
-            allowOutsideClick: false
-
-        });
-
-    }
-
-    window.alert(message);
-
-    return Promise.resolve();
-
-}
-
-// INITIALIZE DEMONSTRATION ADMIN
-
-function initializeAdmin() {
-
-    const users = readUsers();
-
-    const initialized = localStorage.getItem(
-
-        ADMIN_INIT_KEY
-
-    );
-
-    if (initialized === "true") {
-
-        return;
-
-    }
-
-    const existingAdmin = users.some(user =>
-
-        user && user.role === "admin"
-
-    );
-
-    const reservedEmailExists = users.some(user =>
-
-        user &&
-
-        normalizeEmail(user.email) ===
-
-        "admin@sunflower.com"
-
-    );
-
-    // Create the default demonstration administrator
-    // only during the first initialization.
-
-    if (!existingAdmin && !reservedEmailExists) {
-
-        users.push({
-
-            name: "System Admin",
-
-            email: "admin@sunflower.com",
-
-            password: "Admin123456",
-
-            role: "admin",
-
-            createdAt: new Date().toISOString()
-
-        });
-
-        localStorage.setItem(
-
-            USERS_KEY,
-
-            JSON.stringify(users)
-
-        );
-
-    }
-
-    localStorage.setItem(
-
-        ADMIN_INIT_KEY,
-
-        "true"
-
-    );
-
-}
-
-// READ FAILED LOGIN ATTEMPTS
 
 function readAttempts() {
-
-    try {
-
-        const data = JSON.parse(
-
-            localStorage.getItem(ATTEMPTS_KEY) || "{}"
-
-        );
-
-        const count = Math.min(
-
-            MAX_ATTEMPTS,
-
-            Math.max(0,Math.floor(Number(data.count) || 0))
-
-        );
-
-        const lockedUntil = Number(data.lockedUntil) || 0;
-
-        if (lockedUntil && lockedUntil <= Date.now()) {
-
-            localStorage.removeItem(ATTEMPTS_KEY);
-
-            return {
-
-                count: 0,
-
-                lockedUntil: 0
-
-            };
-
-        }
-
-        return {
-
-            count,
-
-            lockedUntil
-
-        };
-
-    } catch {
-
-        return {
-
-            count: 0,
-
-            lockedUntil: 0
-
-        };
-
-    }
-
-}
-
-// SAVE FAILED LOGIN ATTEMPT
-
-function recordFailedAttempt() {
-
-    const attempts = readAttempts();
-
-    attempts.count = Math.min(
-
-        MAX_ATTEMPTS,
-
-        attempts.count + 1
-
-    );
-
-    if (attempts.count >= MAX_ATTEMPTS) {
-
-        attempts.lockedUntil =
-
-            Date.now() + COOLDOWN_DURATION;
-
-    }
-
-    localStorage.setItem(
-
-        ATTEMPTS_KEY,
-
-        JSON.stringify(attempts)
-
-    );
-
-    return attempts;
-
-}
-
-// UPDATE LOGIN STATUS
-
-function setStatus(message,color) {
-
-    get("loginStatus").textContent = message;
-
-    get("loginStatus").style.color = color;
-
-}
-
-// SHOW INLINE ERROR
-
-function showInlineError(message) {
-
-    get("loginError").textContent = message;
-
-    get("loginError").hidden = false;
-
-}
-
-// CLEAR INLINE ERROR
-
-function clearInlineError() {
-
-    get("loginError").textContent = "";
-
-    get("loginError").hidden = true;
-
-}
-
-// UPDATE COOLDOWN
-
-function updateCooldown() {
-
-    const attempts = readAttempts();
-
-    const remaining = Math.max(
-
-        0,
-
-        Math.ceil(
-
-            (attempts.lockedUntil - Date.now()) / 1000
-
-        )
-
-    );
-
-    get("attemptStatus").textContent =
-
-        attempts.count + " / " + MAX_ATTEMPTS;
-
-    get("cooldownStatus").textContent =
-
-        remaining > 0
-
-            ? remaining + " seconds"
-
-            : "Not Active";
-
-    get("cooldownStatus").style.color =
-
-        remaining > 0
-
-            ? "#f87171"
-
-            : "#cbd5e1";
-
-    get("loginButton").disabled =
-
-        busy || remaining > 0 || !storageReady;
-
-    if (remaining > 0) {
-
-        get("loginButton").textContent =
-
-            "Try Again in " + remaining + "s";
-
-        setStatus(
-
-            "Temporarily Paused",
-
-            "#f87171"
-
-        );
-
-    } else if (!busy) {
-
-        get("loginButton").textContent =
-
-            "🔑 Sign In";
-
-        if (
-
-            get("loginStatus").textContent ===
-
-            "Temporarily Paused"
-
-        ) {
-
-            setStatus("Ready","#38bdf8");
-
-            clearInlineError();
-
-        }
-
-    }
-
-}
-
-// REMEMBER EMAIL
-
-function loadRememberedEmail() {
-
-    const remembered = localStorage.getItem(
-
-        REMEMBER_KEY
-
-    );
-
-    if (remembered) {
-
-        get("email").value = remembered;
-
-        get("rememberEmail").checked = true;
-
-    }
-
-}
-
-get("rememberEmail").addEventListener(
-
-    "change",
-
-    function () {
-
-        if (!this.checked) {
-
-            try {
-
-                localStorage.removeItem(REMEMBER_KEY);
-
-            } catch {
-
-                // Preference could not be removed.
-
-            }
-
-        }
-
-    }
-
-);
-
-// CHECK EXISTING LOGIN SESSION
-
-function checkExistingSession() {
-
-    try {
-
-        const session = JSON.parse(
-
-            localStorage.getItem(SESSION_KEY) || "null"
-
-        );
-
-        if (!session || !session.email) {
-
-            get("existingSession").hidden = true;
-
-            get("loginForm").hidden = false;
-
-            return;
-
-        }
-
-        const users = readUsers();
-
-        const account = users.find(user =>
-
-            user &&
-
-            normalizeEmail(user.email) ===
-
-            normalizeEmail(session.email)
-
-        );
-
-        if (!account || account.status === "inactive") {
-
-            localStorage.removeItem(SESSION_KEY);
-
-            get("existingSession").hidden = true;
-
-            get("loginForm").hidden = false;
-
-            return;
-
-        }
-
-        const refreshedSession = {
-
-            ...session,
-
-            name: account.name,
-
-            email: account.email,
-
-            role: account.role === "admin"
-
-                ? "admin"
-
-                : "user"
-
-        };
-
-        if (
-
-            JSON.stringify(session) !==
-
-            JSON.stringify(refreshedSession)
-
-        ) {
-
-            localStorage.setItem(
-
-                SESSION_KEY,
-
-                JSON.stringify(refreshedSession)
-
-            );
-
-        }
-
-        get("sessionMessage").textContent =
-
-            "You are currently signed in as " +
-
-            (account.name || account.email) +
-
-            ". Continue to your dashboard or switch accounts.";
-
-        get("existingSession").hidden = false;
-
-        get("loginForm").hidden = true;
-
-        setStatus("Signed In","#22c55e");
-
-    } catch {
-
-        get("existingSession").hidden = true;
-
-        get("loginForm").hidden = false;
-
-    }
-
-}
-
-// SWITCH ACCOUNT
-
-get("switchAccount").addEventListener(
-
-    "click",
-
-    function () {
-
+    const raw = readPreference(ATTEMPTS_KEY);
+    if (raw !== null) {
         try {
-
-            localStorage.removeItem(SESSION_KEY);
-
-            get("existingSession").hidden = true;
-
-            get("loginForm").hidden = false;
-
-            get("password").value = "";
-
-            get("password").type = "password";
-
-            get("togglePassword").textContent = "Show";
-
-            get("togglePassword").setAttribute(
-
-                "aria-pressed",
-
-                "false"
-
-            );
-
-            get("togglePassword").setAttribute(
-
-                "aria-label",
-
-                "Show password"
-
-            );
-
+            const parsed = JSON.parse(raw);
+            memoryAttempts = {
+                count: Math.min(MAX_ATTEMPTS,
+                    Math.max(0, Math.floor(Number(parsed.count) || 0))),
+                lockedUntil: Number(parsed.lockedUntil) || 0
+            };
+        } catch { /* Keep in-memory fallback. */ }
+    }
+    if (memoryAttempts.lockedUntil && memoryAttempts.lockedUntil <= Date.now()) {
+        clearAttempts();
+    }
+    return { ...memoryAttempts };
+}
+function clearAttempts() {
+    memoryAttempts = { count: 0, lockedUntil: 0 };
+    writePreference(ATTEMPTS_KEY, null);
+}
+function recordFailedAttempt() {
+    const attempts = readAttempts();
+    attempts.count = Math.min(MAX_ATTEMPTS, attempts.count + 1);
+    if (attempts.count >= MAX_ATTEMPTS) {
+        attempts.lockedUntil = Date.now() + COOLDOWN_DURATION;
+    }
+    memoryAttempts = attempts;
+    writePreference(ATTEMPTS_KEY, JSON.stringify(attempts));
+    return attempts;
+}
+function setStatus(message, color) {
+    get("loginStatus").textContent = message;
+    get("loginStatus").style.color = color;
+}
+function setServiceStatus(message, color) {
+    get("storageStatus").textContent = message;
+    get("storageStatus").style.color = color;
+}
+function showInlineError(message) {
+    get("loginError").textContent = message;
+    get("loginError").hidden = false;
+}
+function clearInlineError() {
+    get("loginError").textContent = "";
+    get("loginError").hidden = true;
+}
+function notify(type, message) {
+    if (window.Swal) {
+        return window.Swal.fire({
+            icon: type,
+            title: type === "success" ? "Success" : "Error",
+            text: message,
+            confirmButtonColor: "#ca8a04",
+            allowOutsideClick: false
+        });
+    }
+    window.alert(message);
+    return Promise.resolve();
+}
+function updateCooldown() {
+    const attempts = readAttempts();
+    const remaining = Math.max(0,
+        Math.ceil((attempts.lockedUntil - Date.now()) / 1000));
+    get("attemptStatus").textContent = attempts.count + " / " + MAX_ATTEMPTS;
+    get("cooldownStatus").textContent = remaining ? remaining + " seconds" : "Not Active";
+    get("cooldownStatus").style.color = remaining ? "#f87171" : "#cbd5e1";
+    get("loginButton").disabled =
+        !ready || busy || checkingSession || redirecting || remaining > 0;
+    if (redirecting || busy) return;
+    if (remaining > 0) {
+        get("loginButton").textContent = "Try Again in " + remaining + "s";
+        if (!get("loginForm").hidden) setStatus("Temporarily Paused", "#f87171");
+    } else {
+        get("loginButton").textContent = "🔑 Sign In";
+        if (get("loginStatus").textContent === "Temporarily Paused") {
+            setStatus("Ready", "#38bdf8");
             clearInlineError();
-
-            setStatus("Ready","#38bdf8");
-
-            updateCooldown();
-
-            get("email").focus();
-
-        } catch {
-
-            notify(
-
-                "error",
-
-                "Unable to clear the existing session."
-
-            );
-
         }
-
     }
-
-);
-
-// SHOW OR HIDE PASSWORD
-
-get("togglePassword").addEventListener(
-
-    "click",
-
-    function () {
-
-        const input = get("password");
-
-        const visible = input.type === "password";
-
-        input.type = visible ? "text" : "password";
-
-        this.textContent = visible ? "Hide" : "Show";
-
-        this.setAttribute(
-
-            "aria-pressed",
-
-            String(visible)
-
-        );
-
-        this.setAttribute(
-
-            "aria-label",
-
-            visible ? "Hide password" : "Show password"
-
-        );
-
+}
+function hidePassword() {
+    get("password").type = "password";
+    get("togglePassword").textContent = "Show";
+    get("togglePassword").setAttribute("aria-pressed", "false");
+    get("togglePassword").setAttribute("aria-label", "Show password");
+}
+function displayForm() {
+    get("existingSession").hidden = true;
+    get("loginForm").hidden = false;
+}
+function displayAccount(account) {
+    get("sessionMessage").textContent = "You are currently signed in as " +
+        (account.name || account.email) +
+        ". Continue to your dashboard or switch accounts.";
+    get("existingSession").hidden = false;
+    get("loginForm").hidden = true;
+    setStatus("Signed In", "#22c55e");
+}
+function errorMessage(error) {
+    switch (error?.code) {
+        case "auth/invalid-credential":
+        case "auth/invalid-login-credentials":
+        case "auth/wrong-password":
+        case "auth/user-not-found":
+        case "auth/invalid-email":
+            return "Invalid email or password.";
+        case "auth/too-many-requests":
+            return "Too many requests. Please wait and try again later.";
+        case "auth/user-disabled":
+        case "account/inactive":
+            return "Your account has been deactivated. Please contact the administrator.";
+        case "account/profile-missing":
+            return "Your account profile is incomplete. Contact the administrator or complete registration.";
+        case "account/invalid-role":
+            return "Your account role is invalid. Please contact the administrator.";
+        case "auth/network-request-failed":
+        case "unavailable":
+        case "deadline-exceeded":
+            return "Unable to reach Firebase. Check your internet connection and try again.";
+        case "permission-denied":
+            return "Account access could not be verified. Please contact the administrator.";
+        default:
+            return "Unable to sign in. Please try again.";
     }
+}
+const credentialErrors = new Set([
+    "auth/invalid-credential", "auth/invalid-login-credentials",
+    "auth/wrong-password", "auth/user-not-found", "auth/invalid-email"
+]);
 
-);
-
-// CLEAR ERROR WHILE TYPING
-
-["email","password"].forEach(id => {
-
-    get(id).addEventListener(
-
-        "input",
-
-        function () {
-
-            if (
-
-                readAttempts().lockedUntil <= Date.now()
-
-            ) {
-
-                clearInlineError();
-
-                setStatus("Ready","#38bdf8");
-
-            }
-
+async function checkSession() {
+    if (!ready || busy || checkingSession || redirecting) return;
+    checkingSession = true;
+    // Hide stale account information while checking the server.
+    displayForm();
+    updateCooldown();
+    try {
+        const account = await service.getCurrentAccount();
+        setServiceStatus("Ready", "#22c55e");
+        if (account) {
+            clearInlineError();
+            displayAccount(account);
+        } else if (!get("loginError").textContent) {
+            setStatus("Ready", "#38bdf8");
         }
+    } catch (error) {
+        if (["account/inactive", "account/profile-missing",
+             "account/invalid-role"].includes(error?.code)) {
+            try { await service.logoutAccount(); } catch { /* Access stays blocked. */ }
+        }
+        showInlineError(errorMessage(error));
+        setStatus("Account Check Failed", "#f87171");
+    } finally {
+        checkingSession = false;
+        updateCooldown();
+    }
+}
 
-    );
-
+get("togglePassword").addEventListener("click", function () {
+    const visible = get("password").type === "password";
+    get("password").type = visible ? "text" : "password";
+    this.textContent = visible ? "Hide" : "Show";
+    this.setAttribute("aria-pressed", String(visible));
+    this.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+});
+get("rememberEmail").addEventListener("change", function () {
+    if (!this.checked) writePreference(REMEMBER_KEY, null);
+});
+["email", "password"].forEach(id => {
+    get(id).addEventListener("input", () => {
+        if (ready && !busy && readAttempts().lockedUntil <= Date.now()) {
+            clearInlineError();
+            setStatus("Ready", "#38bdf8");
+        }
+    });
 });
 
-// LOGIN AUTHENTICATION
-
-get("loginForm").addEventListener(
-
-    "submit",
-
-    async function (event) {
-
-        event.preventDefault();
-
-        if (busy || !storageReady) return;
-
-        const attempts = readAttempts();
-
-        if (attempts.lockedUntil > Date.now()) {
-
-            updateCooldown();
-
-            return;
-
-        }
-
-        const email = normalizeEmail(
-
-            get("email").value
-
-        );
-
-        const password = get("password").value;
-
-        if (!email || !password) {
-
-            showInlineError(
-
-                "Please enter your email address and password."
-
-            );
-
-            return;
-
-        }
-
-        busy = true;
-
-        let sessionSaved = false;
-
-        clearInlineError();
-
-        updateCooldown();
-
-        get("loginButton").textContent =
-
-            "Signing In...";
-
-        setStatus(
-
-            "Checking Account",
-
-            "#facc15"
-
-        );
-
-        try {
-
-            const users = readUsers();
-
-            const matches = users.filter(account =>
-
-                account &&
-
-                normalizeEmail(account.email) === email
-
-            );
-
-            const user = matches.length === 1
-
-                ? matches[0]
-
-                : null;
-
-            if (!user || user.password !== password) {
-
-                const failed = recordFailedAttempt();
-
-                const remainingAttempts = Math.max(
-
-                    0,
-
-                    MAX_ATTEMPTS - failed.count
-
-                );
-
-                const message = remainingAttempts > 0
-
-                    ? "Invalid email or password. " +
-
-                        remainingAttempts +
-
-                        " attempt(s) remaining before the temporary cooldown."
-
-                    : "Too many unsuccessful attempts. Please wait 30 seconds.";
-
-                get("password").value = "";
-
-                showInlineError(message);
-
-                setStatus(
-
-                    "Login Unsuccessful",
-
-                    "#f87171"
-
-                );
-
-                updateCooldown();
-
-                await notify("error",message);
-
-                return;
-
-            }
-
-            if (user.status === "inactive") {
-
-    const message =
-        "Your account has been deactivated. Please contact the system administrator to reactivate your account.";
-
-    get("password").value = "";
-
-    showInlineError(message);
-
-    setStatus(
-        "Account Deactivated",
-        "#f87171"
-    );
-
-    await notify("error", message);
-
-    return;
-
-}
-
-const loginTime = new Date().toISOString();
-
-            const userIndex = users.indexOf(user);
-
-            // Preserve all existing account fields.
-
-            users[userIndex] = {
-
-                ...user,
-
-                lastLoginAt: loginTime
-
-            };
-
-            localStorage.setItem(
-
-                USERS_KEY,
-
-                JSON.stringify(users)
-
-            );
-
-            // Store session information without password.
-
-            localStorage.setItem(
-
-                SESSION_KEY,
-
-                JSON.stringify({
-
-                    name: user.name,
-
-                    email: user.email,
-
-                    role: user.role === "admin"
-
-                        ? "admin"
-
-                        : "user",
-
-                    loginAt: loginTime
-
-                })
-
-            );
-
-            sessionSaved = true;
-
-            // Remember email only, never password.
-
-            try {
-
-                if (get("rememberEmail").checked) {
-
-                    localStorage.setItem(
-
-                        REMEMBER_KEY,
-
-                        email
-
-                    );
-
-                } else {
-
-                    localStorage.removeItem(
-
-                        REMEMBER_KEY
-
-                    );
-
-                }
-
-                localStorage.removeItem(
-
-                    ATTEMPTS_KEY
-
-                );
-
-            } catch {
-
-                // Optional preferences do not invalidate login.
-
-            }
-
-            get("password").value = "";
-
-            setStatus(
-
-                "Login Successful",
-
-                "#22c55e"
-
-            );
-
-            const roleLabel = user.role === "admin"
-
-                ? "Administrator"
-
-                : "Regular User";
-
-            await notify(
-
-                "success",
-
-                "Welcome back, " +
-
-                (user.name || "Sunflower User") +
-
-                "! You are signed in as " +
-
-                roleLabel + "."
-
-            );
-
-            window.location.replace("index.html");
-
-        } catch {
-
-            if (sessionSaved) {
-
-                window.location.replace("index.html");
-
-                return;
-
-            }
-
-            setStatus(
-
-                "Login Error",
-
-                "#f87171"
-
-            );
-
-            showInlineError(
-
-                "Unable to sign in. Please check your browser storage and try again."
-
-            );
-
-            await notify(
-
-                "error",
-
-                "Unable to complete the login process."
-
-            );
-
-        } finally {
-
-            busy = false;
-
-            updateCooldown();
-
-        }
-
-    }
-
-);
-
-// INITIALIZATION
-
-function initialize() {
-
+get("switchAccount").addEventListener("click", async function () {
+    if (!ready || busy || checkingSession || redirecting) return;
+    busy = true;
+    this.disabled = true;
     try {
-
-        initializeAdmin();
-
-        loadRememberedEmail();
-
-        storageReady = true;
-
-        get("storageStatus").textContent =
-
-            "Available";
-
-        get("storageStatus").style.color =
-
-            "#22c55e";
-
-        checkExistingSession();
-
+        await service.logoutAccount();
+        displayForm();
+        get("password").value = "";
+        hidePassword();
+        clearInlineError();
+        setStatus("Ready", "#38bdf8");
+        get("email").focus();
     } catch {
-
-        storageReady = false;
-
-        get("storageStatus").textContent =
-
-            "Unavailable";
-
-        get("storageStatus").style.color =
-
-            "#f87171";
-
-        setStatus(
-
-            "Storage Error",
-
-            "#f87171"
-
-        );
-
-        showInlineError(
-
-            "Account storage is unavailable or invalid. Please check your browser settings."
-
-        );
-
+        await notify("error", "Unable to sign out. Please try again.");
+    } finally {
+        busy = false;
+        this.disabled = false;
+        updateCooldown();
     }
+});
 
+get("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!ready || busy || checkingSession || redirecting) return;
+    if (readAttempts().lockedUntil > Date.now()) {
+        updateCooldown();
+        return;
+    }
+    const email = get("email").value.trim().toLowerCase();
+    const password = get("password").value;
+    if (!email || !password) {
+        showInlineError("Please enter your email address and password.");
+        return;
+    }
+    busy = true;
+    clearInlineError();
     updateCooldown();
+    get("loginButton").textContent = "Signing In...";
+    setStatus("Checking Account", "#facc15");
 
-}
+    let account;
+    try {
+        account = await service.loginAccount(email, password);
+    } catch (error) {
+        let message = errorMessage(error);
+        if (credentialErrors.has(error?.code)) {
+            const attempts = recordFailedAttempt();
+            const remaining = MAX_ATTEMPTS - attempts.count;
+            message = remaining
+                ? "Invalid email or password. " + remaining +
+                    " attempt(s) remaining before the temporary cooldown."
+                : "Too many unsuccessful attempts. Please wait 30 seconds.";
+        }
+        get("password").value = "";
+        hidePassword();
+        showInlineError(message);
+        setStatus("Login Unsuccessful", "#f87171");
+        try { await notify("error", message); } finally {
+            busy = false;
+            updateCooldown();
+        }
+        return;
+    }
 
-// UPDATE WHEN OTHER TABS CHANGE ACCOUNT DATA
+    clearAttempts();
+    writePreference(REMEMBER_KEY, get("rememberEmail").checked ? email : null);
+    get("password").value = "";
+    hidePassword();
+    setStatus("Login Successful", "#22c55e");
+    redirecting = true;
+    const roleLabel = account.role === "admin" ? "Administrator" : "Regular User";
+    try {
+        await notify("success", "Welcome back, " + (account.name || "Sunflower User") +
+            "! You are signed in as " + roleLabel + ".");
+    } finally {
+        window.location.replace("index.html");
+    }
+});
 
-window.addEventListener(
+window.addEventListener("storage", event => {
+    if (event.key === ATTEMPTS_KEY || event.key === null) {
+        memoryAttempts = { count: 0, lockedUntil: 0 };
+        updateCooldown();
+    }
+});
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkSession();
+});
+window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+        get("password").value = "";
+        hidePassword();
+        redirecting = false;
+        busy = false;
+        checkSession();
+    }
+});
 
-    "storage",
-
-    function (event) {
-
-        if (
-
-            event.key === USERS_KEY ||
-
-            event.key === SESSION_KEY ||
-
-            event.key === null
-
-        ) {
-
-            if (!busy) {
-
-                checkExistingSession();
-
+async function initialize() {
+    const remembered = readPreference(REMEMBER_KEY);
+    if (remembered) {
+        get("email").value = remembered;
+        get("rememberEmail").checked = true;
+    }
+    updateCooldown();
+    setServiceStatus("Loading", "#facc15");
+    try {
+        service = await import("./firebase-auth-service.js");
+        ready = true;
+        setServiceStatus("Ready", "#22c55e");
+        await checkSession();
+        service.observeAuth(
+            () => { if (!busy && !redirecting) checkSession(); },
+            () => {
+                displayForm();
+                showInlineError("Unable to verify your session. Please try again.");
             }
-
-        }
-
-        if (
-
-            event.key === ATTEMPTS_KEY ||
-
-            event.key === null
-
-        ) {
-
-            updateCooldown();
-
-        }
-
+        );
+    } catch {
+        ready = false;
+        setServiceStatus("Unavailable", "#f87171");
+        setStatus("Connection Error", "#f87171");
+        showInlineError("Unable to load Firebase. Check your connection and reload the page.");
+    } finally {
+        updateCooldown();
     }
-
-);
-
-// REFRESH WHEN RETURNING TO THE PAGE
-
-document.addEventListener(
-
-    "visibilitychange",
-
-    function () {
-
-        if (!document.hidden && !busy) {
-
-            checkExistingSession();
-
-            updateCooldown();
-
-        }
-
-    }
-
-);
-
-window.addEventListener(
-
-    "pageshow",
-
-    function (event) {
-
-        if (event.persisted && !busy) {
-
-            get("password").value = "";
-
-            checkExistingSession();
-
-            updateCooldown();
-
-        }
-
-    }
-
-);
-
+}
 initialize();
-
-setInterval(updateCooldown,1000);
-
-})();
+setInterval(updateCooldown, 1000);
 
 </script>
 

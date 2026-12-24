@@ -12,9 +12,7 @@
         plans: "sunflowerPlantingPlans",
         reminders: "sunflowerReminders",
         watering: "sunflowerWateringSchedules",
-        maintenance: "sunflowerMaintenanceTasks",
-        users: "sunflowerUsers",
-        session: "sunflowerCurrentUser"
+        maintenance: "sunflowerMaintenanceTasks"
     };
 
     const MODULES = [
@@ -286,39 +284,9 @@
     }
 
     function hasValidSession() {
-
-    const accountStorage =
-        window.SunflowerAccountStorage;
-
-    if (
-        !accountStorage ||
-        typeof accountStorage.hasValidSession !== "function" ||
-        !accountStorage.hasValidSession()
-    ) {
-
-        return false;
-
+        return Boolean(window.SunflowerAccountStorage?.hasValidSession());
     }
 
-    const session = readObject(
-        KEYS.session
-    );
-
-    const email = normalize(
-        session.email
-    );
-
-    if (!email) return false;
-
-    return readRecords(KEYS.users)
-        .some(function (user) {
-
-            return normalize(user.email) === email &&
-                user.status !== "inactive";
-
-        });
-
-}
     /* ========================================
        SYSTEM PREFERENCES
     ======================================== */
@@ -3015,28 +2983,6 @@
             );
 
             if (
-
-                event.key === KEYS.session ||
-
-                event.key === KEYS.users
-
-            ) {
-
-                if (!hasValidSession()) {
-
-                    stop();
-
-                } else {
-
-                    requestSync();
-
-                }
-
-                return;
-
-            }
-
-            if (
                 event.key === KEYS.notifications
             ) {
 
@@ -3135,6 +3081,11 @@
         }
 
     );
+
+    window.addEventListener("sunflowerAccountSessionUpdated", () => {
+        if (!hasValidSession()) stop();
+        else if (timer !== null) requestSync();
+    });
 
     /* ========================================
        PAGE VISIBILITY INTEGRATION

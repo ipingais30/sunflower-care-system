@@ -1,13 +1,29 @@
-(function () {
+/* SMART SUNFLOWER CARE — UID-SCOPED LOCAL RECORD STORAGE */
+import { initializeSession, getSessionAccount } from "./firebase-session.js";
+
+export async function initializeAccountStorage() {
+    const authenticatedAccount = await initializeSession();
+    if (!authenticatedAccount) {
+        throw Object.assign(new Error("Please sign in."), {
+            code: "account/not-signed-in"
+        });
+    }
+
+    if (window.SunflowerAccountStorage) {
+        if (!window.SunflowerAccountStorage.hasValidSession()) {
+            throw new Error("The account has changed. Reload the page.");
+        }
+        return window.SunflowerAccountStorage;
+    }
+
+    (function () {
 
     "use strict";
 
     if (window.SunflowerAccountStorage) return;
 
-    const USERS_KEY = "sunflowerUsers";
-    const SESSION_KEY = "sunflowerCurrentUser";
 
-    const PREFIX = "sunflowerAccount:";
+    const PREFIX = "sunflowerAccountUID:";
 
     const nativeGet = Storage.prototype.getItem;
     const nativeSet = Storage.prototype.setItem;
@@ -103,118 +119,21 @@
 
     }
 
-    function readGlobal(key, fallback) {
-
-        return parseJSON(
-
-            nativeGet.call(storage, key),
-
-            fallback
-
-        );
-
-    }
-
-    /* ========================================
-       ACCOUNT VALIDATION
-    ======================================== */
-
-    function getRegisteredAccount() {
-
-        const session = readGlobal(
-            SESSION_KEY,
-            null
-        );
-
-        const users = readGlobal(
-            USERS_KEY,
-            []
-        );
-
-        if (
-            !session ||
-            !session.email ||
-            !Array.isArray(users)
-        ) {
-
-            return null;
-
-        }
-
-        const email = normalizeEmail(
-            session.email
-        );
-
-        return users.find(account =>
-
-    account &&
-
-    normalizeEmail(account.email) === email &&
-
-    account.status !== "inactive"
-
-) || null;
-    }
-
-    const initialAccount = getRegisteredAccount();
-
-    const activeEmail = initialAccount
-        ? normalizeEmail(initialAccount.email)
-        : "";
-const initialLoginAt =
-    readGlobal(SESSION_KEY, null)?.loginAt || "";
-    const initialPassword = initialAccount
-        ? initialAccount.password
-        : null;
-
-    const initialPasswordUpdatedAt = initialAccount
-        ? initialAccount.passwordUpdatedAt || ""
-        : "";
-
-    /* ========================================
-       SESSION MANAGEMENT
-    ======================================== */
+    /* The identity is established by Firebase and verified using Firestore. */
+    const activeUid = authenticatedAccount.uid;
 
     function getCurrentAccount() {
-
-        const account = getRegisteredAccount();
-
-        if (!account || !activeEmail) {
-
+        const account = getSessionAccount();
+        if (!account || account.uid !== activeUid) {
             return null;
-
         }
-
-        if (
-
-            normalizeEmail(account.email) !== activeEmail ||
-
-            (readGlobal(SESSION_KEY, null)?.loginAt || "")
-    !== initialLoginAt ||
-
-account.password !== initialPassword ||
-
-(account.passwordUpdatedAt || "") !==
-    initialPasswordUpdatedAt
-
-        ) {
-
-            return null;
-
-        }
-
         return {
-
+            uid: account.uid,
             name: account.name || "User",
-
             email: normalizeEmail(account.email),
-
-            role: account.role === "admin"
-                ? "admin"
-                : "user"
-
+            role: account.role,
+            status: account.status
         };
-
     }
 
     function hasValidSession() {
@@ -251,12 +170,12 @@ account.password !== initialPassword ||
 
     }
 
-    function getAccountPrefix(email) {
+    function getAccountPrefix(uid) {
 
         return PREFIX +
 
             encodeURIComponent(
-                normalizeEmail(email)
+                String(uid)
             ) +
 
             ":";
@@ -267,7 +186,7 @@ account.password !== initialPassword ||
 
         const account = requireAccount();
 
-        return getAccountPrefix(account.email) +
+        return getAccountPrefix(account.uid) +
             String(key);
 
     }
@@ -751,6 +670,8 @@ if (protectedHistoryKeys.includes(key)) {
 
             account: {
 
+                uid: account.uid,
+
                 name: account.name,
 
                 email: account.email
@@ -786,7 +707,8 @@ function validateAccountBackup(backup) {
     }
 
     if (
-        normalizeEmail(backup.account?.email) !== account.email
+        normalizeEmail(backup.account?.email) !== account.email ||
+        (backup.account?.uid && backup.account.uid !== account.uid)
     ) {
 
         throw new Error("This backup belongs to another account.");
@@ -1164,47 +1086,9 @@ function restoreAccountData(backup, options = {}) {
 
             if (event.storageArea !== storage) return;
 
-            if (
+            if (!hasValidSession()) return;
 
-                event.key === SESSION_KEY ||
-
-                event.key === USERS_KEY ||
-
-                event.key === null
-
-            ) {
-
-                window.dispatchEvent(
-
-                    new CustomEvent(
-
-                        "sunflowerAccountSessionUpdated",
-
-                        {
-
-                            detail: {
-
-                                valid: hasValidSession()
-
-                            }
-
-                        }
-
-                    )
-
-                );
-
-                return;
-
-            }
-
-            if (!activeEmail || !hasValidSession()) {
-
-                return;
-
-            }
-
-            const prefix = getAccountPrefix(activeEmail);
+            const prefix = getAccountPrefix(activeUid);
 
             if (
 
@@ -1263,7 +1147,7 @@ function restoreAccountData(backup, options = {}) {
 
                             key: originalKey,
 
-                            email: activeEmail
+                            email: getCurrentAccount()?.email
 
                         }
 
@@ -1283,7 +1167,7 @@ function restoreAccountData(backup, options = {}) {
 
     window.SunflowerAccountStorage = Object.freeze({
 
-        version: "1.0.0",
+        version: "2.0.0",
 
         getCurrentAccount,
 
@@ -1337,7 +1221,7 @@ restoreAccountData,
 
     console.info(
 
-        "Sunflower Account Storage v1.0.0 initialized."
+        "Sunflower UID-scoped Account Storage v2.0.0 initialized."
 
     );
 
@@ -1358,3 +1242,5 @@ restoreAccountData,
     );
 
 })();
+    return window.SunflowerAccountStorage;
+}

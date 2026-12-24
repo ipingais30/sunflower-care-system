@@ -3,8 +3,6 @@
 
     "use strict";
 
-    const USERS_KEY = "sunflowerUsers";
-    const SESSION_KEY = "sunflowerCurrentUser";
     const NOTIFICATION_KEY = "sunflowerNotifications";
     const ENGINE_FILE = "notification-engine.js";
 
@@ -194,145 +192,22 @@
         ======================================== */
 
         function redirectToLogin() {
-
             if (redirecting) return;
-
             redirecting = true;
-
             stopNotificationEngine();
-
-            try {
-
-                localStorage.removeItem(SESSION_KEY);
-
-            } catch {
-
-                // Continue to login.
-
-            }
-
-            document.documentElement.style.visibility =
-                "hidden";
-
+            document.documentElement.style.visibility = "hidden";
             window.location.replace("login.html");
-
         }
 
         function getRegisteredAccount() {
-
-            const session = readStorage(
-                SESSION_KEY,
-                null
-            );
-
-            const users = readStorage(
-                USERS_KEY,
-                []
-            );
-
-            if (
-                !session ||
-                typeof session.email !== "string" ||
-                !session.email.trim() ||
-                !Array.isArray(users)
-            ) {
-
-                return null;
-
-            }
-
-            const account = users.find(function (item) {
-
-    return item &&
-        normalizeEmail(item.email) ===
-        normalizeEmail(session.email) &&
-        item.status !== "inactive";
-
-});
-
-return account || null;
-
+            return window.SunflowerAccountStorage?.getCurrentAccount() || null;
         }
 
         const initialAccount = getRegisteredAccount();
-
-        if (!initialAccount) {
-
-            redirectToLogin();
-
-            return;
-
-        }
-
-        const activeEmail =
-            normalizeEmail(initialAccount.email);
-const initialLoginAt =
-    readStorage(SESSION_KEY, null)?.loginAt || "";
-
-        const initialPassword =
-            initialAccount.password;
-
-        const initialPasswordUpdatedAt =
-            initialAccount.passwordUpdatedAt || "";
-
-        const isAdmin =
-            initialAccount.role === "admin";
-
-        const adminPages = [
-            "admin.html",
-            "users.html"
-        ];
-
-        /* ========================================
-           SESSION SYNCHRONIZATION
-        ======================================== */
-
-        function synchronizeSession(account) {
-
-            const session = readStorage(
-                SESSION_KEY,
-                null
-            );
-
-            const updatedSession = {
-
-                ...session,
-
-                name: account.name || "User",
-
-                email: account.email,
-
-                role: account.role === "admin"
-                    ? "admin"
-                    : "user"
-
-            };
-
-            if (
-                JSON.stringify(session) !==
-                JSON.stringify(updatedSession)
-            ) {
-
-                localStorage.setItem(
-                    SESSION_KEY,
-                    JSON.stringify(updatedSession)
-                );
-
-            }
-
-        }
-
-        try {
-
-            synchronizeSession(initialAccount);
-
-        } catch {
-
-            redirectToLogin();
-
-            return;
-
-        }
+        if (!initialAccount) { redirectToLogin(); return; }
+        const activeUid = initialAccount.uid;
+        const isAdmin = initialAccount.role === "admin";
+        const adminPages = ["admin.html", "users.html"];
 
         /* ========================================
            ADMIN PAGE PROTECTION
@@ -727,7 +602,7 @@ const initialLoginAt =
 
                 picture = localStorage.getItem(
 
-                    "sunflowerPicture_" + email
+                    "sunflowerPictureUID_" + account.uid
 
                 );
 
@@ -801,48 +676,11 @@ const initialLoginAt =
 
             }
 
-            if (
-    normalizeEmail(account.email) !== activeEmail ||
-
-    (readStorage(SESSION_KEY, null)?.loginAt || "")
-        !== initialLoginAt
-) {
-                redirecting = true;
-
-                stopNotificationEngine();
-
-                window.location.reload();
-
-                return false;
-
-            }
-
-            if (
-                account.password !== initialPassword ||
-                (account.passwordUpdatedAt || "") !==
-                    initialPasswordUpdatedAt
-            ) {
-
+            if (account.uid !== activeUid) {
                 redirectToLogin();
-
                 return false;
-
             }
-
-            const currentIsAdmin =
-                account.role === "admin";
-
-            try {
-
-                synchronizeSession(account);
-
-            } catch {
-
-                redirectToLogin();
-
-                return false;
-
-            }
+            const currentIsAdmin = account.role === "admin";
 
             if (
                 adminPages.includes(currentPage) &&
@@ -1302,34 +1140,13 @@ const initialLoginAt =
                     await confirmLogout();
 
                 if (!confirmed) return;
-const latestSession =
-    readStorage(SESSION_KEY, null);
-
-if (
-    !latestSession ||
-
-    normalizeEmail(latestSession.email) !== activeEmail ||
-
-    (latestSession.loginAt || "") !== initialLoginAt
-) {
-
-    return;
-
-}
-
-                /*
-                    Stop automatic notification
-                    scanning before ending the session.
-                */
-
+                if (getRegisteredAccount()?.uid !== activeUid) {
+                    redirectToLogin();
+                    return;
+                }
                 stopNotificationEngine();
-
-                localStorage.removeItem(
-                    SESSION_KEY
-                );
-
+                await window.SunflowerPage.logout();
                 redirecting = true;
-
                 if (window.Swal) {
 
                     try {
@@ -1365,11 +1182,8 @@ if (
 
             } catch {
 
-                window.alert(
-
-                    "Unable to complete logout. Please try again."
-
-                );
+                redirecting = true;
+                window.SunflowerPage.showError("Unable to complete logout. Please return to login and try again.");
 
             } finally {
 
@@ -1433,16 +1247,12 @@ if (
 
                     event.key === null ||
 
-                    event.key === USERS_KEY ||
-
-                    event.key === SESSION_KEY ||
-
                     event.key === NOTIFICATION_KEY ||
 
                     (
                         typeof event.key === "string" &&
                         event.key.startsWith(
-                            "sunflowerPicture_"
+                            "sunflowerPictureUID_"
                         )
                     )
 
@@ -1455,6 +1265,10 @@ if (
             }
 
         );
+
+        window.addEventListener("sunflowerAccountSessionUpdated", () => {
+            if (!loggingOut && !redirecting) refreshNavigation();
+        });
 
         /* ========================================
            PAGE VISIBILITY INTEGRATION
